@@ -15,6 +15,14 @@
 <meta property="og:url" content="https://seoulsystem.co.kr/">
 <meta property="og:image" content="https://seoulsystem.co.kr/logo.png">
 <link rel="icon" type="image/png" href="favicon.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XL3DGLXMPP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XL3DGLXMPP');
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -25,6 +33,9 @@
       "name": "(주)서울시스템에어컨",
       "alternateName": "서울시스템",
       "url": "https://seoulsystem.co.kr/",
+      "sameAs": [
+        "https://blog.naver.com/hoonjin1"
+      ],
       "logo": "https://seoulsystem.co.kr/logo.png",
       "email": "wjdgnswls2@gmail.com",
       "founder": {
@@ -7307,6 +7318,7 @@
           <div class="info-item"><b>물류창고</b><span>서울 금천구 가산로3길 37</span></div>
           <div class="info-item"><b>사업자등록</b><span>법인 393-87-02589 · 개인 263-42-00464</span></div>
           <div class="info-item"><b>시공·A/S</b><span>정품 자재 책임 시공 · 개원 후 직통 A/S 지원</span></div>
+          <div class="info-item"><b>시공 블로그</b><span><a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:underline">네이버 블로그 시공사례 보기 ↗</a></span></div>
         </div>
       </div>
       <form class="form-box" id="inqForm">
@@ -7353,7 +7365,7 @@
       본사: 서울특별시 금천구 디지털로10길 78, 12층 1229호 (가산테라타워) · 창고: 서울특별시 금천구 가산로3길 37
     </div>
     <div>
-      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · 이메일 wjdgnswls2@gmail.com
+      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com
     </div>
   </div>
 </footer>
@@ -7403,21 +7415,47 @@
 
   applyPortfolioView();
 
-  // Inquiry form submit handler
-  document.getElementById('inqForm').addEventListener('submit', function(e) {
+  // Inquiry form submit handler (Google Forms direct submission -> Sheet + Email alert)
+  document.getElementById('inqForm').addEventListener('submit', async function(e) {
     e.preventDefault();
+    const form = this;
+    const btn = form.querySelector('button[type="submit"]');
+    const msg = document.getElementById('subMsg');
     const n = document.getElementById('qName').value.trim();
     const p = document.getElementById('qPhone').value.trim();
     const site = document.getElementById('qSite').value.trim();
     const draw = document.getElementById('qDraw').value;
     const bodyText = document.getElementById('qMsg').value.trim();
-    const subj = encodeURIComponent('[홈페이지 견적문의] ' + n + (site ? ' (' + site + ')' : ''));
-    const mailBody = encodeURIComponent('병원명/성함: ' + n + '\n연락처: ' + p + '\n현장 지역/평수: ' + (site || '-') + '\n도면 보유: ' + draw + '\n\n문의 내용:\n' + (bodyText || '-'));
-    const mailHref = 'mailto:wjdgnswls2@gmail.com?subject=' + subj + '&body=' + mailBody;
-    const msg = document.getElementById('subMsg');
-    msg.style.display = 'block';
-    msg.innerHTML = '<b>' + n + '</b>님, 문의 내용이 준비되었습니다. <a href="' + mailHref + '" style="text-decoration:underline;font-weight:700;color:#0284c7">이메일 바로 보내기</a>를 누르시거나, 빠른 상담은 <a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700">전화 연결</a>을 이용해 주세요.';
-    window.location.href = mailHref;
+
+    if (btn) { btn.disabled = true; btn.textContent = '접수 중...'; }
+
+    try {
+      const fd = new FormData();
+      fd.append('entry.1686532923', n);
+      fd.append('entry.1395681516', p);
+      fd.append('entry.137766436', site || '-');
+      fd.append('entry.1475662563', draw);
+      fd.append('entry.1537817261', bodyText || '-');
+
+      await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc0BUwIjh9LTzWHpA2Ete_glpSeI47Dm-lXXA9KFdmBQOldnw/formResponse', {
+        method: 'POST',
+        mode: 'no-cors',
+        body: fd
+      });
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', { event_category: 'inquiry', event_label: site || 'unknown' });
+      }
+
+      msg.style.display = 'block';
+      msg.innerHTML = '✅ <b>' + n + '</b>님, 견적 문의가 정상 접수되었습니다! 담당자가 확인 후 빠르게 연락드리겠습니다. (급한 상담은 <a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700;color:#0284c7">전화 연결</a>)';
+      form.reset();
+    } catch (err) {
+      msg.style.display = 'block';
+      msg.innerHTML = '일시적인 오류가 발생했습니다. <a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700;color:#0284c7">전화 연결</a>로 바로 문의해 주세요.';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '빠른 견적 상담 신청하기'; }
+    }
   });
 </script>
 </body>
