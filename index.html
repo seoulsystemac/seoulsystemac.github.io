@@ -313,6 +313,25 @@
   }
   .p-meta span { display: inline-flex; align-items: center; gap: 3px; }
 
+  .load-more-wrap {
+    margin-top: 24px;
+    text-align: center;
+  }
+  .load-more-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #ffffff; color: #0f172a;
+    border: 1px solid var(--line);
+    padding: 12px 28px; border-radius: 999px;
+    font: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .load-more-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--bg-tint);
+  }
+
   @media (max-width: 1100px) {
     .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
   }
@@ -2449,6 +2468,10 @@
       </div>
     </div>
 
+    <div class="load-more-wrap">
+      <button type="button" class="load-more-btn" id="loadMoreBtn" onclick="togglePortfolioExpand()">전체 192곳 더보기</button>
+    </div>
+
     <!-- Client Network Strip -->
     <div class="client-strip">
       <h4>Partner Clinics & Medical Groups</h4>
@@ -2549,8 +2572,8 @@
       </div>
       <div class="step">
         <div class="step-no">04</div>
-        <h4>시운전 · 사후 관리</h4>
-        <p>계통별 시운전 점검, 인수인계 및 신속한 AS 대응</p>
+        <h4>시운전 · 시공 보증 · A/S</h4>
+        <p>계통별 시운전 점검 및 인수인계, 정품 자재 책임 시공 보증과 개원 후 신속한 직통 A/S 대응</p>
       </div>
     </div>
   </div>
@@ -2577,6 +2600,7 @@
           <div class="info-item"><b>본사 사무실</b><span>서울 금천구 디지털로10길 78, 12층 1229호 (가산테라타워)</span></div>
           <div class="info-item"><b>물류창고</b><span>서울 금천구 가산로3길 37</span></div>
           <div class="info-item"><b>사업자등록</b><span>법인 393-87-02589 · 개인 263-42-00464</span></div>
+          <div class="info-item"><b>시공·A/S</b><span>정품 자재 책임 시공 · 개원 후 직통 A/S 지원</span></div>
         </div>
       </div>
       <form class="form-box" id="inqForm">
@@ -2592,23 +2616,23 @@
         </div>
         <div class="form-row">
           <div class="field">
-            <label>현장 지역 / 평수</label>
-            <input id="qSite" placeholder="예: 강남구 논현동 / 80평">
+            <label>현장 지역</label>
+            <input id="qSite" placeholder="예: 서울 강남구 / 80평">
           </div>
           <div class="field">
             <label>도면 보유 여부</label>
             <select id="qDraw">
               <option>도면(CAD/PDF) 있음</option>
               <option>도면 없음 (실측 요청)</option>
-              <option>기존 장비 교체/증설</option>
+              <option>교체 · 증설 문의</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label>문의 내용</label>
-          <textarea id="qMsg" rows="3" placeholder="개원 예정일, 희망 브랜드(LG/삼성), 특이사항 등을 편하게 적어주세요."></textarea>
+          <label>간단한 메모 (선택)</label>
+          <textarea id="qMsg" rows="2" placeholder="개원 예정일이나 희망 브랜드(LG/삼성)만 적으셔도 됩니다."></textarea>
         </div>
-        <button type="submit" class="submit-btn">견적 상담 신청하기</button>
+        <button type="submit" class="submit-btn">빠른 견적 상담 신청하기</button>
         <div class="submit-msg" id="subMsg"></div>
       </form>
     </div>
@@ -2630,22 +2654,49 @@
 </footer>
 
 <script>
-  // Filter portfolio cards
-  function filterPortfolio(category) {
-    const cards = document.querySelectorAll('#portfolioGrid .p-card');
-    const buttons = document.querySelectorAll('.filter-btn');
-    
-    buttons.forEach(btn => btn.classList.remove('active'));
-    event.currentTarget.classList.add('active');
+  // Portfolio filter & expand/collapse
+  const INITIAL_LIMIT = 12;
+  let currentCategory = 'all';
+  let isExpanded = false;
 
-    cards.forEach(card => {
-      if (category === 'all' || card.getAttribute('data-cat') === category) {
-        card.style.display = 'flex';
+  function applyPortfolioView() {
+    const cards = Array.from(document.querySelectorAll('#portfolioGrid .p-card'));
+    const matching = cards.filter(c => currentCategory === 'all' || c.getAttribute('data-cat') === currentCategory);
+    cards.forEach(c => { c.style.display = 'none'; });
+
+    const limit = isExpanded ? matching.length : INITIAL_LIMIT;
+    matching.slice(0, limit).forEach(c => { c.style.display = 'flex'; });
+
+    const btn = document.getElementById('loadMoreBtn');
+    const wrap = btn ? btn.parentElement : null;
+    if (btn && wrap) {
+      if (matching.length <= INITIAL_LIMIT) {
+        wrap.style.display = 'none';
       } else {
-        card.style.display = 'none';
+        wrap.style.display = 'block';
+        const remain = matching.length - INITIAL_LIMIT;
+        btn.textContent = isExpanded
+          ? '실적 접기 ▲'
+          : `전체 ${matching.length}곳 더보기 (+${remain}곳) ▼`;
       }
-    });
+    }
   }
+
+  function filterPortfolio(category) {
+    currentCategory = category;
+    isExpanded = false;
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    if (event && event.currentTarget) event.currentTarget.classList.add('active');
+    applyPortfolioView();
+  }
+
+  function togglePortfolioExpand() {
+    isExpanded = !isExpanded;
+    applyPortfolioView();
+  }
+
+  applyPortfolioView();
 
   // Inquiry form submit handler
   document.getElementById('inqForm').addEventListener('submit', function(e) {
