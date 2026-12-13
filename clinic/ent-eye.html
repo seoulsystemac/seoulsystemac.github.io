@@ -12,7 +12,7 @@
 <meta property="og:title" content="이비인후과·안과 시스템에어컨·환기 공사 | 청력검사실·검사실 공조 - (주)서울시스템에어컨">
 <meta property="og:description" content="이비인후과·안과 개원 시스템에어컨·전열교환기 전문 시공. 청력검사실 저소음, 감기 환자 대기실 환기, 안과 검사·수술 장비 온습도 유지를 위한 별도 계통. 이비인후과·안과 직접 계약 51곳 시공.">
 <meta property="og:url" content="https://seoulsystem.co.kr/clinic/ent-eye.html">
-<meta property="og:image" content="https://seoulsystem.co.kr/images/og-image.jpg">
+<meta property="og:image" content="https://seoulsystem.co.kr/images/clinic/ent-eye-1.jpg">
 <meta property="og:site_name" content="(주)서울시스템에어컨">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,6 +37,7 @@
       "serviceType": "이비인후과·안과 시스템에어컨 냉난방·환기 공사",
       "description": "이비인후과·안과 개원 시스템에어컨·전열교환기 전문 시공. 청력검사실 저소음, 감기 환자 대기실 환기, 안과 검사·수술 장비 온습도 유지를 위한 별도 계통. 이비인후과·안과 직접 계약 51곳 시공.",
       "url": "https://seoulsystem.co.kr/clinic/ent-eye.html",
+      "image": ["https://seoulsystem.co.kr/images/clinic/ent-eye-1.jpg", "https://seoulsystem.co.kr/images/clinic/ent-eye-2.jpg"],
       "areaServed": ["서울", "경기", "인천", "수도권"],
       "provider": { "@type": "HVACBusiness", "@id": "https://seoulsystem.co.kr/#business", "name": "(주)서울시스템에어컨", "url": "https://seoulsystem.co.kr/", "telephone": "+82-10-5691-1722" }
     },
@@ -106,6 +107,12 @@
   .cases { display:flex; flex-wrap:wrap; gap:8px; }
   .cases span { background:#fff; border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-size:13.5px; }
   .cases span small { color:var(--muted); margin-left:4px; }
+  .photos { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .photos figure { margin:0; }
+  .photos a { display:block; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--bg-soft); }
+  .photos img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; display:block; transition:transform .25s; }
+  .photos a:hover img { transform:scale(1.03); }
+  .photos figcaption { margin-top:8px; font-size:13.5px; color:#475569; word-break:keep-all; }
   .more { display:inline-block; margin-top:18px; color:var(--accent); font-weight:700; font-size:14.5px; }
   .gal { display:grid; grid-template-columns:minmax(0,380px) 1fr; gap:24px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:var(--radius-lg); padding:20px; margin-top:28px; }
   .gal img { width:100%; height:300px; object-fit:cover; border-radius:12px; display:block; }
@@ -135,6 +142,8 @@
     section.sec { padding:44px 0; }
     .sec h2 { font-size:22px; }
     .grid2, .gal { grid-template-columns:1fr; }
+    .photos { grid-template-columns:1fr 1fr; gap:10px; }
+    .photos figcaption { font-size:12.5px; }
     .rooms th { width:38%; } .rooms th, .rooms td { padding:12px; font-size:14px; }
     .cta { padding:28px 22px; }
     .m-cta { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:250; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-top:1px solid var(--line); box-shadow:0 -4px 16px rgba(15,23,42,.08); }
@@ -211,6 +220,19 @@
 
 <section class="sec">
   <div class="wrap">
+    <h2>이비인후과·안과 시공 사진</h2>
+    <p class="sub">서울시스템이 직접 시공한 병·의원 현장 사진입니다. 사진을 누르면 크게 볼 수 있습니다.</p>
+    <div class="photos">
+      <figure><a href="/images/clinic/ent-eye-1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/images/clinic/ent-eye-1.jpg" alt="이비인후과·안과 시스템에어컨 시공 사진 - 복도 4Way 카세트 · 간접조명" width="900" height="1200"></a><figcaption>복도 4Way 카세트 · 간접조명</figcaption></figure>
+      <figure><a href="/images/clinic/ent-eye-2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/images/clinic/ent-eye-2.jpg" alt="이비인후과·안과 시스템에어컨 시공 사진 - 대기 공간 4Way 카세트" width="900" height="1200"></a><figcaption>대기 공간 4Way 카세트</figcaption></figure>
+      <figure><a href="/images/clinic/ent-eye-3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/images/clinic/ent-eye-3.jpg" alt="이비인후과·안과 시스템에어컨 시공 사진 - 진료 공간 4Way 카세트" width="900" height="1200"></a><figcaption>진료 공간 4Way 카세트</figcaption></figure>
+      <figure><a href="/images/clinic/ent-eye-4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/images/clinic/ent-eye-4.jpg" alt="이비인후과·안과 시스템에어컨 시공 사진 - 냉난방·환기 컨트롤러" width="900" height="1200"></a><figcaption>냉난방·환기 컨트롤러</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft">
+  <div class="wrap">
     <h2>이비인후과·안과 시공 실적 51곳</h2>
     <p class="sub">2021년 이후 병원과 직접 계약해 시공한 이비인후과·안과 중 일부입니다. (디자인·인테리어 업체 계약 현장은 별도)</p>
     <div class="cases">
@@ -255,7 +277,7 @@
   </div>
 </section>
 
-<section class="sec soft faq">
+<section class="sec faq">
   <div class="wrap">
     <h2>이비인후과·안과 공조 자주 묻는 질문</h2>
     <p class="sub">원장님과 인테리어 업체에서 자주 문의하시는 내용입니다.</p>
