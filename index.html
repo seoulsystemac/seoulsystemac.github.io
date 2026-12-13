@@ -7350,6 +7350,11 @@
           <label>간단한 메모 (선택)</label>
           <textarea id="qMsg" rows="2" placeholder="개원 예정일이나 희망 브랜드(LG/삼성)만 적으셔도 됩니다."></textarea>
         </div>
+        <input type="checkbox" id="qBot" tabindex="-1" autocomplete="off" style="display:none">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#64748b;margin:4px 0 12px;cursor:pointer">
+          <input type="checkbox" id="qAgree" required style="margin-top:3px">
+          <span>상담을 위한 개인정보(병원명·성함·연락처·현장 지역) 수집·이용에 동의합니다. 수집된 정보는 견적 상담 목적으로만 사용되며 상담 완료 후 1년간 보관 뒤 파기합니다.</span>
+        </label>
         <button type="submit" class="submit-btn">빠른 견적 상담 신청하기</button>
         <div class="submit-msg" id="subMsg"></div>
       </form>
@@ -7426,33 +7431,62 @@
     const site = document.getElementById('qSite').value.trim();
     const draw = document.getElementById('qDraw').value;
     const bodyText = document.getElementById('qMsg').value.trim();
+    const TEL = '<a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700;color:#0284c7">전화 연결</a>';
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    if (document.getElementById('qBot').checked) return; // 스팸봇 차단
+    if (!/^[0-9\-+\s()]{9,}$/.test(p)) {
+      msg.style.display = 'block';
+      msg.innerHTML = '연락처를 정확히 입력해 주세요. (예: 010-1234-5678)';
+      return;
+    }
 
     if (btn) { btn.disabled = true; btn.textContent = '접수 중...'; }
 
     try {
+      // 1) 구글 폼 → 구글 시트 기록
       const fd = new FormData();
       fd.append('entry.1686532923', n);
       fd.append('entry.1395681516', p);
       fd.append('entry.137766436', site || '-');
       fd.append('entry.1475662563', draw);
       fd.append('entry.1537817261', bodyText || '-');
-
-      await fetch('https://docs.google.com/forms/d/e/1FAIpQLSc0BUwIjh9LTzWHpA2Ete_glpSeI47Dm-lXXA9KFdmBQOldnw/formResponse', {
+      const toSheet = fetch('https://docs.google.com/forms/d/e/1FAIpQLSc0BUwIjh9LTzWHpA2Ete_glpSeI47Dm-lXXA9KFdmBQOldnw/formResponse', {
         method: 'POST',
         mode: 'no-cors',
         body: fd
       });
+
+      // 2) Web3Forms → 이메일 알림 (wjdgnswls2@gmail.com)
+      const toEmail = fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: 'f9f205af-4a62-49d3-8dca-82399295ee7e',
+          subject: '[홈페이지 견적문의] ' + n + (site ? ' (' + site + ')' : ''),
+          from_name: '서울시스템 홈페이지',
+          '병원명/성함': n,
+          '연락처': p,
+          '현장 지역/평수': site || '-',
+          '도면 보유': draw,
+          '문의 내용': bodyText || '-',
+          '개인정보 동의': '동의함'
+        })
+      }).then(r => r.json()).then(d => { if (!d.success) throw new Error(d.message); });
+
+      const [sheetRes, emailRes] = await Promise.allSettled([toSheet, toEmail]);
+      if (sheetRes.status === 'rejected' && emailRes.status === 'rejected') throw new Error('both failed');
 
       if (typeof gtag === 'function') {
         gtag('event', 'generate_lead', { event_category: 'inquiry', event_label: site || 'unknown' });
       }
 
       msg.style.display = 'block';
-      msg.innerHTML = '✅ <b>' + n + '</b>님, 견적 문의가 정상 접수되었습니다! 담당자가 확인 후 빠르게 연락드리겠습니다. (급한 상담은 <a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700;color:#0284c7">전화 연결</a>)';
+      msg.innerHTML = '✅ <b>' + esc(n) + '</b>님, 견적 문의가 정상 접수되었습니다! 담당자가 확인 후 빠르게 연락드리겠습니다. (급한 상담은 ' + TEL + ')';
       form.reset();
     } catch (err) {
       msg.style.display = 'block';
-      msg.innerHTML = '일시적인 오류가 발생했습니다. <a href="tel:010-5691-1722" style="text-decoration:underline;font-weight:700;color:#0284c7">전화 연결</a>로 바로 문의해 주세요.';
+      msg.innerHTML = '일시적인 오류가 발생했습니다. ' + TEL + '로 바로 문의해 주세요.';
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = '빠른 견적 상담 신청하기'; }
     }
