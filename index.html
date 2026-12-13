@@ -565,6 +565,7 @@
       <a href="#strength">Why Us</a>
       <a href="#cases">Solutions</a>
       <a href="#track-record">Track Record</a>
+      <a href="#featured">Gallery</a>
       <a href="#process">Process</a>
       <a href="#inquiry">Contact</a>
     </nav>
@@ -7185,6 +7186,77 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- Featured Case: 스킨원치과병원 -->
+<style>
+  .fc-wrap { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .fc-info { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
+  .fc-chip { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--muted); }
+  .fc-chip b { color: var(--text); font-weight: 700; margin-right: 4px; }
+  .fc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .fc-item { margin: 0; position: relative; border-radius: var(--radius-md); overflow: hidden; background: #e2e8f0; cursor: zoom-in; aspect-ratio: 3 / 4; box-shadow: var(--shadow-sm); }
+  .fc-item.wide { grid-column: span 2; aspect-ratio: 3 / 2; }
+  .fc-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .fc-item:hover img { transform: scale(1.03); }
+  .fc-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 10px; font-size: 13px; font-weight: 600; color: #fff; background: linear-gradient(transparent, rgba(15,23,42,.75)); }
+  .fc-box { position: fixed; inset: 0; z-index: 300; background: rgba(15,23,42,.92); display: none; align-items: center; justify-content: center; padding: 20px; flex-direction: column; gap: 12px; }
+  .fc-box.on { display: flex; }
+  .fc-box img { max-width: 100%; max-height: 82vh; border-radius: 10px; }
+  .fc-box p { color: #e2e8f0; margin: 0; font-size: 14px; }
+  .fc-close { position: absolute; top: 14px; right: 18px; background: none; border: 0; color: #fff; font-size: 34px; cursor: pointer; line-height: 1; }
+  @media (max-width: 768px) {
+    .fc-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .fc-item figcaption { font-size: 12px; padding: 18px 8px 8px; }
+  }
+</style>
+<section class="fc-wrap" id="featured">
+  <div class="sec">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">FEATURED PROJECT</div>
+        <h2 class="sec-title">대표 시공 사례 · <strong>스킨원치과병원</strong></h2>
+      </div>
+      <p class="sec-desc">진료실·상담실·로비·복도까지 공간별로 실내기 형태를 다르게 설계해, 천장 디자인을 해치지 않으면서 고르게 냉난방되도록 시공했습니다.</p>
+    </div>
+    <div class="fc-info">
+      <span class="fc-chip"><b>준공</b>2026년 12월</span>
+      <span class="fc-chip"><b>지역</b>서울 강남</span>
+      <span class="fc-chip"><b>장비</b>LG Multi V 실외기</span>
+      <span class="fc-chip"><b>실내기</b>1Way 카세트 · 4Way 카세트 · 덕트형(라인·원형 디퓨저)</span>
+      <span class="fc-chip"><b>환기</b>힘펠 환기 장치 연동</span>
+    </div>
+    <div class="fc-grid" id="fcGrid">
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/01-room-1way-himpel.jpg" alt="스킨원치과병원 진료실 LG 1Way 시스템에어컨과 힘펠 환기 장치"><figcaption>진료실 1Way 카세트 + 환기</figcaption></figure>
+      <figure class="fc-item wide"><img loading="lazy" src="images/cases/skinone/02-1way-cassette.jpg" alt="병원 상담실 LG 휘센 1Way 카세트 시스템에어컨 시공"><figcaption>상담실 LG 휘센 1Way 카세트</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/04-lobby-4way.jpg" alt="치과병원 시술 공간 LG 4Way 카세트 시스템에어컨"><figcaption>시술 공간 4Way 카세트</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/05-linear-diffuser.jpg" alt="병원 로비 천장 덕트형 시스템에어컨 라인 디퓨저"><figcaption>로비 라인 디퓨저 (덕트형)</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/06-linear-diffuser-rooms.jpg" alt="진료실 앞 천장 라인 디퓨저 덕트 공조"><figcaption>진료 구역 라인 디퓨저</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/07-round-diffusers.jpg" alt="병원 시술실 원형 디퓨저 덕트형 냉난방"><figcaption>시술실 원형 디퓨저</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/09-corridor-diffusers.jpg" alt="병원 복도 천장 사각 디퓨저 덕트 공조 시공"><figcaption>복도 사각 디퓨저</figcaption></figure>
+      <figure class="fc-item wide"><img loading="lazy" src="images/cases/skinone/03-1way-closeup.jpg" alt="LG 1Way 카세트 천장 매립 마감 디테일"><figcaption>1Way 카세트 천장 마감 디테일</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/10-himpel-erv.jpg" alt="병원 천장 힘펠 환기 장치 설치"><figcaption>힘펠 환기 장치</figcaption></figure>
+      <figure class="fc-item"><img loading="lazy" src="images/cases/skinone/11-multiv-outdoor.jpg" alt="LG 멀티브이 Multi V 시스템에어컨 실외기 설치"><figcaption>LG Multi V 실외기</figcaption></figure>
+    </div>
+  </div>
+  <div class="fc-box" id="fcBox" role="dialog" aria-modal="true">
+    <button class="fc-close" type="button" aria-label="닫기">&times;</button>
+    <img alt="">
+    <p></p>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById('fcBox'), bImg = box.querySelector('img'), bCap = box.querySelector('p');
+      document.getElementById('fcGrid').addEventListener('click', function (e) {
+        var fig = e.target.closest('.fc-item'); if (!fig) return;
+        var img = fig.querySelector('img');
+        bImg.src = img.src; bImg.alt = img.alt; bCap.textContent = fig.querySelector('figcaption').textContent;
+        box.classList.add('on');
+      });
+      box.addEventListener('click', function (e) { if (e.target !== bImg) box.classList.remove('on'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('on'); });
+    })();
+  </script>
 </section>
 
 <!-- Solutions Section -->
