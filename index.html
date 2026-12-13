@@ -272,31 +272,35 @@
   }
 
   .portfolio-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
   }
   .p-card {
-    background: var(--bg-card);
+    background: #ffffff;
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 22px 24px;
+    border-radius: 12px;
+    padding: 14px 16px;
     transition: all 0.2s;
     display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 82px;
   }
   .p-card:hover {
-    border-color: #cbd5e1;
+    border-color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-sm);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
   }
   .p-head {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 8px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 8px;
   }
   .p-name {
-    font-size: 17px; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.35;
+    font-size: 14.5px; font-weight: 700; color: #0f172a; margin: 0; line-height: 1.3;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .p-badge {
-    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
-    white-space: nowrap;
+    font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+    white-space: nowrap; flex-shrink: 0;
   }
   .badge-derma { background: #eff6ff; color: #1d4ed8; }
   .badge-plastic { background: #fdf2f8; color: #be185d; }
@@ -305,15 +309,27 @@
   .badge-clinic { background: #fff7ed; color: #c2410c; }
 
   .p-meta {
-    font-size: 13px; color: #64748b; margin-bottom: 14px; display: flex; gap: 10px; align-items: center;
+    font-size: 12px; color: #64748b; display: flex; gap: 10px; align-items: center;
   }
-  .p-meta span { display: inline-flex; align-items: center; gap: 4px; }
-  .p-spec {
-    font-size: 12.5px; color: #334155; background: var(--bg-soft);
-    padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line-soft);
-    line-height: 1.5;
+  .p-meta span { display: inline-flex; align-items: center; gap: 3px; }
+
+  @media (max-width: 1100px) {
+    .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
   }
-  .p-spec strong { color: var(--accent); font-weight: 600; }
+  @media (max-width: 768px) {
+    .portfolio-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .p-card {
+      padding: 12px 13px;
+      min-height: 74px;
+      border-radius: 10px;
+    }
+    .p-name { font-size: 13.5px; }
+    .p-badge { font-size: 10px; padding: 2px 5px; }
+    .p-meta { font-size: 11px; gap: 6px; }
+  }
 
   /* Client Logo Strip */
   .client-strip {
@@ -445,8 +461,8 @@
           <div class="lbl">공식 단가표 기반 투명 견적</div>
         </div>
         <div class="stat-box">
-          <div class="num">60+ Clinics</div>
-          <div class="lbl">수도권·전국 병의원 시공 실적</div>
+          <div class="num">190+ Clinics</div>
+          <div class="lbl">2021년~ 전국 병의원 실적</div>
         </div>
         <div class="stat-box">
           <div class="num">1억 원대</div>
@@ -497,448 +513,1938 @@
         <div class="sec-kicker">PROVEN TRACK RECORD</div>
         <h2 class="sec-title">서울시스템 <strong>주요 병·의원 시공 실적</strong></h2>
       </div>
-      <p class="sec-desc">전국 주요 피부과·성형외과·정형외과·치과 네트워크가 신뢰하고 선택한 실제 시공 현장입니다.</p>
+      <p class="sec-desc">홈택스 전자세금계산서 실적 기준, 2021년부터 시공한 전국 192개 주요 병·의원 실제 네트워크입니다.</p>
     </div>
 
     <!-- Filter Tabs -->
     <div class="filter-tabs">
-      <button class="filter-btn active" onclick="filterPortfolio('all')">전체 실적 (All)</button>
-      <button class="filter-btn" onclick="filterPortfolio('derma')">피부과 · 성형외과</button>
-      <button class="filter-btn" onclick="filterPortfolio('ortho')">정형외과 · 외과 · 이비인후과</button>
-      <button class="filter-btn" onclick="filterPortfolio('dental')">치과 · 한방병원</button>
+      <button class="filter-btn active" onclick="filterPortfolio('all')">전체 실적 (192곳)</button>
+      <button class="filter-btn" onclick="filterPortfolio('derma')">피부과 · 성형외과 (50)</button>
+      <button class="filter-btn" onclick="filterPortfolio('dental')">치과 (38)</button>
+      <button class="filter-btn" onclick="filterPortfolio('ortho')">정형 · 안과 · 이비인후 (32)</button>
+      <button class="filter-btn" onclick="filterPortfolio('internal')">내과 · 여성 · 한방 (72)</button>
     </div>
 
     <!-- Hospital Grid -->
     <div class="portfolio-grid" id="portfolioGrid">
-      <!-- 1. 강남아쥬르의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">강남아쥬르의원</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 강남</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>대형 메디컬 공조 완벽 시공</strong><br>
-          1억원 규모 계통 설계 · 룸별 멀티제어 & 덕트 공조
-        </div>
-      </div>
-
-      <!-- 2. 에스앤유안과의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">에스앤유안과의원</h3>
-            <span class="p-badge badge-clinic">안과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>정밀 시술실 클린 항온항습 공조</strong><br>
-          7,150만원 규모 시공 · 수술실 저소음 고효율 실내기
-        </div>
-      </div>
-
-      <!-- 3. 유앤아이의원 상봉망우점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">유앤아이의원 상봉망우점</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 중랑구 상봉동</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>8,360만원 대형 네트워크 지점 시공</strong><br>
-          레이저실 고부하 전열교환기 연동 · 4Way 무풍 카세트
-        </div>
-      </div>
-
-      <!-- 4. 유앤아이의원 파주운정점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">유앤아이의원 파주운정점</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 경기 파주시 운정신도시</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>신도시 신규 개원 공조 시공</strong><br>
-          프라이빗 시술실 1Way 개별 제어 · 중앙제어기 연동
-        </div>
-      </div>
-
-      <!-- 5. 유앤아이의원 다산점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">유앤아이의원 다산점</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 경기 남양주 다산신도시</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>다산 메디컬 타워 지점 시공</strong><br>
-          천장형 실내기 맞춤 배관 및 기밀시험 완료
-        </div>
-      </div>
-
-      <!-- 6. 뷰티온의원 서산점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">뷰티온의원 서산점</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 충남 서산시</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>4,180만원 지방 거점 병의원 시공</strong><br>
-          Multi-V 실외기 고양정 배관 · 층별 개별 계통 제어
-        </div>
-      </div>
-
-      <!-- 7. 뷰티온의원 화성향남점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">뷰티온의원 화성향남점</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 경기 화성시 향남읍</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>4,510만원 신규 개원 공조</strong><br>
-          에너지 1등급 인버터 장비 설계 · 인테리어 맞춤 마감
-        </div>
-      </div>
-
-      <!-- 8. 버틀러 성형외과의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">버틀러 성형외과의원</h3>
-            <span class="p-badge badge-plastic">성형외과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>4,840만원 프리미엄 성형외과 공조</strong><br>
-          무소음 덕트 공조 · 수술실 청정 환기 시스템 연동
-        </div>
-      </div>
-
-      <!-- 9. 케이셀의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">케이셀의원</h3>
-            <span class="p-badge badge-clinic">재생의학 클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>5,500만원 규모 클린룸 공조</strong><br>
-          항온 정밀 공조 배관 시공 및 시운전 감리 완료
-        </div>
-      </div>
-
-      <!-- 10. 오투성형외과의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">오투성형외과의원</h3>
-            <span class="p-badge badge-plastic">성형외과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>3,960만원 규모 맞춤 냉난방 시공</strong><br>
-          상담실·원장실 저소음 1Way 카세트 시공
-        </div>
-      </div>
-
-      <!-- 11. 오닉스 성형외과의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">오닉스 성형외과의원</h3>
-            <span class="p-badge badge-plastic">성형외과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>3,135만원 전문 성형외과 공조</strong><br>
-          회복실·처치실 개별 온도 제어 라인 구축
-        </div>
-      </div>
-
-      <!-- 12. 명동 롯데호텔 디에이의원 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">명동 롯데호텔 디에이의원</h3>
-            <span class="p-badge badge-derma">호텔 클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 중구 명동</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>특급호텔 내 프라이빗 클리닉</strong><br>
-          엄격한 소음·진동 기준 충족 저소음 공조
-        </div>
-      </div>
-
-      <!-- 13. 제너리스의원 여의도 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">제너리스의원 여의도</h3>
-            <span class="p-badge badge-derma">피부클리닉</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 영등포구 여의도</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>오피스 빌딩 내 의원 개원</strong><br>
-          2,420만원 규모 · 빌딩 공조 연동 및 전용 실외기 시공
-        </div>
-      </div>
-
-      <!-- 14. 리멤버피부과 용인점 -->
-      <div class="p-card" data-cat="derma">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">리멤버피부과 용인점</h3>
-            <span class="p-badge badge-derma">피부과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 경기 용인시</span>
-            <span>📅 2026</span>
-          </div>
-        </div>
-        <div class="p-spec">
-          <strong>2,046만원 피부과 네트워크</strong><br>
-          대기실 천장형 4Way 및 시술실 배관 완공
-        </div>
-      </div>
-
-      <!-- 15. 삼성온유외과 -->
       <div class="p-card" data-cat="ortho">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">삼성온유외과</h3>
-            <span class="p-badge badge-ortho">외과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">에스앤유안과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
         </div>
-        <div class="p-spec">
-          <strong>7,480만원 외과 전문 병원 시공</strong><br>
-          수술실 및 입원·회복실 독립 배관 공조 설계
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 16. 센트라스 삼성유외과 -->
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">명동 더그랜드 롯데호텔 디에이의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 중구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티블라썸의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">유앤아이의원 파주운정점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 파주시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">광주조은이플란트치과</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 광주시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
       <div class="p-card" data-cat="ortho">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">센트라스 삼성유외과</h3>
-            <span class="p-badge badge-ortho">외과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 성동구 왕십리</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">서울귀감이비인후과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
         </div>
-        <div class="p-spec">
-          <strong>2,530만원 대단지 메디컬 상가 시공</strong><br>
-          정밀 초음파실 무풍 쾌적 공조 · 드레인 배관 시공
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 17. 둔촌 백세팔팔정형외과의원 -->
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">도레성형외과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초대로77길</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
       <div class="p-card" data-cat="ortho">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">둔촌 백세팔팔정형외과의원</h3>
-            <span class="p-badge badge-ortho">정형외과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 강동구 둔촌동</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">주안역성모마디척의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
         </div>
-        <div class="p-spec">
-          <strong>2,587만원 정형외과 개원 시공</strong><br>
-          도수치료실·물리치료실 대형 환기 통합 공조
+        <div class="p-meta">
+          <span>📍 인천 미추홀구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 18. 주안역성모마디척의원 -->
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">모드치과의원 강남</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">유앤아이의원 상봉망우점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 중랑구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">로웰성형외과 의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">월드클래스치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 용인시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
       <div class="p-card" data-cat="ortho">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">주안역성모마디척의원</h3>
-            <span class="p-badge badge-ortho">정형외과 · 통증</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 인천 미추홀구 주안</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">센트라스 삼성유외과</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
         </div>
-        <div class="p-spec">
-          <strong>역세권 메디컬 빌딩 시공</strong><br>
-          X-ray실 및 진료실 저소음 고효율 실내기 배치
+        <div class="p-meta">
+          <span>📍 서울 성동구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 19. 서울귀감이비인후과 -->
       <div class="p-card" data-cat="ortho">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">서울귀감이비인후과</h3>
-            <span class="p-badge badge-ortho">이비인후과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">둔촌 백세팔팔정형외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
         </div>
-        <div class="p-spec">
-          <strong>청력검사실 특수 방음 공조</strong><br>
-          소음 제로 덕트 소음기 장착 및 진료실 무풍 에어컨
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 20. 365서울트윈치과의원 -->
-      <div class="p-card" data-cat="dental">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">365서울트윈치과의원</h3>
-            <span class="p-badge badge-dental">대형 치과</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">디와이피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
         </div>
-        <div class="p-spec">
-          <strong>2,850만원 365일 진료 대형 치과</strong><br>
-          컴프레서실 분리 환기 및 체어별 정밀 냉난방
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 21. 월드클래스치과의원 -->
-      <div class="p-card" data-cat="dental">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">월드클래스치과의원</h3>
-            <span class="p-badge badge-dental">치과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">우리신경외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
         </div>
-        <div class="p-spec">
-          <strong>3,510만원 1·2차 전층 확장 시공</strong><br>
-          임플란트 수술실 청정 공조 및 메디컬 전열교환기
+        <div class="p-meta">
+          <span>📍 경기 평택시</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 22. 모드치과의원 강남 -->
       <div class="p-card" data-cat="dental">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">모드치과의원 강남</h3>
-            <span class="p-badge badge-dental">치과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울 강남</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">365서울트윈치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
         </div>
-        <div class="p-spec">
-          <strong>2,684만원 강남 본점 시공</strong><br>
-          VIP 진료실 룸별 개별 제어 및 중앙 인버터 실외기
+        <div class="p-meta">
+          <span>📍 경기 김포시</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 23. 광주조은이플란트치과 -->
       <div class="p-card" data-cat="dental">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">광주조은이플란트치과</h3>
-            <span class="p-badge badge-dental">치과 전문</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 경기 광주시</span>
-            <span>📅 2026</span>
-          </div>
+        <div class="p-head">
+          <h3 class="p-name">연소아치과</h3>
+          <span class="p-badge badge-dental">치과</span>
         </div>
-        <div class="p-spec">
-          <strong>지역 중심 치과의원 시공</strong><br>
-          기공실 분진 배출 덕트 및 대기실 원형 카세트 시공
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2026</span>
         </div>
       </div>
-
-      <!-- 24. 자향한방병원 / 헤븐리병원 -->
-      <div class="p-card" data-cat="dental">
-        <div>
-          <div class="p-head">
-            <h3 class="p-name">자향한방병원</h3>
-            <span class="p-badge badge-clinic">한방병원</span>
-          </div>
-          <div class="p-meta">
-            <span>📍 서울</span>
-            <span>📅 2026</span>
-          </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">버틀러 성형외과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
         </div>
-        <div class="p-spec">
-          <strong>한방 입원실 및 탕전실 복합 공조</strong><br>
-          배기 덕트 독립 라인 및 병동별 쾌적 냉난방
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">강남아쥬르의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티온의원 서산점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 충남 서산시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">모리브의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">자향한방병원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 고양시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">헤븐리병원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 고양시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">삼성온유외과</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 평택시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">제너리스의원 여의도</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 영등포구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">이로성형외과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서대문구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">케이셀의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티온의원 화성향남점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">오닉스 성형외과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">유앤아이의원 다산점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 남양주시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">리멤버피부과 용인점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 용인시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">오투성형외과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">비쥬얼피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 세종 한누리대로</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">다봄치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 이천시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">연세푸르다치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">올리움피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 연수구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티온의원 속초점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 강원 속초시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">힐하우스 피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">맑은하늘이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 중구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">서울비뇨기과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울성장하는치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 과천시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">피어봄의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 송파구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">다건강한내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">테라피부과의원 강남</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">리오브 피부과 의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">서울삼성내과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 용인시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">영종센트럴피부과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 중구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">웹슬립마음의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">몸바른 한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">반에이치의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울미소앤치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 노원구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">루엘의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">더에스플란트치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">삼성빛정신건강의학과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">늘곁에 산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 용산구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">재원경희한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 영등포구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">미나산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">왕편한플란트치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 연천군</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">베리미의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 양주시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">아산 연 산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 영등포구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">연세피어라치과</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 구로구</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">서울온케어의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 남양주시</span>
+          <span>📅 2026</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">늘경희부부한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">파주 연세세브란스치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 파주시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">빈센트의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 중구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">헤브피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">팡클리닉</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울임플나무치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 광명시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">청담안즈피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">팔일오 의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">명인침한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 성동구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티스톤의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">센트럴치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 부천시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">청담산부인과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 안양시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">블랑산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">서초리한산부인과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">연세근본마취통증의학과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 김포시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티온의원 성남신흥점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">수지퍼스트내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 용인시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">에이든의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">대치퍼스트이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">둔촌봄날 이비인후과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">연세자람 정신건강의학과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">더율피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">센트럴강남성모안과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">미오르의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 대전 유성시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">행복한피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 노원구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">서울성모이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 충남 천안시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">리브성형외과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울진정치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 의정부시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티라운지의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">꿈의숲 산부인과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 성북구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">유앤아이의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">멜로우피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 도봉구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">프롬서울정신건강의학과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">디렉터의원 대전점</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 대전 서구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">에이블룸의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">최상산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">엔젤스피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 고양시</span>
+          <span>📅 2025</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">언제나봄산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">바로그의원 청주점</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 충북 청주시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">올바른 비뇨의학과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">나스 정형외과</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 동작구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">리드온 치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 안양시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">분당프리미어의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">제니스정형외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 영등포구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">뷰티온 의원 별내점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 남양주시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">오르세정형외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 성북구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">남동탄두리이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">남양바른탑치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울삼성치과</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 안양시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">무지개연합의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 구리시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">리엔장성형외과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">얼라이브 피부과의원 탕정</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 충남 아산시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울맥치과강서점</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강서구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">병점센트럴이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">바인허브 한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">삼성퍼스티어산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">철산센트럴내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 광명시</span>
+          <span>📅 2024</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">르쏘메 의원(Le Sommet clinic)</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">루원365 소아청소년과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">차오르다 의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 남양주시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">비오한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">강남레옹치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">굿모닝치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 동대문구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">서리풀성모여성의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">오늘이 행복한 치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">연세단단치과</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 파주시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">삼성드림내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">연세신명마취통증의학과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">충무로정형외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 중구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">뷰테스의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">더바른성모내과의원(The바른성모내과의원)</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">일산스카이내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 고양시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">반듯한방병원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">바노바기피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">더욱편한치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">두리이비인후과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 안양시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">청담아이소아치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">엘스타의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">지성한방병원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 양천구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울클리어치과교정치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 하남시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">아산힐링탑마취통증의학과의원 산본점</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 군포시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">바른키움소아청소년과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 양천구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">더페이스치과교정과치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 남양주시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">365 ON가정의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 중구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">아이러브안과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">그랑플란트 치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">바로본신경외과</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 여주시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">더 소중한 여성의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 성북구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">서울바른안과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 광진구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">삼성봄그린산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 화성시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">진 산부인과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강동구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">아이티치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 구로구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">베이의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">닥터스피부과의원 과천점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 과천시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">모베나의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 하남시</span>
+          <span>📅 2023</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">플로레스 피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 서초구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">가양성모내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강서구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">유앤아이의원 김포점</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 김포시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">세온내과의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 송파구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">문의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">연세샘유영상의학과</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 송파구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">밀리의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">로아 치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">연세마디윌의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">아산탑정형외과</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 군포시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">미르365한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">김&홍안과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 구로구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">이도튼튼치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">이포유(e4u) 치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 안산시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">세상의반 여성의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">솔솔이비인후과</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">맑음플러스이비인후과의원</h3>
+          <span class="p-badge badge-clinic">안과·이비인후</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 연수구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">마디웃는한의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">아이그램 성형외과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="ortho">
+        <div class="p-head">
+          <h3 class="p-name">서울 정석 정형외과의원</h3>
+          <span class="p-badge badge-ortho">정형·외과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 서구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">광교호수구강내과소아치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 수원시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">청이담한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">자연한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 광주시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">서울미소치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 충북 음성군</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">연세바로치과교정과치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 성남시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">페이스피부과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 마포구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">리블룸의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 강원 원주시</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">중앙의원</h3>
+          <span class="p-badge badge-clinic">클리닉</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 인천 계양구</span>
+          <span>📅 2022</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">수지한의원</h3>
+          <span class="p-badge badge-clinic">한의원·한방</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 용인시</span>
+          <span>📅 2021</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">아이원성형외과</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 강남구</span>
+          <span>📅 2021</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">화인치과의원</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 부천시</span>
+          <span>📅 2021</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="internal">
+        <div class="p-head">
+          <h3 class="p-name">메디본한의원</h3>
+          <span class="p-badge badge-clinic">내과·여성·소아</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 광명시</span>
+          <span>📅 2021</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="derma">
+        <div class="p-head">
+          <h3 class="p-name">강남재준성형외과의원</h3>
+          <span class="p-badge badge-derma">피부·성형</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 경기 평택시</span>
+          <span>📅 2021</span>
+        </div>
+      </div>
+      <div class="p-card" data-cat="dental">
+        <div class="p-head">
+          <h3 class="p-name">이수안심치과</h3>
+          <span class="p-badge badge-dental">치과</span>
+        </div>
+        <div class="p-meta">
+          <span>📍 서울 동작구</span>
+          <span>📅 2021</span>
         </div>
       </div>
     </div>
