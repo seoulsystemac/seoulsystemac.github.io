@@ -53,6 +53,7 @@
         "https://seoulsystem.co.kr/images/cases/onecell/03-chandelier-tline.jpg"
       ],
       "telephone": "+82-10-5691-1722",
+      "award": "LG전자 2025 최우수 Partner점 (2025.01.02, LG전자 한국영업본부 B2B그룹)",
       "email": "wjdgnswls2@gmail.com",
       "founder": {
         "@type": "Person",
@@ -590,6 +591,7 @@
 <section class="hero">
   <div class="hero-in">
     <div>
+      <a href="#award" class="award-badge">🏆 LG전자 선정 <b>2025 최우수 Partner점</b></a>
       <div class="hero-kicker">MEDICAL HVAC SPECIALIST</div>
       <h1>의료 공간의 공기를<br><em>도면부터 완벽하게</em> 설계합니다</h1>
       <p>피부과 · 성형외과 · 정형외과 · 내과 · 치과 개원 현장의 LG · 삼성 시스템에어컨 전문 시공. CAD 도면 기반 정밀 부하 계산부터 배관·전열교환기(환기), 사후 관리까지 원스톱으로 책임집니다.</p>
@@ -646,6 +648,30 @@
       <div class="icon-pill">🛠️</div>
       <h3>개원 일정에 맞춘 공정 관리</h3>
       <p>병원 전문 인테리어 파트너(목공·전기·소방)와 긴밀히 협업해 지연 없이 개원 일정에 딱 맞춰 시운전까지 완료합니다.</p>
+    </div>
+  </div>
+  <!-- Award: 매년 갱신 시 이미지 파일명과 연도·날짜만 교체 -->
+  <style>
+    .award-badge { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px; background: #fef3c7; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 600; }
+    .award-badge b { font-weight: 800; }
+    .award { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 32px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); scroll-margin-top: 90px; }
+    .award figure { margin: 0; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+    .award figure img { width: 100%; height: auto; display: block; }
+    .award figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .award-kicker { font-size: 12px; font-weight: 800; letter-spacing: .08em; color: #b45309; margin-bottom: 8px; }
+    .award h3 { margin: 0 0 10px; font-size: 22px; }
+    .award p { margin: 0 0 8px; color: var(--muted); }
+    .award .award-meta { font-size: 13px; }
+    @media (max-width: 768px) { .award { grid-template-columns: 1fr; gap: 16px; padding: 16px; } .award h3 { font-size: 19px; } }
+  </style>
+  <div class="award" id="award">
+    <figure class="zoomable"><img loading="lazy" src="images/award/lg-partner-2025.jpg" alt="LG전자 2025 최우수 Partner점 인증서 - (주)서울시스템에어컨" width="900" height="630"><figcaption>LG전자 2025 최우수 Partner점 인증서</figcaption></figure>
+    <div>
+      <div class="award-kicker">🏆 PARTNER AWARD</div>
+      <h3>LG전자 선정 2025 최우수 Partner점</h3>
+      <p>LG전자와의 지속적인 파트너십과 시스템에어컨 판매·시공 실적을 인정받아 <b>2025년 최우수 Partner점</b>으로 인증받았습니다.</p>
+      <p>제조사와 긴밀히 협업하는 파트너로서 장비 선정부터 시공, 개원 후 A/S까지 책임지고 연결해 드립니다.</p>
+      <p class="award-meta">LG전자 한국영업본부 B2B그룹 · 2025년 1월 2일 인증</p>
     </div>
   </div>
 </section>
@@ -7267,7 +7293,7 @@
     (function () {
       var box = document.getElementById('fcBox'), bImg = box.querySelector('img'), bCap = box.querySelector('p');
       document.addEventListener('click', function (e) {
-        var fig = e.target.closest && e.target.closest('.fc-grid .fc-item'); if (!fig) return;
+        var fig = e.target.closest && e.target.closest('.fc-grid .fc-item, figure.zoomable'); if (!fig) return;
         var img = fig.querySelector('img');
         bImg.src = img.src; bImg.alt = img.alt; bCap.textContent = fig.querySelector('figcaption').textContent;
         box.classList.add('on');
