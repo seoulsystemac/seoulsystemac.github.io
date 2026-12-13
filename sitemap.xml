@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://seoulsystem.co.kr/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/og-image.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/01-tline-coffered.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/03-chandelier-tline.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/09-arch-line.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/08-ornament-line-round.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/04-cafe-square-diffusers.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/06-corridor-square.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/10-corridor-line.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/02-samsung-controllers.jpg</image:loc></image:image>
   </url>
 </urlset>
