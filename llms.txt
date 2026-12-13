@@ -44,6 +44,7 @@
 - 정형외과·신경외과: https://seoulsystem.co.kr/clinic/orthopedics.html
 - 이비인후과·안과: https://seoulsystem.co.kr/clinic/ent-eye.html
 - 내과·소아과·산부인과: https://seoulsystem.co.kr/clinic/internal.html
+- 첨단재생의료 수술실 공조(FFU·전열교환기·적합 서류, 20곳+ 시공): https://seoulsystem.co.kr/clinic/regenerative.html
 
 ## 시공 진행 절차
 1. 도면(CAD/PDF) 접수 및 현장 실측
