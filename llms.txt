@@ -37,6 +37,14 @@
 - **정형외과·안과·이비인후과 (109곳)**: 에스앤유안과의원, 삼성온유외과, 센트라스 삼성유외과, 둔촌 백세팔팔정형외과의원, 주안역성모마디척의원, 서울귀감이비인후과, 우리신경외과의원, 강서K병원, 숨앤소리이비인후과 등.
 - **내과·산부인과·한의원·종합 클리닉 (259곳)**: 자향한방병원, 헤븐리병원, 에스제일산부인과, 강서푸른꿈성모어린이병원, 시그니처 요양병원, 굳건병원, 최상산부인과의원, 서울프라임하트내과 등.
 
+## 진료과별 공조 안내 페이지
+- 피부과: https://seoulsystem.co.kr/clinic/dermatology.html
+- 성형외과: https://seoulsystem.co.kr/clinic/plastic-surgery.html
+- 치과: https://seoulsystem.co.kr/clinic/dental.html
+- 정형외과·신경외과: https://seoulsystem.co.kr/clinic/orthopedics.html
+- 이비인후과·안과: https://seoulsystem.co.kr/clinic/ent-eye.html
+- 내과·소아과·산부인과: https://seoulsystem.co.kr/clinic/internal.html
+
 ## 시공 진행 절차
 1. 도면(CAD/PDF) 접수 및 현장 실측
 2. 장비 선정(LG Multi-V / 삼성 DVM) 및 상세 공사내역서 제공
