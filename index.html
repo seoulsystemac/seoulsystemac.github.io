@@ -30,7 +30,13 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-XL3DGLXMPP');
+  (function () {
+    var m = location.search.match(/[?&]internal=([01])/), s = null;
+    try { if (m) localStorage.setItem('ss_internal', m[1]); s = localStorage.getItem('ss_internal'); } catch (e) {}
+    var internal = s === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    gtag('config', 'G-XL3DGLXMPP', internal ? { traffic_type: 'internal' } : {});
+    if (m) alert(m[1] === '1' ? '이 기기는 내부 방문으로 표시됩니다 (방문 통계에서 제외).' : '내부 방문 표시를 해제했습니다.');
+  })();
 </script>
 <script type="application/ld+json">
 {
@@ -7669,14 +7675,20 @@
   .btn-kakao { background: #FEE500 !important; color: #191919 !important; border-color: #FEE500 !important; }
 </style>
 <nav class="m-cta" aria-label="빠른 상담">
-  <a class="m-call" href="tel:010-5691-1722" onclick="if(typeof gtag==='function')gtag('event','click_call',{event_category:'contact',event_label:'mobile_bar'})">📞 전화</a>
+  <a class="m-call" href="tel:010-5691-1722">📞 전화</a>
   <a class="m-kakao" href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="mobile_bar">💬 카톡</a>
-  <a class="m-quote" href="#inquiry" onclick="if(typeof gtag==='function')gtag('event','click_quote',{event_category:'contact',event_label:'mobile_bar'})">무료 견적</a>
+  <a class="m-quote" href="#inquiry">무료 견적</a>
 </nav>
 <script>
+  // 전화·카톡·견적 버튼 클릭 기록 (모든 버튼 공통)
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-kakao]');
-    if (a && typeof gtag === 'function') gtag('event', 'click_kakao', { event_category: 'contact', event_label: a.getAttribute('data-kakao') });
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
+    var h = a.getAttribute('href');
+    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : h === '#inquiry' ? 'click_quote' : null;
+    if (!ev) return;
+    var sec = a.closest('.m-cta') ? null : a.closest('section,nav,footer,header,form');
+    var label = a.getAttribute('data-kakao') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
+    gtag('event', ev, { event_category: 'contact', event_label: label });
   });
 </script>
 </body>
