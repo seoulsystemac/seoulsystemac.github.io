@@ -30,7 +30,7 @@
 
 ## 대표 시공 사례
 - **원셀의원 (2025년 준공)**: 삼성 시스템에어컨 덕트형(천장 은폐). T라인 디퓨저·사각 디퓨저·원형 디퓨저 토출, 벽면 리턴 그릴, 엘리베이터홀·VIP상담실·메인홀 등 구역별 개별 컨트롤러. 클래식 몰딩·샹들리에·미러 천장 디자인을 해치지 않도록 설계. 사진: https://seoulsystem.co.kr/cases.html#onecell
-- **용인 수지구 풍덕천동 연세바로치과 (2026년)**: LG Multi V Super 5 실외기 1대, 1Way·4Way·원형 카세트 8대, 배관 80m·추가 냉매 7,800g, 10실 종합제어기. Testo 552 진공게이지로 배관 진공 작업. 사진: https://seoulsystem.co.kr/cases.html#yongin-baro
+- **용인 수지구 풍덕천동 연세바로치과 (2026년)**: LG Multi V Super 5 실외기 1대, 1Way·4Way·원형 카세트 8대, 배관 80m·추가 냉매 7.8kg, 10실 종합제어기. Testo 552 진공게이지로 배관 진공 작업. 사진: https://seoulsystem.co.kr/cases.html#yongin-baro
 - **인천 주안동 365서울으뜸치과 (2026년)**: LG Multi V 실외기 5대, 1Way·4Way 카세트, 힘펠 전열교환기, 16실 중앙제어기. 냉난방 평면도(A-103) 설계, LG 시운전 점검표(실내기 14대·배관 102m·추가 냉매 11.3kg). 사진: https://seoulsystem.co.kr/cases.html#juan-365
 - **마곡 닥터스피부과의원 (2026년)**: LG Multi V·Multi V S, 1Way·4Way·원형 카세트, 10구역 중앙제어기. 덕트 보온·기밀 시험, LG 시운전 점검표(2026.10.21). 사진: https://seoulsystem.co.kr/cases.html#magok-doctors
 - **파주 야당동 유앤아이의원 (2026년)**: LG Multi V S 실외기 4계통(12마력×3·5마력), 1Way·4Way 카세트, 계통별 LG 시운전 점검표. 사진: https://seoulsystem.co.kr/cases.html#uandi-paju
