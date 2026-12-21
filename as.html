@@ -105,9 +105,10 @@
         <button class="btn" id="bizBtn" type="button">확인</button>
       </div>
       <p class="hint">시공 정보와 도면은 해당 병원의 사업자등록번호를 입력한 경우에만 열립니다.</p>
+      <p style="margin:10px 0 0;font-size:14px">사업자등록번호를 모르시나요? <a href="#" id="noBizLink" style="color:var(--accent);font-weight:700;text-decoration:underline">번호 없이 AS 접수하기 →</a><br><span class="hint">번호 없이도 접수됩니다. 담당자가 병원을 확인해 연락드립니다.</span></p>
     </div>
     <div class="msg" id="findMsg"></div>
-    <p class="hint" style="margin-top:14px">목록에 병원이 없나요? <a href="#" id="manualLink" style="color:var(--accent);font-weight:700;text-decoration:underline">직접 입력하고 접수하기</a></p>
+    <p class="hint" style="margin-top:14px">목록에 병원이 없거나 사업자번호를 모르시나요? <a href="#" id="manualLink" style="color:var(--accent);font-weight:700;text-decoration:underline">직접 입력하고 접수하기</a></p>
   </section>
 
   <section class="card hidden" id="stepInfo">
@@ -399,9 +400,18 @@
     $('stepInfo').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  var NOBIZ = null;
+  $('noBizLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    var keep = CUR;
+    $('manualLink').click();
+    NOBIZ = keep;
+    if (keep) { $('mName').value = keep[1]; }
+    gtag('event', 'as_nobiz', {});
+  });
   $('manualLink').addEventListener('click', function (e) {
     e.preventDefault();
-    CUST = null;
+    CUST = null; NOBIZ = null;
     $('stepInfo').classList.add('hidden');
     $('manualFields').classList.remove('hidden');
     $('mName').value = q.value.trim();
@@ -456,7 +466,7 @@
     if (!sym && !$('detail').value.trim()) { msg(m, 'err', '증상을 골라 주시거나 내용을 적어 주세요.'); return; }
     if (!$('agree').checked) { msg(m, 'err', '정보 수집·이용에 동의해 주세요.'); return; }
     this.disabled = true; msg(m, 'info', '접수 중…');
-    var verified = CUST ? '사업자번호 확인됨 (' + CUST.hid + ')' + (SELF ? ' · 고객 확인 도면: ' + SELDRAW + ' [' + SELF + ']' : '') : '직접 입력 (미확인)';
+    var verified = CUST ? '사업자번호 확인됨 (' + CUST.hid + ')' + (SELF ? ' · 고객 확인 도면: ' + SELDRAW + ' [' + SELF + ']' : '') : (NOBIZ ? '목록에서 선택 · 사업자번호 모름 (' + NOBIZ[0] + ' ' + NOBIZ[1] + ')' : '직접 입력 (미확인)');
     var room = $('room').value.trim(), detail = $('detail').value.trim(), who = $('who').value.trim();
     try {
       // 1) 구글 시트 저장 → 접수번호
