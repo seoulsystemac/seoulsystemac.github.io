@@ -748,6 +748,7 @@
       <a href="#featured">시공 사례</a>
       <a href="#process">진행 절차</a>
       <a href="#inquiry">견적 문의</a>
+      <a href="as.html" style="color:var(--accent);font-weight:700">AS 접수</a>
     </nav>
   </div>
 </header>
@@ -758,21 +759,21 @@
       <div class="xmas-badge">🎄 2026 성탄절 · 한 해 동안 보내주신 신뢰에 감사드립니다</div>
       <a href="#award" class="award-badge">🏆 LG전자 선정 <b>2024·2025 2년 연속 최우수 Partner점</b></a>
       <div class="hero-kicker">MEDICAL HVAC SPECIALIST</div>
-      <h1>의료 공간의 공기를<br><em>도면부터 완벽하게</em> 설계합니다</h1>
+      <h1><span style="display:block;font-size:.46em;letter-spacing:0;font-weight:800;color:#0284c7;margin-bottom:10px">병원·의원 시스템에어컨 설계·시공</span>의료 공간의 공기를<br><em>도면부터 완벽하게</em> 설계합니다</h1>
       <p>피부과 · 성형외과 · 정형외과 · 내과 · 치과 개원 현장의 LG · 삼성 시스템에어컨 전문 시공. CAD 도면 기반 정밀 부하 계산부터 배관·전열교환기(환기), 사후 관리까지 원스톱으로 책임집니다.</p>
       <div class="hero-btns">
         <a href="#inquiry" class="btn-main">빠른 견적 문의</a>
         <a href="tel:010-5691-1722" class="btn-sub">📞 전화 상담 연결</a>
         <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" class="btn-sub btn-kakao" data-kakao="hero">💬 카톡 상담</a>
-        <a href="as.html" class="btn-sub btn-as" data-kakao="hero_as" title="시공 병원 AS 접수 · 병원 이름으로 시공 정보와 도면을 찾아 접수">🔧 AS 접수</a>
+        <a href="as.html" class="btn-sub btn-as" data-as="hero" title="시공 병원 AS 접수 · 병원 이름으로 시공 정보와 도면을 찾아 접수">🔧 AS 접수</a>
       </div>
     </div>
     <div class="hero-card">
       <div class="hero-stat-grid">
-        <div class="stat-box">
-          <div class="num blue">온라인 AS</div>
+        <a class="stat-box" href="as.html" data-as="hero_stat" style="display:block;text-decoration:none;color:inherit">
+          <div class="num blue">온라인 AS →</div>
           <div class="lbl">접수 · 처리 결과 · 사진까지 홈페이지에서</div>
-        </div>
+        </a>
         <div class="stat-box">
           <div class="num">1,000+ Clinics</div>
           <div class="lbl">2021년~ 전국 병·의원 누적 시공</div>
@@ -7627,6 +7628,20 @@
   </div>
 </section>
 
+<!-- 중간 견적 바 (2026-12-22) -->
+<section class="sec" style="padding-top:0;padding-bottom:10px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border-radius:18px;padding:22px 26px">
+    <div>
+      <div style="font-size:19px;font-weight:800">도면(PDF·DWG) 보내고 견적 받기</div>
+      <div style="font-size:14px;opacity:.9;margin-top:4px">실별 부하 계산 후 LG·삼성 장비 구성과 상세 공사내역을 회신해 드립니다. 전국 시공 (제주도 포함)</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="#inquiry" style="background:#fff;color:#0369a1;font-weight:800;padding:12px 18px;border-radius:12px;text-decoration:none">견적 문의하기 →</a>
+      <a href="tel:010-5691-1722" style="background:rgba(255,255,255,.15);color:#fff;font-weight:700;padding:12px 16px;border-radius:12px;text-decoration:none;border:1px solid rgba(255,255,255,.4)">📞 전화 상담</a>
+    </div>
+  </div>
+</section>
+
 <!-- Process Section -->
 <section class="proc-wrap" id="process">
   <div class="sec">
@@ -7656,7 +7671,7 @@
       <div class="step">
         <div class="step-no">04</div>
         <h4>시운전 · 하자 2년 보증 · A/S</h4>
-        <p>계통별 시운전 점검 및 인수인계, 설치 하자 2년 보증과 개원 후 신속한 직통 A/S 대응</p>
+        <p>계통별 시운전 점검 및 인수인계, 설치 하자 2년 보증과 개원 후 신속한 직통 A/S 대응 · <a href="as.html" data-as="process" style="color:var(--accent);font-weight:700">온라인 AS 접수 →</a></p>
       </div>
     </div>
   </div>
@@ -7686,7 +7701,7 @@
     </div>
     <div class="card">
       <h3>Q. 개원 후 A/S나 점검 지원은 어떻게 되나요?</h3>
-      <p>제조사 정품 자재 책임 시공을 원칙으로 하며, 설치 하자는 2년간 보증합니다. 개원 후 진료 중 이상 발생 시 직통 채널을 통해 빠르게 현장을 확인하고 조치합니다.</p>
+      <p>제조사 정품 자재 책임 시공을 원칙으로 하며, 설치 하자는 2년간 보증합니다. 개원 후 진료 중 이상 발생 시 직통 채널을 통해 빠르게 현장을 확인하고 조치합니다. <a href="as.html" data-as="faq" style="color:var(--accent);font-weight:700">홈페이지에서 AS 접수</a>하시면 처리 결과와 사진까지 확인하실 수 있습니다.</p>
     </div>
   </div>
 </section>
@@ -7754,7 +7769,7 @@
         <input type="checkbox" id="qBot" tabindex="-1" autocomplete="off" style="display:none">
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#64748b;margin:4px 0 12px;cursor:pointer">
           <input type="checkbox" id="qAgree" required style="margin-top:3px">
-          <span>상담을 위한 개인정보(병원명·성함·연락처·현장 지역)와 첨부 도면의 수집·이용에 동의합니다. 수집된 정보는 견적 상담 목적으로만 사용되며 상담 완료 후 1년간 보관 뒤 파기합니다.</span>
+          <span>상담을 위한 개인정보(병원명·성함·연락처·현장 지역)와 첨부 도면의 수집·이용에 동의합니다. 수집된 정보는 견적 상담 목적으로만 사용되며 상담 완료 후 1년간 보관 뒤 파기합니다. <a href="privacy.html" target="_blank" style="color:var(--accent);text-decoration:underline">개인정보처리방침</a></span>
         </label>
         <button type="submit" class="submit-btn">빠른 견적 상담 신청하기</button>
         <div class="submit-msg" id="subMsg"></div>
@@ -7771,7 +7786,8 @@
       본사: 서울특별시 금천구 디지털로10길 78, 12층 1229호 (가산테라타워) · 창고: 서울특별시 금천구 가산로3길 37
     </div>
     <div>
-      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com
+      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com<br>
+      <a href="as.html" data-as="footer" style="color:var(--accent);font-weight:700">🔧 AS 접수</a> · <a href="privacy.html" style="font-weight:700;color:inherit;text-decoration:underline">개인정보처리방침</a>
     </div>
   </div>
 </footer>
@@ -7945,10 +7961,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
     var h = a.getAttribute('href');
-    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : h === '#inquiry' ? 'click_quote' : null;
+    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : h === '#inquiry' ? 'click_quote' : /(^|\/)as\.html/.test(h) ? 'click_as' : null;
     if (!ev) return;
     var sec = a.closest('.m-cta') ? null : a.closest('section,nav,footer,header,form');
-    var label = a.getAttribute('data-kakao') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
+    var label = a.getAttribute('data-kakao') || a.getAttribute('data-as') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
     gtag('event', ev, { event_category: 'contact', event_label: label });
   });
 </script>
@@ -7985,7 +8001,11 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   var SITE_CAT = { derma: 'derma', plastic: 'derma', dental: 'dental', internal: 'internal', women: 'internal', oriental: 'internal', etc: 'internal', ent: 'ortho', ortho: 'ortho' };
   var SITE_STEP = 8, SITE_SHOWN = SITE_STEP;
   function sitesFor(cat) { return PF_SITES.filter(function (s) { return cat === 'all' || SITE_CAT[s[3]] === cat; }); }
-  function siteLabel(s) { return s[1] ? s[1] + ' ' + s[2] : s[2] + ' 개원 현장'; }
+  function siteBase(s) { return s[1] ? s[1] + ' ' + s[2] : s[2] + ' 개원 현장'; }
+  var SLN = {}, SLI = {};
+  PF_SITES.slice().sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }).forEach(function (s) { var b = siteBase(s); SLN[b] = (SLN[b] || 0) + 1; });
+  PF_SITES.slice().sort(function (a, b) { return a[0] < b[0] ? -1 : 1; }).forEach(function (s) { var b = siteBase(s); if (SLN[b] > 1) { SLI[b] = (SLI[b] || 0) + 1; s.lb = b.replace(/ 현장$/, '') + ' ' + String.fromCharCode(64 + SLI[b]) + '현장'; } else s.lb = b; });
+  function siteLabel(s) { return s.lb || siteBase(s); }
   function siteImg(s, k) { return 'images/sites/s' + s[0] + '-' + k + '.jpg'; }
   function hbtn(idx) {
     var h = PF_HOSP[idx];

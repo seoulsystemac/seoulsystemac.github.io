@@ -638,7 +638,7 @@
       <a href="index.html#track-record">시공 실적</a>
       <a href="cases.html" aria-current="page" style="color: var(--accent); font-weight: 700;">시공 사례</a>
       <a href="index.html#process">진행 절차</a>
-      <a href="#inquiry">견적 문의</a>
+      <a href="#inquiry">견적 문의</a> <a href="as.html" style="color:var(--accent);font-weight:700">AS 접수</a>
     </nav>
   </div>
 </header>
@@ -1228,7 +1228,11 @@
         b.innerHTML = c[1] + '<span>' + n + '</span>'; if (c[0] === 'all') b.className = 'on';
         fil.appendChild(b);
       });
-      function label(x) { return x[1] ? x[1] + ' ' + x[2] : x[2] + ' 개원 현장'; }
+      function base(x) { return x[1] ? x[1] + ' ' + x[2] : x[2] + ' 개원 현장'; }
+      var LBN = {}, LBI = {};
+      D.forEach(function (x) { var b = base(x); LBN[b] = (LBN[b] || 0) + 1; });
+      D.forEach(function (x) { var b = base(x); if (LBN[b] > 1) { LBI[b] = (LBI[b] || 0) + 1; x.lb = b.replace(/ 현장$/, '') + ' ' + String.fromCharCode(64 + LBI[b]) + '현장'; } else x.lb = b; });
+      function label(x) { return x.lb || base(x); }
       function card(x) {
         var el = document.createElement('div'); el.className = 'as-card';
         var h = '<div class="as-ph">', lb = label(x);
@@ -1351,7 +1355,7 @@
         <input type="checkbox" id="qBot" tabindex="-1" autocomplete="off" style="display:none">
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#64748b;margin:4px 0 12px;cursor:pointer">
           <input type="checkbox" id="qAgree" required style="margin-top:3px">
-          <span>상담을 위한 개인정보(병원명·성함·연락처·현장 지역)와 첨부 도면의 수집·이용에 동의합니다. 수집된 정보는 견적 상담 목적으로만 사용되며 상담 완료 후 1년간 보관 뒤 파기합니다.</span>
+          <span>상담을 위한 개인정보(병원명·성함·연락처·현장 지역)와 첨부 도면의 수집·이용에 동의합니다. 수집된 정보는 견적 상담 목적으로만 사용되며 상담 완료 후 1년간 보관 뒤 파기합니다. <a href="privacy.html" target="_blank" style="color:var(--accent);text-decoration:underline">개인정보처리방침</a></span>
         </label>
         <button type="submit" class="submit-btn">빠른 견적 상담 신청하기</button>
         <div class="submit-msg" id="subMsg"></div>
@@ -1368,7 +1372,7 @@
       본사: 서울특별시 금천구 디지털로10길 78, 12층 1229호 (가산테라타워) · 창고: 서울특별시 금천구 가산로3길 37
     </div>
     <div>
-      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com
+      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com<br><a href="as.html" data-as="footer" style="color:var(--accent);font-weight:700">🔧 AS 접수</a> · <a href="privacy.html" style="font-weight:700;color:inherit;text-decoration:underline">개인정보처리방침</a>
     </div>
   </div>
 </footer>
@@ -1496,10 +1500,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
     var h = a.getAttribute('href');
-    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : (h === '#inquiry' || /#inquiry$/.test(h)) ? 'click_quote' : null;
+    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : (h === '#inquiry' || /#inquiry$/.test(h)) ? 'click_quote' : /(^|\/)as\.html/.test(h) ? 'click_as' : null;
     if (!ev) return;
     var sec = a.closest('.m-cta') ? null : a.closest('section,nav,footer,header,form');
-    var label = a.getAttribute('data-kakao') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
+    var label = a.getAttribute('data-kakao') || a.getAttribute('data-as') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
     gtag('event', ev, { event_category: 'contact', event_label: label });
   });
 </script>
