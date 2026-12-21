@@ -342,6 +342,29 @@
       if (d.img && c.f === d.img.f) s += 1;
       return s;
     }
+    // 고객 화면: 이 병원 이름이 들어간 도면만, 주소와 다른 지역 지점은 빼기 (혼선 방지)
+    if (!admin) {
+      var core = String(d.name || '').replace(/\(.*?\)/g, '').replace(/\s/g, '').replace(/(성형외과|피부과|치과|한의원|안과|산부인과|정형외과|이비인후과|내과|외과|의원|병원|클리닉)+$/, '');
+      var key = core.slice(0, 2);
+      var PL = '서울 강남 서초 송파 강동 강서 마곡 목동 청담 신사 논현 압구정 잠실 여의도 영등포 동대문 성수 분당 판교 일산 동탄 수원 성남 안양 광명 평택 김포 시흥 안산 이천 인천 검단 부천 대전 대구 부산 광주 울산 제주 춘천 청주 천안 서산 속초 김천 원주 전주 창원'.split(' ');
+      PL = PL.concat('남양주 과천 여수 호계 철산 광교 하남 구리 의정부 고양 파주 용인 화성 오산 군포 의왕 세종 포항 경주 목포 순천 강릉 제천 충주 구미 진주 양산 김해 거제 반포 잠원 방배 역삼 대치 삼성 개포 도곡 천호 길동 명일 고덕 문정 가락 방이 홍대 합정 망원 연남 신촌 이대 종로 명동 을지로 성북 노원 상계 중계 미아 수유 은평 불광 연신내 구로 신도림 가산 금천 관악 신림 사당 이수 동작 노량진 용산 이태원 한남 옥수 왕십리 건대 구의 광진 면목 중랑 상봉 청량리 회기 전농 답십리 장안 목동 신정 화곡 발산 등촌 염창 당산 문래 신길 대림 공덕 마포 상암 북아현 인계 영통 망포 정자 서현 미금 야탑 범계 평촌 산본 중동 상동 송도 청라 구월 부평 계양 작전 배곧 정왕 고잔 중앙'.split(' '));
+      var nm = String(d.name || '').replace(/\s/g, '');
+      var SP = /(치과|한의원|한방|산부인과|여성|안과|이비인후과|비뇨|소아|정형외과|통증|재활의학|신경외과|영상의학|가정의학|정신건강|내과|피부과|성형외과|약국|동물)/g;
+      var hs = nm.match(SP) || [];
+      var kept = list.filter(function (c) {
+        var t = String(c.t || '').replace(/\s/g, '');
+        if (key.length < 2 || t.indexOf(key) < 0) return !!(d.img && c.f === d.img.f);
+        // 다른 지역 이름이 들어 있으면 다른 지점
+        for (var i = 0; i < PL.length; i++) { var p = PL[i]; if (p.length >= 2 && t.indexOf(p) >= 0 && addr.indexOf(p) < 0 && nm.indexOf(p) < 0) return false; }
+        var m = t.match(/([가-힣]{2,})(동|구|시)(?=[가-힣\s]|$)/);
+        if (m && addr.indexOf(m[1]) < 0 && nm.indexOf(m[1]) < 0 && m[1] !== core) return false;
+        // 진료과가 다르면 다른 병원
+        var cs = t.match(SP) || [];
+        if (hs.length && cs.length && !cs.some(function (x) { return hs.indexOf(x) >= 0; })) return false;
+        return true;
+      });
+      list = kept;
+    }
     list = list.map(function (c, i) { return { c: c, s: score(c), i: i }; }).sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); }).map(function (x) { return x.c; });
     if (!list.length) { box.innerHTML = '<p class="hint">이 현장의 도면은 접수 후 담당자가 확인합니다.</p>'; SELDRAW = ''; return; }
     var head = '';
