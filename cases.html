@@ -1480,6 +1480,8 @@
 (function () {
   var cv = document.getElementById('snow-layer');
   if (!cv || !cv.getContext) return;
+  // 2026-12-26 00:00(KST)부터 자동 종료
+  if (Date.now() >= Date.parse('2026-12-26T00:00:00+09:00')) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
   var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   if (mq && mq.matches) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
   var ctx = cv.getContext('2d');
