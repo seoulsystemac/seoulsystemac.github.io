@@ -493,7 +493,8 @@
   // ---------- admin ----------
   var ADM = null;
   $('admLink').addEventListener('click', function (e) { e.preventDefault(); $('admin').classList.remove('hidden'); $('admPw').focus(); $('admin').scrollIntoView({ behavior: 'smooth' }); });
-  if (location.hash === '#admin') $('admin').classList.remove('hidden');
+  function admHash() { if (location.hash === '#admin') { $('admin').classList.remove('hidden'); setTimeout(function () { $('admin').scrollIntoView({ behavior: 'smooth' }); }, 300); } }
+  admHash(); window.addEventListener('hashchange', admHash);
   $('admPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('admBtn').click(); });
   $('admBtn').addEventListener('click', async function () {
     await loadList();
