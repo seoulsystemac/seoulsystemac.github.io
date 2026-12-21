@@ -196,7 +196,7 @@
       <div id="siteBox" class="hidden">
         <div id="sListView">
           <div class="row" style="grid-template-columns:1fr auto"><input id="sQ" placeholder="현장 이름 · 주소 · 건축주 검색"><button class="btn" type="button" id="sAdd">+ 현장 추가</button></div>
-          <div class="chips" id="sFil" style="margin-top:10px"><button class="btn" type="button" data-st="진행중">진행중</button><button class="btn sub" type="button" data-st="준공">준공</button><button class="btn sub" type="button" data-st="">전체</button></div>
+          <div class="chips" id="sFil" style="margin-top:10px"><button class="btn" type="button" data-st="진행중">진행중</button><button class="btn sub" type="button" data-st="정산중">정산중</button><button class="btn sub" type="button" data-st="완료">완료</button><button class="btn sub" type="button" data-st="">전체</button></div>
           <p class="hint" id="sCount">불러오는 중…</p>
           <div class="adm-list" id="sList"></div>
         </div>
@@ -205,15 +205,18 @@
           <div class="card" style="margin:12px 0">
             <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
               <div><h2 id="sTitle" style="margin:0 0 4px"></h2><div class="hint" id="sSub"></div></div>
-              <button class="btn sub" type="button" id="sEditBtn" style="padding:8px 12px;flex:none">정보 수정</button>
+              <div style="display:flex;gap:6px;flex:none"><button class="btn" type="button" id="sDoneBtn" style="padding:8px 12px;flex:none">✔ 완료</button><button class="btn sub" type="button" id="sEditBtn" style="padding:8px 12px;flex:none">정보 수정</button></div>
             </div>
+            <div id="sInfo"></div>
             <form id="sForm" class="hidden" style="margin-top:12px">
               <label>현장 이름 *</label><input id="fName" required placeholder="예: 반포 OO피부과">
               <label>주소</label><input id="fAddr" placeholder="예: 서울 서초구 OO로 12, 3층">
+              <div class="row"><div><label>현장소장 이름</label><input id="fBoss" placeholder="예: 홍길동"></div><div><label>현장소장 전화번호</label><input id="fBossTel" type="tel" inputmode="tel" placeholder="010-0000-0000"></div></div>
+              <label>특이사항 (직원 모두 공유)</label><textarea id="fIssue" rows="3" placeholder="예: 출입 09시 이후, 주차 불가 · 뒷문 이용, 천장고 낮음, 비밀번호 등"></textarea>
               <label>건축주 · 원장님 · 인테리어 업체</label><input id="fClient">
               <div class="row"><div><label>지역 (홈페이지 표시용)</label><input id="fRegion" placeholder="예: 서울 반포"></div><div><label>진료과 (홈페이지 표시용)</label><input id="fSpec" list="specList" placeholder="예: 피부과"></div></div>
               <datalist id="specList"><option>피부과</option><option>성형외과</option><option>치과</option><option>정형외과</option><option>신경외과</option><option>재활의학과</option><option>통증의학과</option><option>내과</option><option>소아청소년과</option><option>산부인과</option><option>여성의원</option><option>이비인후과</option><option>안과</option><option>한의원</option><option>비뇨의학과</option><option>정신건강의학과</option><option>가정의학과</option><option>검진센터</option><option>의원</option></datalist>
-              <label>상태</label><select id="fStatus"><option>진행중</option><option>준공</option><option>보류</option></select>
+              <label>상태</label><select id="fStatus"><option>진행중</option><option>정산중</option><option>완료</option><option>보류</option></select>
               <label>메모</label><textarea id="fNote" rows="2"></textarea>
               <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="submit">저장</button><button class="btn sub" type="button" id="fCancel">취소</button></div>
               <div class="msg" id="fMsg"></div>
@@ -747,12 +750,12 @@
     var q = $('sQ').value.trim().toLowerCase().replace(/\s+/g, '');
     var res = SITES.filter(function (s) {
       if (SFIL && s.status !== SFIL) return false;
-      return !q || (s.name + s.addr + s.client + s.region + s.spec + s.note).toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0;
+      return !q || (s.name + s.addr + s.client + s.region + s.spec + s.note + (s.boss || '') + (s.issue || '')).toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0;
     });
     res.sort(function (a, b) { return (b.updated || '').localeCompare(a.updated || ''); });
     $('sCount').textContent = (SFIL || '전체') + ' ' + res.length + '곳' + (SITES.length !== res.length ? ' (전체 ' + SITES.length + '곳)' : '');
     $('sList').innerHTML = res.map(function (s) {
-      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '준공' ? 'g' : s.status === '진행중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
+      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '완료' ? 'g' : s.status === '진행중' || s.status === '정산중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + (s.boss ? '소장 ' + esc(s.boss) + ' · ' : '') + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
     }).join('') || '<p class="hint" style="padding:12px">현장이 없습니다. "+ 현장 추가"를 눌러 주세요.</p>';
   }
   $('sQ').addEventListener('input', function () { if (SITES) sRender(); });
@@ -762,11 +765,32 @@
     if (SITES) sRender();
   });
   $('sList').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (b) openSite(b.dataset.s); });
-  $('sAdd').addEventListener('click', function () { SCUR = null; showView(); fillForm({ status: '진행중' }); $('sForm').classList.remove('hidden'); $('sTitle').textContent = '새 현장'; $('sSub').textContent = ''; $('sPosts').innerHTML = ''; $('fName').focus(); });
+  $('sAdd').addEventListener('click', function () { SCUR = null; showView(); fillForm({ status: '진행중' }); $('sForm').classList.remove('hidden'); $('sTitle').textContent = '새 현장'; $('sSub').textContent = ''; $('sInfo').innerHTML = ''; $('sPosts').innerHTML = ''; $('fName').focus(); });
   $('sBack').addEventListener('click', function () { $('sView').classList.add('hidden'); $('sListView').classList.remove('hidden'); SCUR = null; if (SITES) sRender(); });
-  function showView() { $('sListView').classList.add('hidden'); $('sView').classList.remove('hidden'); $('sForm').classList.add('hidden'); hideMsg($('fMsg')); hideMsg($('wMsg')); window.scrollTo(0, $('admin').offsetTop); }
-  function fillForm(s) { $('fName').value = s.name || ''; $('fAddr').value = s.addr || ''; $('fClient').value = s.client || ''; $('fRegion').value = s.region || ''; $('fSpec').value = s.spec || ''; $('fStatus').value = s.status || '진행중'; $('fNote').value = s.note || ''; }
+  function showView() { $('sListView').classList.add('hidden'); $('sView').classList.remove('hidden'); $('sForm').classList.add('hidden'); hideMsg($('fMsg')); hideMsg($('wMsg')); doneBtn(); window.scrollTo(0, $('admin').offsetTop); }
+  function fillForm(s) { $('fName').value = s.name || ''; $('fAddr').value = s.addr || ''; $('fClient').value = s.client || ''; $('fRegion').value = s.region || ''; $('fSpec').value = s.spec || ''; $('fStatus').value = s.status || '진행중'; $('fNote').value = s.note || ''; $('fBoss').value = s.boss || ''; $('fBossTel').value = s.bossTel || ''; $('fIssue').value = s.issue || ''; }
+  function doneBtn() { var b = $('sDoneBtn'); b.classList.toggle('hidden', !SCUR); if (!SCUR) return; var d = SCUR.status === '완료'; b.textContent = d ? '↺ 다시 진행' : '✔ 완료'; b.className = 'btn' + (d ? ' sub' : '') + (SCUR ? '' : ' hidden'); }
+  $('sDoneBtn').addEventListener('click', async function () {
+    if (!SCUR) return;
+    var to = SCUR.status === '완료' ? '진행중' : '완료';
+    if (!confirm(to === '완료' ? '"' + SCUR.name + '" 현장을 완료로 마감할까요?' : '"' + SCUR.name + '" 현장을 다시 진행중으로 돌릴까요?')) return;
+    var btn = this; btn.disabled = true;
+    try {
+      var s = JSON.parse(JSON.stringify(SCUR)); delete s.posts; s.status = to;
+      var r = await api({ op: 's_save', token: TOKEN, site: s });
+      if (!r.ok) throw new Error(r.err);
+      r.site.posts = SCUR.posts; SCUR = r.site;
+      SITES = SITES.map(function (x) { return x.id === SCUR.id ? SCUR : x; });
+      head(SCUR); fillForm(SCUR);
+    } catch (e) { alert('저장하지 못했습니다. 다시 눌러 주세요.'); }
+    btn.disabled = false;
+  });
   function head(s) {
+    setTimeout(doneBtn, 0);
+    var tel = String(s.bossTel || '').replace(/[^\d+]/g, '');
+    $('sInfo').innerHTML = (s.boss || s.bossTel ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0f9ff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>👷 현장소장 <b>' + esc(s.boss || '') + '</b> ' + esc(s.bossTel || '') + '</span>' + (tel ? '<a class="btn" href="tel:' + esc(tel) + '" style="padding:6px 12px;text-decoration:none">📞 전화</a>' : '') + '</div>' : '') +
+      (s.issue ? '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef9c3;white-space:pre-wrap"><b>⚠ 특이사항</b>\n' + esc(s.issue) + '</div>' : '') +
+      (!s.boss && !s.issue ? '<p class="hint" style="margin:10px 0 0">현장소장·특이사항이 없습니다. "정보 수정"에서 넣어 주세요.</p>' : '');
     $('sTitle').textContent = s.name;
     $('sSub').textContent = [s.status, s.addr, s.client, (s.region || s.spec) ? '홈페이지 표시: ' + ((s.region || '') + ' ' + (s.spec || '')).trim() : '홈페이지 표시용 지역·진료과 미입력', s.note].filter(Boolean).join(' · ');
   }
@@ -778,13 +802,13 @@
   $('fCancel').addEventListener('click', function () { if (!SCUR) { $('sBack').click(); return; } $('sForm').classList.add('hidden'); });
   $('sForm').addEventListener('submit', async function (e) {
     e.preventDefault();
-    var site = { id: SCUR ? SCUR.id : '', name: $('fName').value.trim(), addr: $('fAddr').value.trim(), client: $('fClient').value.trim(), region: $('fRegion').value.trim(), spec: $('fSpec').value.trim(), status: $('fStatus').value, note: $('fNote').value.trim() };
+    var site = { id: SCUR ? SCUR.id : '', name: $('fName').value.trim(), addr: $('fAddr').value.trim(), client: $('fClient').value.trim(), region: $('fRegion').value.trim(), spec: $('fSpec').value.trim(), status: $('fStatus').value, note: $('fNote').value.trim(), boss: $('fBoss').value.trim(), bossTel: $('fBossTel').value.trim(), issue: $('fIssue').value.trim() };
     if (!site.name) return;
     msg($('fMsg'), 'info', '저장 중…');
     try {
       var r = await api({ op: 's_save', token: TOKEN, site: site });
       if (!r.ok) throw new Error(r.err);
-      var isNew = !SCUR; SCUR = r.site;
+      var isNew = !SCUR; r.site.posts = SCUR ? SCUR.posts : []; SCUR = r.site;
       SITES = SITES.filter(function (x) { return x.id !== r.site.id; }); SITES.unshift(r.site);
       head(SCUR); $('sForm').classList.add('hidden'); hideMsg($('fMsg'));
       if (isNew) loadPosts();
