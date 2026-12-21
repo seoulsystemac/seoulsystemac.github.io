@@ -108,7 +108,7 @@
       <p style="margin:10px 0 0;font-size:14px">사업자등록번호를 모르시나요? <a href="#" id="noBizLink" style="color:var(--accent);font-weight:700;text-decoration:underline">번호 없이 AS 접수하기 →</a><br><span class="hint">번호 없이도 접수됩니다. 담당자가 병원을 확인해 연락드립니다.</span></p>
     </div>
     <div class="msg" id="findMsg"></div>
-    <p class="hint" style="margin-top:14px">목록에 병원이 없거나 사업자번호를 모르시나요? <a href="#" id="manualLink" style="color:var(--accent);font-weight:700;text-decoration:underline">직접 입력하고 접수하기</a></p>
+    <p style="margin-top:14px;font-size:14px;background:#f0f9ff;border-radius:10px;padding:10px 12px">병원이 목록에 없거나, 정보가 아직 등록되지 않았나요? <a href="#" id="manualLink" style="color:var(--accent);font-weight:700;text-decoration:underline">병원 이름만 쓰고 바로 AS 접수하기 →</a><br><span class="hint">모든 병원·의원의 AS 접수를 받습니다. 담당자가 확인 후 연락드립니다.</span></p>
   </section>
 
   <section class="card hidden" id="stepInfo">
@@ -230,11 +230,19 @@
 
   // ---------- 1. search / autocomplete ----------
   var q = $('q'), ac = $('ac'), sel = -1, shown = [];
-  function renderAc(items) {
+  function renderAc(items, typed) {
     shown = items; sel = -1;
-    if (!items.length) { ac.className = 'ac'; ac.innerHTML = ''; return; }
-    ac.innerHTML = items.map(function (x, i) { return '<button type="button" role="option" data-i="' + i + '"><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + (x[3] ? ' ' + esc(String(x[3]).split(' ')[0]) : '') + '</small></button>'; }).join('');
+    if (!items.length && !typed) { ac.className = 'ac'; ac.innerHTML = ''; return; }
+    ac.innerHTML = items.map(function (x, i) { return '<button type="button" role="option" data-i="' + i + '"><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + (x[3] ? ' ' + esc(String(x[3]).split(' ')[0]) : '') + '</small></button>'; }).join('') +
+      (typed ? '<button type="button" data-manual="1" style="background:#f0f9ff"><span style="color:var(--accent);font-weight:700">' + (items.length ? '찾는 병원이 없나요? ' : '목록에 없어도 괜찮아요. ') + '바로 AS 접수하기 →</span><small>병원 정보가 아직 등록되지 않았을 수 있습니다</small></button>' : '');
     ac.className = 'ac on';
+  }
+  function manualMsg(el, text) {
+    msg(el, 'err', text + ' ');
+    var a = document.createElement('a'); a.href = '#'; a.textContent = '번호 없이 바로 AS 접수하기 →';
+    a.style.cssText = 'color:var(--accent);font-weight:700;text-decoration:underline';
+    a.addEventListener('click', function (e) { e.preventDefault(); $('noBizLink').click(); });
+    el.appendChild(a);
   }
   q.addEventListener('input', async function () {
     hideMsg($('findMsg'));
@@ -252,7 +260,7 @@
       for (var j = 0; j < parts.length; j++) if (s.indexOf(parts[j]) < 0) { ok = false; break; }
       if (ok) res.push(LIST.h[i]);
     }
-    renderAc(res);
+    renderAc(res, v);
   });
   q.addEventListener('keydown', function (e) {
     if (!shown.length) return;
@@ -262,7 +270,7 @@
     else return;
     [].forEach.call(ac.children, function (b, i) { b.classList.toggle('sel', i === sel); });
   });
-  ac.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) pick(shown[+b.dataset.i]); });
+  ac.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.manual) { CUR = null; ac.className = 'ac'; $('manualLink').click(); return; } pick(shown[+b.dataset.i]); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.srch')) ac.className = 'ac'; });
 
   function pick(x) {
@@ -280,7 +288,7 @@
     msg($('findMsg'), 'info', '사업자등록번호로 찾는 중…');
     var L = hex(await pbkdf2(d, LIST.ls, LIST.li, 8));
     var hid = LIST.L[L];
-    if (!hid) { msg($('findMsg'), 'err', '이 사업자등록번호로 등록된 시공 병원을 찾지 못했습니다. 아래 "직접 입력하고 접수하기"로 접수해 주세요.'); return; }
+    if (!hid) { CUR = null; manualMsg($('findMsg'), '이 사업자등록번호는 아직 등록되지 않았습니다. 접수는 바로 할 수 있어요.'); return; }
     CUR = LIST.h.filter(function (x) { return x[0] === hid; })[0];
     q.value = CUR[1];
     await openCustomer(d);
@@ -304,7 +312,7 @@
       showInfo(data, false);
       gtag('event', 'as_verified', {});
     } catch (e) {
-      msg($('findMsg'), 'err', '사업자등록번호가 일치하지 않습니다. 다시 확인해 주세요.');
+      manualMsg($('findMsg'), '사업자등록번호가 일치하지 않습니다. 다시 확인하시거나, 번호 없이 접수하셔도 됩니다.');
     }
   }
 
@@ -414,7 +422,7 @@
     CUST = null; NOBIZ = null;
     $('stepInfo').classList.add('hidden');
     $('manualFields').classList.remove('hidden');
-    $('mName').value = q.value.trim();
+    $('mName').value = /^[\d\s-]+$/.test(q.value.trim()) ? '' : q.value.trim();
     $('formStep').textContent = '2';
     $('stepForm').classList.remove('hidden');
     $('stepForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
