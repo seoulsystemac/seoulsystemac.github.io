@@ -1244,7 +1244,7 @@
         more.style.display = shown < list.length ? '' : 'none';
         more.textContent = '현장 더 보기 (' + (list.length - shown) + '곳 남음)';
       }
-      D.sort(function (a, b) { return b[4] - a[4]; });
+      D.sort(function (a, b) { return (b[4] - a[4]) || ((a[1] ? 0 : 1) - (b[1] ? 0 : 1)); });
       fil.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         [].forEach.call(fil.children, function (x) { x.classList.toggle('on', x === b); });

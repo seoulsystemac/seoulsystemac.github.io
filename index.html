@@ -598,6 +598,16 @@
   .pf-panel { min-height: 220px; }
   .pf-group-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 4px 0 12px; letter-spacing: -0.01em; }
   .pf-group-title small { font-weight: 500; color: var(--muted); font-size: 12.5px; }
+  .pf-sites { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 10px; }
+  .pf-site { display: flex; flex-direction: column; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; cursor: pointer; padding: 0; font: inherit; color: inherit; transition: transform .2s, box-shadow .2s, border-color .2s; }
+  .pf-site:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
+  .pf-site-ph { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line-soft); }
+  .pf-site-ph img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #e2e8f0; }
+  .pf-site-cap { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 9px 11px; font-size: 13.5px; font-weight: 700; word-break: keep-all; }
+  .pf-site-cap small { flex: none; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .pf-sites-more { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 26px; }
+  @media (max-width: 960px) { .pf-sites { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .pf-sites { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .pf-site-cap { font-size: 12.5px; padding: 8px 9px; } }
   .pf-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 26px; }
   .pf-case { display: flex; flex-direction: column; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; cursor: pointer; padding: 0; font: inherit; color: inherit; transition: all .2s; box-shadow: var(--shadow-sm); }
   .pf-case:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-border); }
@@ -789,15 +799,15 @@
       <p class="sec-desc">진료과 탭을 누른 뒤 현장 이름을 클릭하면 사진과 시공 정보를 바로 볼 수 있습니다. <span class="pf-legend">📷 사진·시공정보</span> 표시가 있는 현장은 사진이 등록되어 있습니다.</p>
     </div>
     <div class="pf-tabs" role="tablist" aria-label="진료과별 시공 사례">
-      <button class="pf-tab active" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span>15</span></button>
-      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="derma">피부과·성형외과 <span>5</span></button>
-      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="dental">치과 <span>3</span></button>
-      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="internal">내과·여성·한방 <span>3</span></button>
-      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="ortho">정형·안과·이비인후 <span>4</span></button>
+      <button class="pf-tab active" type="button" role="tab" aria-selected="true" data-cat="all">전체 <span>139</span></button>
+      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="derma">피부과·성형외과 <span>50</span></button>
+      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="dental">치과 <span>30</span></button>
+      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="internal">내과·여성·한방 <span>35</span></button>
+      <button class="pf-tab" type="button" role="tab" aria-selected="false" data-cat="ortho">정형·안과·이비인후 <span>24</span></button>
     </div>
     <div class="pf-panel" id="pfPanel" role="tabpanel"></div>
     <div class="pf-foot">
-      <span>사진이 등록된 15개 현장 · 사진 215장을 한 페이지에서 모두 보려면</span>
+      <span>사진이 등록된 139개 현장 · 사진 711장을 한 페이지에서 모두 보려면</span>
       <a class="pf-all-btn" href="cases.html">시공 사례 전체보기 (139곳) →</a>
     </div>
   </div>
@@ -7931,6 +7941,14 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   function hospIdxFor(cat) { var a = []; for (var i = 0; i < PF_HOSP.length; i++) if (cat === 'all' || PF_HOSP[i][1] === cat) a.push(i); return a; }
 
   var CASE_BY_NAME = { '원셀의원': 'onecell' };
+  // 전국 현장 사진 (cases.html #all-sites 와 같은 데이터) [id, 지역, 진료과, 세부분류, 연도]
+  var PF_SITES = [["002","","의원","etc",2026],["003","서울 강동","피부과·내과","derma",2024],["004","서울 개포","피부과","derma",2026],["005","인천 검단","치과","dental",2025],["006","경기 광주","치과","dental",2023],["007","경기 광주","치과","dental",2022],["008","경기 양주","치과","dental",2022],["009","인천 계산동","내과","internal",2025],["010","경기 고양","피부과","derma",2025],["011","경기 과천","피부과","derma",2022],["012","경기 과천","치과","dental",2024],["013","경기 광교","의원","etc",2024],["014","경기 광교","피부과","derma",2025],["015","경기 광명","치과","dental",2023],["016","서울 성동","산부인과","women",2024],["017","경기 김포","의원","etc",2025],["018","경기 김포","의원","derma",2022],["019","경기 남양주","의원","derma",2023],["020","경기 남양주","클리닉","derma",2023],["021","경기 남양주","안과","ent",2024],["022","경기 남양주","치과","dental",2023],["023","서울 내발산동","정형외과","ortho",2025],["024","서울 노원","의원","derma",2025],["025","서울 논현동","클리닉","derma",2024],["026","서울 당산동","영상의학과","etc",2024],["027","대구","한방병원","oriental",2025],["028","대전","검진내과","internal",2024],["029","대전","의원","derma",2025],["030","대전","성형외과","plastic",2024],["031","서울 대치동","이비인후과","ent",2025],["032","서울 대치동","이비인후과","ent",2025],["033","서울 도곡동","의원","derma",2023],["034","서울 동교동","의원","derma",2025],["035","경기 동탄","치과","dental",2023],["036","경기 동탄","한방병원","oriental",2025],["037","서울 둔촌동","메디컬 상가","etc",2025],["038","서울 마곡","여성의원","women",2024],["039","서울 마곡","이비인후과","ent",2025],["040","서울 마곡","여성의원","women",2026],["041","서울 마포","피부과","derma",2023],["042","서울 명동","의원","derma",2024],["043","서울 목동","피부과","derma",2026],["044","서울 목동","한의원","oriental",2026],["045","서울 문정동","이비인후과","ent",2025],["046","경기 미사","치과","dental",2023],["047","서울 서초","성형외과","plastic",2023],["048","서울 반포","한의원","oriental",2023],["049","서울 반포","정신건강의학과","etc",2026],["050","서울 반포","피부과","derma",2026],["051","서울 반포","피부과","derma",2024],["052","서울 반포","피부과","derma",2024],["053","서울 방배동","피부과","derma",2024],["054","서울 방배동","통증클리닉","ortho",2024],["055","경기 부천","이비인후과","ent",2024],["056","인천 부평","이비인후과","ent",2024],["057","인천 부평","치과","dental",2023],["058","인천 부평","외과 증축","ortho",2026],["059","인천 부평","한의원","oriental",2026],["060","경기 분당","비뇨의학과","etc",2023],["061","경기 분당","내과","internal",2024],["062","경기 분당","한의원","oriental",2022],["063","경기 분당","안과","ent",2023],["064","경기 분당","산부인과","women",2024],["065","경기 분당","내과","internal",2024],["066","서울 사당동","정형외과","ortho",2024],["067","경기 산본","클리닉","derma",2024],["068","서울 상봉동","의원","derma",2026],["069","서울 상일동","통증의학과","ortho",2025],["070","서울 상일동","검진내과","internal",2025],["071","서울 서교동","비뇨의학과","etc",2025],["072","충남 서산","치과","dental",2024],["073","서울 성북동","산부인과","women",2023],["074","경기 광교","클리닉","derma",2023],["075","경기 수지","치과","dental",2023],["076","경기 시흥","내과","internal",2024],["077","서울 신사동","성형외과","plastic",2024],["078","서울 신사동","피부과","derma",2025],["079","","치과","dental",2026],["080","경기 안산","의원","derma",2024],["081","경기 안양","클리닉","derma",2024],["082","경기 안양","내과","internal",2023],["083","서울 압구정","피부과","derma",2026],["084","서울 여의도","이비인후과","ent",2025],["085","서울 여의도","피부과","derma",2024],["086","경기 여주","신경외과","ortho",2023],["087","서울 역삼동","치과","dental",2024],["088","","성형외과","plastic",2026],["089","경기 용인","치과","dental",2024],["090","강원 원주","치과","dental",2024],["091","경기 의정부","치과","dental",2023],["092","인천 검단","내과","internal",2023],["093","인천 검단","의원","derma",2024],["094","인천 검단","의원","ortho",2022],["095","인천 검단","이비인후과","ent",2022],["096","인천 검단","치과","dental",2022],["097","인천 검단","정형외과","ortho",2022],["098","인천 중신동","검진내과","internal",2024],["099","경기 일산","의원","derma",2025],["100","경기 일산","치과","dental",2023],["101","경기 일산","내과","internal",2023],["102","서울 잠실","영상의학과","etc",2022],["103","서울 잠실","의원","derma",2023],["104","서울 잠원동","클리닉","derma",2025],["105","서울 잠원동","성형외과","plastic",2024],["106","충남 천안","정형외과","ortho",2023],["107","충남 천안","소아치과","dental",2024],["108","서울 천호","치과","dental",2026],["109","서울 청담","스킨케어","derma",2025],["110","서울 청담","성형외과","plastic",2026],["111","인천 청라","피부과","derma",2025],["112","충북 청주","의원","derma",2025],["113","충북 청주","치과","dental",2024],["114","","여성의원·성형외과","women",2026],["115","강원 춘천","치과","dental",2023],["116","서울 강남","성형외과","plastic",2025],["117","","이비인후과","ent",2026],["118","경기 파주","치과","dental",2023],["119","경기 판교","의원","internal",2024],["120","경기 평택","치과","dental",2024],["121","경기 평택","의원","derma",2025],["122","경기 평택","의원","derma",2023],["123","경기 평택","소아치과","dental",2024],["124","","성형외과","plastic",2026],["125","경기 부천","치과 교체","dental",2021]];
+  PF_SITES.sort(function (a, b) { return (b[4] - a[4]) || ((a[1] ? 0 : 1) - (b[1] ? 0 : 1)); });
+  var SITE_CAT = { derma: 'derma', plastic: 'derma', dental: 'dental', internal: 'internal', women: 'internal', oriental: 'internal', etc: 'internal', ent: 'ortho', ortho: 'ortho' };
+  var SITE_STEP = 8, SITE_SHOWN = SITE_STEP;
+  function sitesFor(cat) { return PF_SITES.filter(function (s) { return cat === 'all' || SITE_CAT[s[3]] === cat; }); }
+  function siteLabel(s) { return s[1] ? s[1] + ' ' + s[2] : s[2] + ' 개원 현장'; }
+  function siteImg(s, k) { return 'images/sites/s' + s[0] + '-' + k + '.jpg'; }
   function hbtn(idx) {
     var h = PF_HOSP[idx];
     var cid = CASE_BY_NAME[h[0]];
@@ -7955,7 +7973,23 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
           '<span class="pf-case-more">사진·시공정보 보기 →</span></span></button>';
       }
       html += '</div>';
-    } else {
+    }
+    var ss = sitesFor(CUR);
+    if (ss.length) {
+      html += '<div class="pf-group-title">📸 전국 시공 현장 사진 <small>' + ss.length + '곳 · 현장마다 사진 4장 · 누르면 크게 볼 수 있습니다</small></div>';
+      html += '<div class="pf-sites">';
+      var sn = Math.min(SITE_SHOWN, ss.length);
+      for (var si = 0; si < sn; si++) {
+        var s = ss[si], lb = esc(siteLabel(s));
+        html += '<button type="button" class="pf-site" data-site="' + s[0] + '"><span class="pf-site-ph">';
+        for (var k = 1; k <= 4; k++) html += '<img loading="lazy" decoding="async" src="' + siteImg(s, k) + '" alt="' + lb + ' 시스템에어컨 시공 사진 ' + k + '">';
+        html += '</span><span class="pf-site-cap">' + lb + '<small>' + s[4] + '</small></span></button>';
+      }
+      html += '</div><div class="pf-sites-more">';
+      if (sn < ss.length) html += '<button type="button" class="pf-morebtn" data-smore="1">+ 현장 사진 더 보기 (' + (ss.length - sn) + '곳 남음)</button>';
+      html += '<a class="pf-morebtn" href="cases.html#all-sites" style="display:inline-block">현장 사진 전체 페이지 →</a></div>';
+    }
+    if (!cs.length && !ss.length) {
       html += '<div class="pf-notice">이 진료과는 <b>아직 대표 시공 사진이 등록되지 않았습니다.</b> 아래는 실제로 시공한 병원 목록(홈택스 전자세금계산서 기준)이며, 이름을 누르면 위치·연도·과목을 확인할 수 있습니다. 현장 사진과 상세 시공 정보는 <b>전화·카톡·블로그</b>로 문의하시면 안내드립니다.</div>';
     }
     if (idxs.length) {
@@ -8009,6 +8043,22 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
     openModal();
   }
 
+  function openSite(id) {
+    var s = null; for (var i = 0; i < PF_SITES.length; i++) if (PF_SITES[i][0] === id) s = PF_SITES[i];
+    if (!s) return;
+    var lb = siteLabel(s);
+    mKicker.textContent = '전국 시공 현장 · ' + CAT_LABEL[SITE_CAT[s[3]]];
+    mTitle.textContent = lb;
+    mDesc.textContent = (s[1] ? s[1] + '에서 ' : '') + '(주)서울시스템에어컨이 직접 시공한 ' + s[2] + ' 현장입니다. 배관·실내기·실외기 시공 사진 4장을 골라 올렸습니다.';
+    mChips.innerHTML = '<span class="fc-chip"><b>과목</b>' + esc(s[2]) + '</span>' + (s[1] ? '<span class="fc-chip"><b>위치</b>' + esc(s[1]) + '</span>' : '') + '<span class="fc-chip"><b>시공</b>' + s[4] + '년</span>';
+    var g = '';
+    for (var k = 1; k <= 4; k++) g += '<figure class="fc-item"><img loading="lazy" src="' + siteImg(s, k) + '" alt="' + esc(lb) + ' 시스템에어컨 시공 사진 ' + k + '"><figcaption>' + esc(lb) + ' · 사진 ' + k + '</figcaption></figure>';
+    mGrid.innerHTML = g;
+    mNote.innerHTML = '사진을 누르면 크게 볼 수 있습니다. · <a href="cases.html#all-sites" style="color:var(--accent);font-weight:700">전국 현장 사진 전체 보기 ↗</a>';
+    mFoot.innerHTML = quoteHtml() + '<a class="pf-foot-link" href="cases.html#all-sites">현장 사진 전체 페이지 ↗</a><button type="button" class="pf-foot-close" data-pf-close>닫기</button>';
+    openModal();
+  }
+
   function openHosp(idx) {
     var h = PF_HOSP[idx]; if (!h) return;
     mKicker.textContent = '시공 실적 · ' + CAT_LABEL[h[1]];
@@ -8025,7 +8075,7 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   var tabs = document.querySelectorAll('.pf-tab');
   for (var t = 0; t < tabs.length; t++) {
     tabs[t].addEventListener('click', function () {
-      CUR = this.getAttribute('data-cat');
+      CUR = this.getAttribute('data-cat'); SITE_SHOWN = SITE_STEP;
       for (var k = 0; k < tabs.length; k++) {
         var on = tabs[k] === this;
         tabs[k].classList.toggle('active', on);
@@ -8039,6 +8089,10 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   panel.addEventListener('click', function (e) {
     var cs = e.target.closest('[data-case]');
     if (cs) { openCase(cs.getAttribute('data-case')); return; }
+    var st = e.target.closest('[data-site]');
+    if (st) { openSite(st.getAttribute('data-site')); return; }
+    var sm = e.target.closest('[data-smore]');
+    if (sm) { SITE_SHOWN += 16; render(false); return; }
     var hb = e.target.closest('[data-h]');
     if (hb) { openHosp(parseInt(hb.getAttribute('data-h'), 10)); return; }
     var more = e.target.closest('[data-expand]');
