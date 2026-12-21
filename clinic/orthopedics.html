@@ -170,7 +170,7 @@
       <a href="/">홈</a>
       <a href="/#track-record">시공 실적</a>
       <a href="/cases.html">시공 사례</a>
-      <a href="/#inquiry">견적 문의</a>
+      <a href="/#inquiry">견적 문의</a> <a href="/as.html" data-as="clinic_nav">AS 접수</a>
     </nav>
   </div>
 </header>
@@ -324,7 +324,7 @@
   <div class="wrap">
     <strong>주식회사 서울시스템에어컨</strong> · 대표 정훈진 · 법인 393-87-02589 · 개인 서울시스템 263-42-00464<br>
     본사: 서울특별시 금천구 디지털로10길 78, 12층 1229호 (가산테라타워) · 창고: 서울특별시 금천구 가산로3길 37<br>
-    <a href="tel:010-5691-1722" data-call="clinic_orthopedics_footer">📞 전화 상담 연결</a> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="clinic_orthopedics_footer">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener">시공 블로그 ↗</a> · <a href="/">홈페이지 메인</a>
+    <a href="tel:010-5691-1722" data-call="clinic_orthopedics_footer">📞 전화 상담 연결</a> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="clinic_orthopedics_footer">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener">시공 블로그 ↗</a> · <a href="/">홈페이지 메인</a> · <a href="/as.html" data-as="clinic_orthopedics_footer">🔧 AS 접수</a> · <a href="/privacy.html">개인정보처리방침</a>
   </div>
 </footer>
 
@@ -336,9 +336,9 @@
 <script>
   document.addEventListener('click', function (e) {
     if (!e.target.closest || typeof gtag !== 'function') return;
-    var a = e.target.closest('a[data-kakao],a[data-call],a[data-quote]'); if (!a) return;
-    var ev = a.hasAttribute('data-kakao') ? 'click_kakao' : a.hasAttribute('data-call') ? 'click_call' : 'click_quote';
-    gtag('event', ev, { event_category: 'contact', event_label: a.getAttribute('data-kakao') || a.getAttribute('data-call') || a.getAttribute('data-quote') });
+    var a = e.target.closest('a[data-kakao],a[data-call],a[data-quote],a[data-as]'); if (!a) return;
+    var ev = a.hasAttribute('data-kakao') ? 'click_kakao' : a.hasAttribute('data-call') ? 'click_call' : a.hasAttribute('data-as') ? 'click_as' : 'click_quote';
+    gtag('event', ev, { event_category: 'contact', event_label: a.getAttribute('data-kakao') || a.getAttribute('data-call') || a.getAttribute('data-as') || a.getAttribute('data-quote') });
   });
 </script>
 </body>
