@@ -329,11 +329,43 @@
     }
     return r.map(function (x) { return '<b>' + x[0] + '</b><div>' + x[1] + '</div>'; }).join('');
   }
+  // 도면 + 후보 도면 고르기
+  var SELDRAW = '', SELF = '';
+  function drawPicker(box, d, admin) {
+    var list = (d.cands || []).slice();
+    if (d.img && !list.some(function (x) { return x.f === d.img.f; })) list.unshift({ f: d.img.f, k: d.img.k, t: d.drawname || '냉난방 평면도' });
+    // 주소의 지역 이름이 들어간 도면을 앞으로 (체인 지점 구분)
+    var addr = String(d.addr || '');
+    function score(c) {
+      var s = 0;
+      String(c.t || '').split(/[\s()]+/).forEach(function (w) { w = w.replace(/(동|구|시)$/, ''); if (w.length >= 2 && addr.indexOf(w) >= 0) s += 2; });
+      if (d.img && c.f === d.img.f) s += 1;
+      return s;
+    }
+    list = list.map(function (c, i) { return { c: c, s: score(c), i: i }; }).sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); }).map(function (x) { return x.c; });
+    if (!list.length) { box.innerHTML = '<p class="hint">이 현장의 도면은 접수 후 담당자가 확인합니다.</p>'; SELDRAW = ''; return; }
+    var head = '';
+    if (list.length > 1) {
+      head = '<p class="hint" style="margin:14px 0 8px">' + (admin ? '후보 도면 ' + list.length + '개' : '📐 아래 도면이 우리 병원과 다르면 다른 후보를 눌러 골라 주세요. 고른 도면이 AS 접수에 함께 전달됩니다.') + '</p>' +
+        '<div class="chips" id="' + (admin ? 'aPick' : 'cPick') + '">' + list.map(function (c, i) { return '<button type="button" class="btn ' + (i ? 'sub' : '') + '" style="padding:8px 12px;font-size:13.5px" data-c="' + i + '">' + (i + 1) + '. ' + esc(c.t || '도면') + '</button>'; }).join('') + '</div>';
+    } else if (!admin && d.note) {
+      head = '<p class="hint" style="margin:14px 0 0">📐 도면이 우리 병원과 다르면 접수 내용에 적어 주세요.</p>';
+    }
+    box.innerHTML = head + '<div class="dimg"></div>';
+    var holder = box.querySelector('.dimg');
+    function show(i) {
+      if (!admin) { SELDRAW = (list[i].t || '도면'); SELF = list[i].f; }
+      showImg(holder, list[i], list[i].t || '냉난방 평면도');
+      [].forEach.call(box.querySelectorAll('[data-c]'), function (b, j) { b.className = 'btn' + (j === i ? '' : ' sub'); });
+    }
+    box.onclick = function (e) { var b = e.target.closest('[data-c]'); if (b) show(+b.dataset.c); };
+    show(0);
+  }
   function showInfo(d) {
     $('stepInfo').classList.remove('hidden');
     $('infoGrid').innerHTML = infoRows(d, false);
     var box = $('drawBox');
-    if (d.img) showImg(box, d.img, '냉난방 평면도'); else box.innerHTML = '<p class="hint">이 현장의 도면은 접수 후 담당자가 확인합니다.</p>';
+    drawPicker(box, d, false);
     $('manualFields').classList.add('hidden');
     $('formStep').textContent = '3';
     $('stepForm').classList.remove('hidden');
@@ -364,7 +396,7 @@
     if (!sym && !$('detail').value.trim()) { msg(m, 'err', '증상을 골라 주시거나 내용을 적어 주세요.'); return; }
     if (!$('agree').checked) { msg(m, 'err', '정보 수집·이용에 동의해 주세요.'); return; }
     this.disabled = true; msg(m, 'info', '접수 중…');
-    var verified = CUST ? '사업자번호 확인됨 (' + CUST.hid + ')' : '직접 입력 (미확인)';
+    var verified = CUST ? '사업자번호 확인됨 (' + CUST.hid + ')' + (SELF ? ' · 고객 확인 도면: ' + SELDRAW + ' [' + SELF + ']' : '') : '직접 입력 (미확인)';
     var room = $('room').value.trim(), detail = $('detail').value.trim(), who = $('who').value.trim();
     try {
       // 1) 구글 시트 저장 → 접수번호
@@ -522,7 +554,7 @@
     var d = ADM.filter(function (x) { return x.hid === b.dataset.h; })[0];
     var box = $('admDetail');
     box.innerHTML = '<div class="card" style="margin:0"><div class="info">' + infoRows(d, true) + '</div><div id="admDraw"></div></div>';
-    if (d.img) showImg($('admDraw'), d.img, d.drawname || '도면');
+    drawPicker($('admDraw'), d, true);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 })();
