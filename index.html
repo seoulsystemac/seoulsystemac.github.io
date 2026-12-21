@@ -91,7 +91,7 @@
           "name": "병원 개원 시 시스템에어컨 견적은 어떻게 받을 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "CAD(DWG) 또는 PDF 평면도나 현장 주소·면적을 보내주시면 24시간 내에 실별 부하 계산을 거쳐 LG Multi-V 또는 삼성 DVM 최적 장비 조합과 자재 내역이 포함된 상세 견적서를 회신해 드립니다."
+            "text": "CAD(DWG) 또는 PDF 평면도나 현장 주소·면적을 보내주시면 실별 부하 계산을 거쳐 LG Multi-V 또는 삼성 DVM 최적 장비 조합과 자재 내역이 포함된 상세 견적서를 회신해 드립니다."
           }
         },
         {
@@ -782,8 +782,8 @@
           <div class="lbl">도면 기반 설계·견적 누적 건수</div>
         </div>
         <div class="stat-box">
-          <div class="num">24 Hours</div>
-          <div class="lbl">도면 접수 시 신속 부하 산출</div>
+          <div class="num">2년 보증</div>
+          <div class="lbl">설치 하자 무상 보증 · 개원 후 직통 A/S</div>
         </div>
       </div>
       <div class="stat-note" style="margin-top:14px;font-size:12.5px;line-height:1.7;color:#64748b;border-top:1px dashed #e2e8f0;padding-top:10px">
@@ -7674,7 +7674,7 @@
   <div class="grid-3" style="grid-template-columns: repeat(2, 1fr);">
     <div class="card">
       <h3>Q. 병원 개원 견적은 어떻게 요청하나요?</h3>
-      <p>CAD(DWG)·PDF 도면이나 현장 주소와 대략적인 평수만 전달해 주셔도 24시간 내에 실별 냉난방 부하를 계산하여 LG Multi-V·삼성 DVM 상세 견적을 안내해 드립니다.</p>
+      <p>CAD(DWG)·PDF 도면이나 현장 주소와 대략적인 평수만 전달해 주셔도 실별 냉난방 부하를 계산하여 LG Multi-V·삼성 DVM 상세 견적을 안내해 드립니다.</p>
     </div>
     <div class="card">
       <h3>Q. 피부과·성형외과 레이저실 열기도 잡히나요?</h3>
@@ -7699,7 +7699,7 @@
         <div class="sec-kicker">CONTACT</div>
         <h2 class="sec-title">무료 견적 · <strong>상담 문의</strong></h2>
       </div>
-      <p class="sec-desc">서울시스템은 <b>도면 없이 공사하지 않습니다.</b> 도면(PDF·DWG)을 첨부해 주시면 <b>24시간 내</b> 실별 부하 계산과 장비 구성을 검토해 회신드립니다. 도면이 없으면 현장 실측부터 해 드립니다.</p>
+      <p class="sec-desc">도면(PDF·DWG)을 첨부해 주시면 실별 부하 계산과 장비 구성을 검토해 회신드립니다. 도면이 없으면 현장 실측부터 해 드립니다.</p>
     </div>
     <div class="inq-grid">
       <div class="info-box">
@@ -7745,7 +7745,7 @@
         <div class="field">
           <label>도면 첨부 (선택 · PDF·DWG·사진 · 최대 3개, 합계 20MB)</label>
           <input id="qFile" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png,.zip" style="padding:10px;background:#fff">
-          <div id="qFileInfo" style="font-size:12.5px;color:#64748b;margin-top:6px">도면을 첨부하시면 24시간 내 검토 후 회신드립니다. 파일은 담당자만 볼 수 있습니다.</div>
+          <div id="qFileInfo" style="font-size:12.5px;color:#64748b;margin-top:6px">도면을 첨부하시면 검토 후 회신드립니다. 파일은 담당자만 볼 수 있습니다.</div>
         </div>
         <div class="field">
           <label>간단한 메모 (선택)</label>
@@ -7908,7 +7908,7 @@
       }
 
       msg.style.display = 'block';
-      msg.innerHTML = '✅ <b>' + esc(n) + '</b>님, 견적 문의가 정상 접수되었습니다!' + (files.length ? (/첨부 실패/.test(drawLinks) ? ' <b>도면 첨부는 실패했어요.</b> 카톡으로 도면을 보내 주세요.' : ' 도면 ' + files.length + '개도 함께 받았습니다. <b>24시간 내</b> 검토 후 회신드립니다.') : ' 담당자가 확인 후 빠르게 연락드리겠습니다.') + ' (급한 상담은 ' + TEL + ')';
+      msg.innerHTML = '✅ <b>' + esc(n) + '</b>님, 견적 문의가 정상 접수되었습니다!' + (files.length ? (/첨부 실패/.test(drawLinks) ? ' <b>도면 첨부는 실패했어요.</b> 카톡으로 도면을 보내 주세요.' : ' 도면 ' + files.length + '개도 함께 받았습니다. 검토 후 연락드리겠습니다.') : ' 담당자가 확인 후 빠르게 연락드리겠습니다.') + ' (급한 상담은 ' + TEL + ')';
       form.reset();
     } catch (err) {
       msg.style.display = 'block';
@@ -8104,7 +8104,7 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
     mDesc.textContent = '홈택스 전자세금계산서로 확인된 실제 시공 병원입니다. 이 현장의 대표 사진은 아직 홈페이지에 등록되어 있지 않습니다.';
     mChips.innerHTML = '<span class="fc-chip"><b>과목</b>' + esc(h[2]) + '</span><span class="fc-chip"><b>위치</b>' + esc(h[3]) + '</span><span class="fc-chip"><b>연도</b>' + esc(h[4]) + '</span>';
     mGrid.innerHTML = '';
-    mNote.innerHTML = '현장 사진과 상세 시공 사례는 전화·카톡·네이버 블로그로 문의하시면 안내드립니다. 도면(PDF·DWG)을 보내주시면 24시간 내 견적을 회신해 드립니다.';
+    mNote.innerHTML = '현장 사진과 상세 시공 사례는 전화·카톡·네이버 블로그로 문의하시면 안내드립니다. 도면(PDF·DWG)을 보내주시면 견적을 회신해 드립니다.';
     mFoot.innerHTML = quoteHtml() + '<a class="pf-foot-link" href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="pf_modal">💬 카톡 상담</a><a class="pf-foot-link" href="tel:010-5691-1722">📞 전화</a><button type="button" class="pf-foot-close" data-pf-close>닫기</button>';
     openModal();
   }
