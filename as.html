@@ -78,6 +78,7 @@
   .tag.y { background: #fffbeb; color: var(--warn); }
   @media (max-width: 560px) { h1 { font-size: 23px; } .info { grid-template-columns: 1fr; gap: 2px; } .info b { margin-top: 8px; } .hd-links a.hide-m { display: none; } }
 </style>
+<style>.admmode #stepFind, .admmode #stepInfo, .admmode #stepForm, .admmode #track, .admmode main > .lead { display: none !important; }</style>
 </head>
 <body>
 <header>
@@ -171,13 +172,15 @@
 
   <section class="card hidden" id="admin">
     <h2>🔐 관리자 조회</h2>
-    <div id="admLogin">
+    <form id="admLogin" action="#admin" method="post" autocomplete="on" onsubmit="return false">
+      <input type="text" name="username" autocomplete="username" value="서울시스템 관리자" readonly style="position:absolute;left:-9999px;width:1px;height:1px" tabindex="-1" aria-hidden="true">
       <div class="row">
-        <div><input id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호"></div>
-        <button class="btn" id="admBtn" type="button">열기</button>
+        <div><input id="admPw" name="password" type="password" autocomplete="current-password" placeholder="관리자 비밀번호"></div>
+        <button class="btn" id="admBtn" type="submit">열기</button>
       </div>
+      <p class="hint" style="margin-top:8px">휴대폰에서 "비밀번호 저장"을 누르시면 다음부터 자동으로 채워집니다.</p>
       <div class="msg" id="admMsg"></div>
-    </div>
+    </form>
     <div id="admBody" class="hidden">
       <div class="chips" style="margin-bottom:12px"><button class="btn" type="button" id="tabReq">AS 접수 목록</button><button class="btn sub" type="button" id="tabHos">시공 병원 조회</button></div>
       <div id="reqBox"><p class="hint" id="reqCount">불러오는 중…</p><div id="reqList"></div></div>
@@ -578,10 +581,9 @@
   // ---------- admin ----------
   var ADM = null;
   $('admLink').addEventListener('click', function (e) { e.preventDefault(); $('admin').classList.remove('hidden'); $('admPw').focus(); $('admin').scrollIntoView({ behavior: 'smooth' }); });
-  function admHash() { if (location.hash === '#admin') { $('admin').classList.remove('hidden'); setTimeout(function () { $('admin').scrollIntoView({ behavior: 'smooth' }); }, 300); } }
+  function admHash() { if (location.hash === '#admin') { document.body.classList.add('admmode'); $('admin').classList.remove('hidden'); setTimeout(function () { window.scrollTo(0, 0); if (!$('admBody').classList.contains('hidden')) return; $('admPw').focus(); }, 300); } }
   admHash(); window.addEventListener('hashchange', admHash);
-  $('admPw').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('admBtn').click(); });
-  $('admBtn').addEventListener('click', async function () {
+  $('admLogin').addEventListener('submit', async function (ev) { ev.preventDefault();
     await loadList();
     msg($('admMsg'), 'info', '여는 중…');
     try {
