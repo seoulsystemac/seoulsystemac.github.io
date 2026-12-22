@@ -677,32 +677,6 @@
 </section>
 
 <section class="fc-wrap" id="projects">
-<div class="sec" id="live" style="display:none">
-    <div class="sec-head">
-      <div>
-        <div class="sec-kicker">LIVE · 지금 시공 중</div>
-        <h2 class="sec-title">현장에서 바로 올린 <strong>시공 사진</strong></h2>
-      </div>
-      <p class="sec-desc">서울시스템 직원이 공사 현장에서 바로 올린 사진입니다. 병원 정보 보호를 위해 지역과 진료과로만 표시합니다.</p>
-    </div>
-    <div class="fc-grid" id="liveGrid"></div>
-  </div>
-<script>
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyzMcr2FtTNmqU_9pRy2Q2H1WgRwWZuqTHWpeo2U9KU3vHOmTMwh__6hwUeVeMYnzdrmQ/exec';
-  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ op: 'pub', n: 24 }) })
-    .then(function (r) { return r.json(); })
-    .then(function (r) {
-      if (!r.ok || !r.list || !r.list.length) return;
-      document.getElementById('liveGrid').innerHTML = r.list.map(function (p) {
-        var cap = (p.region + ' ' + p.spec).trim() + ' 시공 현장' + (p.at ? ' · ' + p.at.slice(0, 7).replace('-', '.') : '');
-        return '<figure class="fc-item"><img loading="lazy" src="https://lh3.googleusercontent.com/d/' + esc(p.id) + '=w1200" onerror="this.onerror=null;this.src=\'https://drive.google.com/thumbnail?id=' + esc(p.id) + '&sz=w1200\'" alt="' + esc(cap) + ' 시스템에어컨 시공 사진"><figcaption>' + esc(p.cap || cap) + '</figcaption></figure>';
-      }).join('');
-      document.getElementById('live').style.display = '';
-    }).catch(function () {});
-})();
-</script>
 <div class="sec" id="onecell">
     <div class="sec-head">
       <div>
