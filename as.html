@@ -103,6 +103,7 @@
   #dwView.big img { width: 260%; max-width: none; }
 </style>
 <style>.admmode main > .kicker, .admmode main > h1, .admmode #stepFind, .admmode #stepInfo, .admmode #stepForm, .admmode #track, .admmode main > .lead { display: none !important; }</style>
+<style>.resmode #stepFind, .resmode #stepInfo, .resmode #stepForm, .resmode main > .lead, .admmode #pubBox { display: none !important; }</style>
 </head>
 <body>
 <header>
@@ -172,7 +173,7 @@
       <div><label for="who">접수자 성함</label><input id="who" placeholder="예: 김실장"></div>
       <div><label for="tel">연락처</label><input id="tel" inputmode="tel" placeholder="010-0000-0000"></div>
     </div>
-    <label style="font-weight:600;display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="agree" style="width:auto;margin-top:4px"> <span>AS 처리를 위한 개인정보(병원명·주소·접수자 이름·연락처·증상·사진) 수집·이용에 동의합니다. 수집된 정보는 AS 접수 확인·방문 안내·처리 결과 안내에만 사용되며, 처리 완료 후 3년간(하자 보증 이력 확인) 보관 뒤 파기합니다. <a href="privacy.html" target="_blank" style="color:var(--accent);text-decoration:underline;font-weight:600">개인정보처리방침</a></span></label>
+    <label style="font-weight:600;display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="agree" style="width:auto;margin-top:4px"> <span>AS 처리를 위한 개인정보(병원명·주소·접수자 이름·연락처·증상·사진) 수집·이용에 동의합니다. 수집된 정보는 AS 접수 확인·방문 안내·처리 결과 안내에만 사용되며, 처리 완료 후 3년간(하자 보증 이력 확인) 보관 뒤 파기합니다. 처리가 끝나면 병원 이름·증상·접수일·처리 결과 요약이 홈페이지 AS 처리 현황에 공개되며, 접수자 이름·연락처·주소·사진은 공개되지 않습니다. <a href="privacy.html" target="_blank" style="color:var(--accent);text-decoration:underline;font-weight:600">개인정보처리방침</a></span></label>
     <input type="checkbox" id="hp" tabindex="-1" autocomplete="off" style="display:none">
     <div class="row" style="margin-top:16px">
       <button class="btn" id="sendBtn" type="button">AS 접수하기</button>
@@ -192,6 +193,14 @@
     </div>
     <div class="msg" id="tMsg"></div>
     <div id="tOut"></div>
+    <p class="hint hidden" id="resNew" style="margin-top:14px"><a href="as.html" style="color:var(--accent);font-weight:700">🔧 AS 새로 접수하기 →</a></p>
+  </section>
+
+  <section class="card hidden" id="pubBox">
+    <h2>✅ AS 처리 현황 <span class="tag g" id="pubN"></span></h2>
+    <p class="hint" style="margin-top:0">서울시스템이 처리를 완료한 AS입니다. 병원 이름을 누르면 간단한 내용을 볼 수 있습니다.</p>
+    <div id="pubList"></div>
+    <button class="btn sub hidden" type="button" id="pubMore" style="margin-top:10px">더 보기</button>
   </section>
 
   <section class="card hidden" id="admin">
@@ -624,6 +633,25 @@
     } catch (e5) { b.textContent = '사진 열기 실패'; }
     b.disabled = false;
   }
+  // ---------- 외부 공개 AS 처리 현황 ----------
+  var PUB = [], PUBN = 10;
+  function took(a, d) {
+    var x = Date.parse(a + 'T00:00:00'), y = Date.parse(d + 'T00:00:00'); if (isNaN(x) || isNaN(y)) return '';
+    var n = Math.round((y - x) / 864e5); return n <= 0 ? '당일 처리' : n + '일 만에 처리';
+  }
+  function pubRender() {
+    $('pubList').innerHTML = PUB.slice(0, PUBN).map(function (x) {
+      var tk = took(x.at, x.done);
+      return '<details style="border-top:1px solid var(--line);padding:12px 0"><summary style="cursor:pointer"><b>' + esc(x.name) + '</b> <span class="tag g">처리완료</span> <span class="hint">' + esc(x.sym || '기타') + (tk ? ' · ' + tk : '') + '</span></summary>' +
+        '<div class="info" style="margin-top:10px"><b>접수</b><div>' + esc(x.at) + '</div><b>증상</b><div>' + esc(x.sym || '기타') + '</div><b>처리 결과</b><div>' + esc(x.brief || '처리완료') + '</div><b>완료</b><div>' + esc(x.done) + (tk ? ' (' + tk + ')' : '') + '</div></div>' +
+        '<p class="hint">자세한 처리 내용과 사진은 접수하신 분만 볼 수 있습니다. <a href="#track" style="color:var(--accent);font-weight:700">접수번호로 확인하기</a></p></details>';
+    }).join('');
+    $('pubMore').classList.toggle('hidden', PUB.length <= PUBN);
+  }
+  $('pubMore').addEventListener('click', function () { PUBN += 10; pubRender(); });
+  if (location.hash !== '#admin' && !/[?&]id=AS-/i.test(location.search)) (async function () {
+    try { var r = await api({ op: 'as_pub' }); if (!r.ok || !r.list.length) return; PUB = r.list; $('pubN').textContent = r.total + '건'; pubRender(); $('pubBox').classList.remove('hidden'); } catch (e) {}
+  })();
   var TRK = {};
   $('tOut').addEventListener('click', function (e) { var b = e.target.closest('[data-ph]'); if (b) openPhoto(b, TRK); });
   $('tBtn').addEventListener('click', async function () {
@@ -633,6 +661,7 @@
     msg($('tMsg'), 'info', '조회 중…'); $('tOut').innerHTML = '';
     try {
       var r = await api({ op: 'get', id: id, tel: t4 });
+      if (r.err === 'locked') { msg($('tMsg'), 'err', '여러 번 잘못 입력되어 잠시 잠겼습니다. 10분 뒤 다시 시도하시거나 010-5691-1722로 전화해 주세요.'); return; }
       if (!r.ok) { msg($('tMsg'), 'err', '접수 내역을 찾지 못했습니다. 접수번호와 연락처를 다시 확인해 주세요.'); return; }
       TRK = { id: id, tel: t4 };
       hideMsg($('tMsg')); $('tOut').innerHTML = statusView(r.item);
@@ -640,7 +669,7 @@
     } catch (e) { msg($('tMsg'), 'err', '지금은 조회할 수 없습니다. 전화(010-5691-1722)로 문의해 주세요.'); }
   });
   $('tTel').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('tBtn').click(); });
-  (function () { var m = location.search.match(/[?&]id=(AS-\d{4}-[A-Z0-9]{4})/i); if (m) { $('tId').value = m[1].toUpperCase(); setTimeout(function () { $('track').scrollIntoView(); $('tTel').focus(); }, 300); } })();
+  (function () { var m = location.search.match(/[?&]id=(AS-\d{4}-[A-Z0-9]{4})/i); if (m) { document.body.classList.add('resmode'); document.title = 'AS 처리 결과 안내 | (주)서울시스템에어컨'; document.querySelector('main h1').textContent = '📋 AS 처리 결과 안내'; $('resNew').classList.remove('hidden'); $('track').querySelector('.hint').textContent = '접수하실 때 적은 연락처의 뒤 4자리를 입력하시면 처리 내용과 사진을 볼 수 있습니다.'; $('tId').value = m[1].toUpperCase(); setTimeout(function () { $('track').scrollIntoView(); $('tTel').focus(); }, 300); } })();
 
   // ---------- admin ----------
   var ADM = null;
@@ -693,9 +722,12 @@
           '<div style="flex:0 1 140px"><select data-k="status" data-i="' + i + '">' + STEPS.map(function (s) { return '<option' + (s === (x.status || '접수') ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></div>' +
           '<div><input data-k="visit" data-i="' + i + '" placeholder="방문 예정 (예: 12/24 오후 2시)" value="' + esc(x.visit || '') + '"></div></div>' +
           '<textarea data-k="result" data-i="' + i + '" rows="2" style="margin-top:8px" placeholder="처리 내용 (고객에게 보입니다) 예: 실외기 팬모터 교체, 정상 작동 확인">' + esc(x.result || '') + '</textarea>' +
+          '<input data-k="brief" data-i="' + i + '" maxlength="60" style="margin-top:8px" placeholder="외부 공개용 한 줄 (선택) 예: 난방 온도 점검, 정상 확인" value="' + esc(x.brief || '') + '">' +
+          '<label style="font-weight:500;font-size:13.5px;display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" data-k="hide" data-i="' + i + '" style="width:auto"' + (x.hide ? ' checked' : '') + '> 홈페이지 처리 현황에서 이 건 숨기기</label>' +
           '<div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn sub" type="button" style="padding:8px 12px;font-size:13.5px" data-rpick="' + i + '">🛠 처리 사진 올리기</button>' +
           '<input type="file" accept="image/*" multiple hidden data-rfile="' + i + '"><span data-rprev="' + i + '" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>' +
           '<div class="row" style="margin-top:8px"><button class="btn" type="button" data-save="' + i + '">답글 저장</button>' +
+          '<button class="btn sub" type="button" data-sms="' + i + '">💬 고객에게 문자 보내기</button>' +
           '<button class="btn sub" type="button" data-copy="' + i + '">고객 안내 문구 복사</button><span class="hint" data-st="' + i + '"></span></div></div>';
       }).join('') || '<p class="hint">아직 접수된 AS가 없습니다.</p>';
     } catch (e) { $('reqCount').textContent = TOKEN ? 'AS 접수 목록을 불러오지 못했습니다.' : 'AS 접수 기능 준비 중입니다.'; }
@@ -704,9 +736,16 @@
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.ph) { openPhoto(b, { token: TOKEN }); return; }
     if (b.dataset.rpick != null) { $('reqList').querySelector('[data-rfile="' + b.dataset.rpick + '"]').click(); return; }
-    var i = +(b.dataset.save || b.dataset.copy), x = REQS[i];
+    var i = +(b.dataset.save || b.dataset.copy || b.dataset.sms), x = REQS[i];
     function val(k) { return $('reqList').querySelector('[data-k="' + k + '"][data-i="' + i + '"]').value.trim(); }
     var st = $('reqList').querySelector('[data-st="' + i + '"]');
+    if (b.dataset.sms != null) { // 폰 문자 창 열기 (보내기는 사람이 누름)
+      var done = val('status') === '처리완료';
+      var sm = '안녕하세요, 서울시스템에어컨입니다.\n' + x.name + ' AS ' + (done ? '처리가 완료되었습니다.' : '진행 상황을 안내드립니다. (' + (val('status') || '접수') + (val('visit') ? ', 방문 예정 ' + val('visit') : '') + ')') + '\n아래 주소를 눌러 ' + (done ? '처리 결과와 사진을' : '진행 상황을') + ' 확인해 주세요.\n' + location.origin + location.pathname + '?id=' + x.id + '\n(접수하실 때 적은 연락처 뒤 4자리 입력)';
+      location.href = 'sms:' + digits(x.tel) + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(sm);
+      st.textContent = '문자 창에서 보내기를 눌러 주세요 (휴대폰에서만 됩니다)';
+      return;
+    }
     if (b.dataset.copy != null) {
       var link = location.origin + location.pathname + '?id=' + x.id;
       var txt = '[서울시스템에어컨] ' + x.name + ' AS ' + (val('status') || '접수') + ' 안내\n' + (val('visit') ? '방문 예정: ' + val('visit') + '\n' : '') + (val('result') ? '처리 내용: ' + val('result') + '\n' : '') + '접수번호 ' + x.id + '\n진행 상황 확인: ' + link + ' (연락처 뒤 4자리 입력)';
@@ -717,7 +756,7 @@
     try {
       var rp = RPH[i] || [];
       if (rp.length) st.textContent = '사진 ' + rp.length + '장과 저장 중…';
-      var r = await api({ op: 'reply', token: TOKEN, id: x.id, status: val('status'), visit: val('visit'), result: val('result'),
+      var r = await api({ op: 'reply', token: TOKEN, id: x.id, status: val('status'), visit: val('visit'), result: val('result'), brief: val('brief'), hide: $('reqList').querySelector('[data-k="hide"][data-i="' + i + '"]').checked,
         photos: rp.map(function (p) { return { type: 'image/jpeg', data: p.split(',')[1] }; }) });
       if (!r.ok) throw new Error(r.err);
       st.textContent = '✅ 저장됨 · 고객 화면에 반영되었습니다' + (rp.length ? ' (처리 사진 ' + rp.length + '장)' : '');
