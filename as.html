@@ -16,7 +16,7 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   (function () {
-    var s = null; try { s = localStorage.getItem('ss_internal'); } catch (e) {}
+    var s = null; try { if (location.hash === '#admin') localStorage.setItem('ss_internal', '1'); s = localStorage.getItem('ss_internal'); } catch (e) {} // 관리자 화면을 연 폰·PC는 방문자 수에서 뺌
     var internal = s === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
     gtag('config', 'G-XL3DGLXMPP', internal ? { traffic_type: 'internal' } : {});
   })();
@@ -685,6 +685,7 @@
       ADM = JSON.parse(td.decode(await aesDec(key, await getBin('as/a.bin'))));
       try { TOKEN = td.decode(await aesDec(key, await getBin('as/t.bin'))); } catch (e2) {}
       $('admPw').value = '';
+      try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
       $('admLogin').classList.add('hidden'); $('admBody').classList.remove('hidden');
       admRender('');
       loadReqs();
