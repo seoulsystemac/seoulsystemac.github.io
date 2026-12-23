@@ -687,6 +687,7 @@
       $('admPw').value = '';
       try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
       $('admLogin').classList.add('hidden'); $('admBody').classList.remove('hidden');
+      if (BK.indexOf(bkGuard) < 0) bkPush(bkGuard);
       admRender('');
       loadReqs();
       if (ss('ss_adm_tab') === 'site') tab('site');
@@ -695,6 +696,16 @@
 
   // ---------- 관리자: AS 접수 목록 / 답글 ----------
   var TOKEN = '', REQS = [];
+  // ---- 폰 뒤로가기: 사진·도면·현장 화면만 닫고 관리 화면은 꺼지지 않게 ----
+  var BK = [];
+  function bkPush(fn) { BK.push(fn); try { history.pushState({ bk: BK.length }, '', location.href); } catch (e) {} }
+  function bkClose(fn) { if (BK[BK.length - 1] !== fn) return false; history.back(); return true; }
+  function bkDrop(fn) { var i = BK.lastIndexOf(fn); if (i >= 0) BK.splice(i, 1); }
+  window.addEventListener('popstate', function () { var fn = BK.pop(); if (fn) fn(); });
+  function bkGuard() {
+    if (confirm('서울시스템 관리를 닫을까요?\n(닫으면 비밀번호를 다시 넣어야 합니다)')) { history.back(); return; }
+    bkPush(bkGuard);
+  }
   function tab(req) {
     var w = req === 'site' ? 'site' : req ? 'req' : 'hos';
     $('reqBox').classList.toggle('hidden', w !== 'req'); $('hosBox').classList.toggle('hidden', w !== 'hos'); $('siteBox').classList.toggle('hidden', w !== 'site');
@@ -828,8 +839,9 @@
   });
   $('sList').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (b) openSite(b.dataset.s); });
   $('sAdd').addEventListener('click', function () { SCUR = null; showView(); fillForm({ status: '진행중' }); $('sForm').classList.remove('hidden'); $('sTitle').textContent = '새 현장'; $('sSub').textContent = ''; $('sInfo').innerHTML = ''; $('sPosts').innerHTML = ''; $('fName').focus(); });
-  $('sBack').addEventListener('click', function () { $('sView').classList.add('hidden'); $('sListView').classList.remove('hidden'); SCUR = null; if (SITES) sRender(); });
-  function showView() { $('sListView').classList.add('hidden'); $('sView').classList.remove('hidden'); $('sForm').classList.add('hidden'); hideMsg($('fMsg')); hideMsg($('wMsg')); doneBtn(); window.scrollTo(0, $('admin').offsetTop); }
+  function toList() { $('sView').classList.add('hidden'); $('sListView').classList.remove('hidden'); SCUR = null; if (SITES) sRender(); }
+  $('sBack').addEventListener('click', function () { if (!bkClose(toList)) toList(); });
+  function showView() { if ($('sView').classList.contains('hidden')) bkPush(toList); $('sListView').classList.add('hidden'); $('sView').classList.remove('hidden'); $('sForm').classList.add('hidden'); hideMsg($('fMsg')); hideMsg($('wMsg')); doneBtn(); window.scrollTo(0, $('admin').offsetTop); }
   function fillForm(s) { $('fName').value = s.name || ''; $('fAddr').value = s.addr || ''; $('fClient').value = s.client || ''; $('fRegion').value = s.region || ''; $('fSpec').value = s.spec || ''; $('fStatus').value = s.status || '진행중'; $('fNote').value = s.note || ''; $('fBoss').value = s.boss || ''; $('fBossTel').value = s.bossTel || ''; $('fIssue').value = s.issue || ''; }
   function doneBtn() { var b = $('sDoneBtn'); b.classList.toggle('hidden', !SCUR); if (!SCUR) return; var d = SCUR.status === '완료'; b.textContent = d ? '↺ 다시 진행' : '✔ 완료'; b.className = 'btn' + (d ? ' sub' : '') + (SCUR ? '' : ' hidden'); }
   $('sDoneBtn').addEventListener('click', async function () {
@@ -945,7 +957,9 @@
     var ov = document.createElement('div'); ov.id = 'dwView';
     ov.innerHTML = '<div class="bar"><button class="btn" type="button" data-x>✕ 닫기</button><button class="btn sub" type="button" data-z>🔍 크게</button><span style="color:#cbd5e1;align-self:center;font-size:13px" data-s>도면 여는 중…</span></div><div data-p></div>';
     document.body.appendChild(ov); document.body.style.overflow = 'hidden';
-    ov.querySelector('[data-x]').onclick = function () { ov.remove(); document.body.style.overflow = ''; };
+    function shut() { ov.remove(); document.body.style.overflow = ''; }
+    bkPush(shut);
+    ov.querySelector('[data-x]').onclick = function () { if (!bkClose(shut)) shut(); };
     ov.querySelector('[data-z]').onclick = function () { ov.classList.toggle('big'); this.textContent = ov.classList.contains('big') ? '🔍 화면 맞춤' : '🔍 크게'; };
     return { ov: ov, st: function (t) { ov.querySelector('[data-s]').textContent = t; }, add: function (src) { var im = new Image(); im.src = src; ov.querySelector('[data-p]').appendChild(im); }, open: function () { return ov.isConnected; } };
   }
@@ -1025,10 +1039,15 @@
     var cached = await Promise.all(need.map(function (id) { return cGet('t_' + id); }));
     need = need.filter(function (id, i) { if (cached[i]) { THUMBS[id] = 'data:image/jpeg;base64,' + cached[i]; return false; } return true; });
     paintThumbs();
-    for (var i = 0; i < need.length; i += 24) {
-      try { var r = await api({ op: 'f_thumbs', token: TOKEN, ids: need.slice(i, i + 24) }); if (r.ok) for (var k in r.thumbs) { THUMBS[k] = 'data:image/jpeg;base64,' + r.thumbs[k]; cPut('t_' + k, r.thumbs[k]); } } catch (e) {}
-      paintThumbs();
+    var parts = []; for (var i = 0; i < need.length; i += 8) parts.push(need.slice(i, i + 8));
+    async function w() { // 8장씩 3묶음을 동시에 받아서, 받는 대로 바로 보여 줌
+      while (parts.length) {
+        var ids = parts.shift();
+        try { var r = await api({ op: 'f_thumbs', token: TOKEN, ids: ids }); if (r.ok) for (var k in r.thumbs) { THUMBS[k] = 'data:image/jpeg;base64,' + r.thumbs[k]; cPut('t_' + k, r.thumbs[k]); } } catch (e) {}
+        paintThumbs();
+      }
     }
+    await Promise.all([w(), w(), w()]);
   }
   function paintThumbs() { [].forEach.call($('sPosts').querySelectorAll('img[data-th]'), function (im) { if (THUMBS[im.dataset.th] && !im.src) im.src = THUMBS[im.dataset.th]; }); }
   $('sPosts').addEventListener('click', async function (e) {
@@ -1039,7 +1058,8 @@
       var ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;align-items:center;justify-content:center;padding:12px';
       ov.innerHTML = '<img src="' + (im.src || '') + '" style="max-width:100%;max-height:100%;border-radius:8px"><div style="position:absolute;top:12px;right:16px;color:#fff;font-size:28px">✕</div>';
-      ov.addEventListener('click', function () { ov.remove(); }); document.body.appendChild(ov);
+      var shut = function () { ov.remove(); }; bkPush(shut);
+      ov.addEventListener('click', function () { if (!bkClose(shut)) shut(); }); document.body.appendChild(ov);
       try { var g = await getFile(im.dataset.full); ov.querySelector('img').src = 'data:' + g.type + ';base64,' + g.data; } catch (e1) {}
       return;
     }
