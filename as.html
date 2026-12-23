@@ -260,6 +260,7 @@
             <button class="btn" type="button" id="wSend" style="margin-top:10px;width:100%">올리기</button>
             <div class="msg" id="wMsg"></div>
           </div>
+          <div class="msg" id="sUp"></div>
           <div id="sPosts"></div>
         </div>
       </div>
@@ -852,7 +853,6 @@
       (s.issue ? '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef9c3;white-space:pre-wrap"><b>⚠ 특이사항</b>\n' + esc(s.issue) + '</div>' : '') +
       (!s.boss && !s.issue ? '<p class="hint" style="margin:6px 0 0;font-size:12.5px">현장소장 없음 → "정보 수정"에서 입력</p>' : '') +
       '<button class="btn sub" type="button" id="sIssueAdd" style="margin-top:8px;padding:6px 12px;font-size:13.5px">+ 특이사항 추가</button>' +
-      (DWI[s.id] ? '<div class="hint" style="margin-top:8px;font-size:13px">📐 도면 정보: ' + esc(DWI[s.id]) + '</div>' : '') +
       (s.note && !/^(시공현장 리스트|정산 폴더)/.test(s.note) ? '<p class="hint" style="margin:6px 0 0;white-space:pre-wrap">📝 ' + esc(s.note) + '</p>' : '');
     $('sTitle').textContent = s.name;
     $('sSub').textContent = [s.status, s.addr, s.client].filter(Boolean).join(' · ');
@@ -886,12 +886,11 @@
       var r = await api({ op: 'p_list', token: TOKEN, sid: sid });
       if (!r.ok) throw new Error(r.err);
       if (!SCUR || SCUR.id !== sid) return;
-      SCUR.posts = r.list; drawPosts(); loadThumbs(); autoInfo();
+      SCUR.posts = r.list; drawPosts(); loadThumbs();
     } catch (e) { $('sPosts').innerHTML = '<p class="hint">기록을 불러오지 못했습니다.</p>'; }
   }
   function isImgM(m) { return /^image\//.test(m || ''); }
   function fsize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
-  var DWI = {}; try { DWI = JSON.parse(localStorage.getItem('ss_dwi') || '{}'); } catch (e) {}
   $('sInfo').addEventListener('click', async function (e) {
     if (!e.target.closest('#sIssueAdd') || !SCUR) return;
     var add = prompt('추가할 특이사항을 적어 주세요\n(예: 주차는 뒷문, 출입 09시 이후)');
@@ -902,33 +901,37 @@
     try { var r = await api({ op: 's_save', token: TOKEN, site: s }); if (!r.ok) throw 0; r.site.posts = SCUR.posts; SCUR = r.site; SITES = SITES.map(function (x) { return x.id === SCUR.id ? SCUR : x; }); head(SCUR); fillForm(SCUR); }
     catch (e2) { alert('저장하지 못했습니다. 다시 눌러 주세요.'); }
   });
-  // 도면에서 기본 정보 자동으로 읽기 (도면 표제란: 현장명 · 주소 / 실외기 용량)
-  async function autoInfo() {
-    if (!SCUR) return; var sid = SCUR.id;
-    var dw = (SCUR.posts || []).filter(isDw)[0]; if (!dw || !dw.files[0]) return;
-    var key = 'ss_dwk_' + sid; if (localStorage.getItem(key) === dw.files[0].f) return;
-    try {
-      var lib = await loadPdfJs(), g = await getFile(dw.files[0].f), bin = atob(g.data), u8 = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      var doc = await lib.getDocument({ data: u8, cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/', cMapPacked: true }).promise, txt = [];
-      for (var n = 1; n <= Math.min(doc.numPages, 3); n++) { var tc = await (await doc.getPage(n)).getTextContent(); txt.push(tc.items.map(function (x) { return x.str; }).filter(function (x) { return x.trim(); }).join(' | ')); }
-      var t = txt.join(' | '), m = t.match(/SCALE \| 서울시스템 \| ([^|]+) \| ([^|]+) \|/);
-      var hp = (t.match(/\b\d{1,2}HP\b/g) || []).filter(function (v, k, a) { return a.indexOf(v) === k; });
-      var info = [m ? m[1].trim() : '', hp.length ? '실외기 ' + hp.join('·') : ''].filter(Boolean).join(' · ');
-      if (info) { DWI[sid] = info; localStorage.setItem('ss_dwi', JSON.stringify(DWI)); }
-      localStorage.setItem(key, dw.files[0].f);
-      if (!SCUR || SCUR.id !== sid) return;
-      if (m && !SCUR.addr && !/^\d+$/.test(m[2].trim())) {
-        var s = JSON.parse(JSON.stringify(SCUR)); delete s.posts; s.addr = m[2].trim();
-        var r = await api({ op: 's_save', token: TOKEN, site: s }); if (r.ok) { r.site.posts = SCUR.posts; SCUR = r.site; SITES = SITES.map(function (x) { return x.id === sid ? SCUR : x; }); fillForm(SCUR); }
-      }
-      head(SCUR);
-    } catch (e) {}
+  // ---- 파일 받기: 한 번 받은 파일은 폰에 저장해 두고 다음부터 바로 열기 ----
+  var FC = null;
+  function fcache() { if (!FC) FC = (window.caches ? caches.open('ss-files-1') : Promise.resolve(null)).catch(function () { return null; }); return FC; }
+  function ckey(k) { return location.origin + '/__c/' + encodeURIComponent(k); }
+  async function cGet(k) { try { var c = await fcache(); if (!c) return null; var r = await c.match(ckey(k)); return r ? await r.json() : null; } catch (e) { return null; } }
+  async function cPut(k, v) { try { var c = await fcache(); if (c) await c.put(ckey(k), new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} }
+  async function getFile(fid) {
+    var hit = await cGet('f_' + fid); if (hit) return hit;
+    var r = await api({ op: 'f_get', token: TOKEN, fid: fid }); if (!r.ok) throw new Error(r.err);
+    if (String(r.data || '').length < 25e6) cPut('f_' + fid, { ok: true, type: r.type, name: r.name, data: r.data });
+    return r;
   }
+  function b64u8(s) { var bin = atob(s), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
+
+  // ---- 도면: 미리 만든 그림(pv1_…jpg)으로 빠르게 보기, 없으면 PDF를 한 번 그려서 그림을 만들어 올려 둠 ----
   function isDw(p) { return String(p.text || '').indexOf('[도면]') === 0; }
+  function dwParts(p) {
+    var pdf = p.files.filter(function (f) { return /pdf/i.test(f.m) || /\.pdf$/i.test(f.n); })[0];
+    var pv = p.files.filter(function (f) { return /^pv\d+_/.test(f.n); }).sort(function (a, b) { return a.n.localeCompare(b.n, undefined, { numeric: true }); });
+    return { pdf: pdf, pv: pv };
+  }
   function drawDw() {
     var dw = (SCUR.posts || []).filter(isDw), rows = [];
-    dw.forEach(function (p) { p.files.forEach(function (f) { rows.push('<div class="s-dw"><span>📐 ' + esc(p.text.replace(/^\[도면\]\s*/, '').replace(/ · .*$/, '')) + ' <span class="hint">' + esc(p.at.slice(0, 10)) + '</span></span><button class="btn" type="button" data-dv="' + esc(f.f) + '" style="padding:6px 14px;font-size:14px">보기</button></div>'); }); });
+    dw.forEach(function (p) {
+      var x = dwParts(p), lines = String(p.text).split('\n'), i = SCUR.posts.indexOf(p);
+      if (!x.pdf && !x.pv.length) return;
+      rows.push('<div class="s-dw"><span>📐 ' + esc(lines[0].replace(/^\[도면\]\s*/, '').replace(/ · .*$/, '')) + ' <span class="hint">' + esc(p.at.slice(0, 10)) + '</span>' +
+        (lines[1] ? '<br><span class="hint" style="font-size:12.5px">' + esc(lines[1]) + '</span>' : '') + '</span>' +
+        '<span style="display:flex;gap:6px;flex:none">' + (x.pv.length && x.pdf ? '<button class="btn sub" type="button" data-dpdf="' + i + '" style="padding:6px 10px;font-size:13px">원본</button>' : '') +
+        '<button class="btn" type="button" data-dp="' + i + '" style="padding:6px 14px;font-size:14px">보기</button></span></div>');
+    });
     $('sDw').innerHTML = rows.length ? '<div class="s-box" style="background:#f8fafc;border:1px solid #e2e8f0">' + rows.join('') + '</div>' : '<p class="hint" style="margin:6px 0 0;font-size:12.5px">등록된 냉난방 도면 없음</p>';
   }
   var PDFJS = null;
@@ -937,28 +940,64 @@
     PDFJS = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js'; s.onload = function () { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; ok(pdfjsLib); }; s.onerror = function () { PDFJS = null; no(new Error('pdfjs')); }; document.head.appendChild(s); });
     return PDFJS;
   }
-  async function showPdf(fid, btn) {
+  function viewer() {
     var ov = document.createElement('div'); ov.id = 'dwView';
     ov.innerHTML = '<div class="bar"><button class="btn" type="button" data-x>✕ 닫기</button><button class="btn sub" type="button" data-z>🔍 크게</button><span style="color:#cbd5e1;align-self:center;font-size:13px" data-s>도면 여는 중…</span></div><div data-p></div>';
     document.body.appendChild(ov); document.body.style.overflow = 'hidden';
     ov.querySelector('[data-x]').onclick = function () { ov.remove(); document.body.style.overflow = ''; };
     ov.querySelector('[data-z]').onclick = function () { ov.classList.toggle('big'); this.textContent = ov.classList.contains('big') ? '🔍 화면 맞춤' : '🔍 크게'; };
-    try {
-      var lib = await loadPdfJs(), g = await getFile(fid), bin = atob(g.data), u8 = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      var doc = await lib.getDocument({ data: u8, cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/', cMapPacked: true }).promise;
-      for (var n = 1; n <= Math.min(doc.numPages, 6); n++) {
-        if (!ov.isConnected) return;
-        ov.querySelector('[data-s]').textContent = doc.numPages > 1 ? n + ' / ' + doc.numPages + '쪽' : '';
-        var pg = await doc.getPage(n), v1 = pg.getViewport({ scale: 1 }), sc = Math.min(3, 2600 / Math.max(v1.width, v1.height)), vp = pg.getViewport({ scale: sc });
-        var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
-        await pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-        var im = new Image(); im.src = c.toDataURL('image/jpeg', 0.85); ov.querySelector('[data-p]').appendChild(im);
-      }
-      ov.querySelector('[data-s]').textContent = '';
-    } catch (e) { ov.querySelector('[data-s]').textContent = '도면을 열지 못했습니다. 다시 눌러 주세요.'; }
+    return { ov: ov, st: function (t) { ov.querySelector('[data-s]').textContent = t; }, add: function (src) { var im = new Image(); im.src = src; ov.querySelector('[data-p]').appendChild(im); }, open: function () { return ov.isConnected; } };
   }
-  $('sDw').addEventListener('click', function (e) { var b = e.target.closest('[data-dv]'); if (b) showPdf(b.dataset.dv, b); });
+  async function showPv(p) {
+    var v = viewer(), pv = dwParts(p).pv;
+    try {
+      var got = await Promise.all(pv.map(function (f) { return getFile(f.f); }));
+      got.forEach(function (g) { v.add('data:' + g.type + ';base64,' + g.data); }); v.st('');
+    } catch (e) { v.st('도면을 열지 못했습니다. 다시 눌러 주세요.'); }
+  }
+  async function showPdf(p, makePv) {
+    var v = viewer(), x = dwParts(p), site = SCUR;
+    try {
+      var lib = await loadPdfJs(), g = await getFile(x.pdf.f);
+      var doc = await lib.getDocument({ data: b64u8(g.data), cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/', cMapPacked: true }).promise;
+      var pages = [], txt = [];
+      for (var n = 1; n <= Math.min(doc.numPages, 4); n++) {
+        v.st(doc.numPages > 1 ? '그리는 중 ' + n + ' / ' + doc.numPages + '쪽' : '그리는 중…');
+        var pg = await doc.getPage(n), v1 = pg.getViewport({ scale: 1 }), sc = Math.min(3, 2400 / Math.max(v1.width, v1.height)), vp = pg.getViewport({ scale: sc });
+        var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+        var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, c.width, c.height);
+        await pg.render({ canvasContext: cx, viewport: vp }).promise;
+        var jpg = c.toDataURL('image/jpeg', 0.8); pages.push(jpg); if (v.open()) v.add(jpg);
+        if (makePv) { var tc = await pg.getTextContent(); txt.push(tc.items.map(function (i) { return i.str; }).filter(function (s) { return s.trim(); }).join(' | ')); }
+      }
+      v.st('');
+      if (makePv) savePv(p, pages, txt.join(' | '), site);
+    } catch (e) { v.st('도면을 열지 못했습니다. 다시 눌러 주세요.'); }
+  }
+  // 처음 연 사람이 만든 그림을 올려 두면 다음부터는 모두 빠르게 열림 + 도면 표제란에서 기본 정보 읽기
+  async function savePv(p, pages, t, site) {
+    try {
+      for (var i = 0; i < pages.length; i++) {
+        var data = pages[i].split(',')[1], r = await api({ op: 'f_add', token: TOKEN, pid: p.id, name: 'pv' + (i + 1) + '_도면.jpg', type: 'image/jpeg', data: data });
+        if (r.ok) { p.files.push(r.file); cPut('f_' + r.file.f, { ok: true, type: 'image/jpeg', name: r.file.n, data: data }); }
+      }
+      var m = t.match(/SCALE \| 서울시스템 \| ([^|]+) \| ([^|]+) \|/);
+      var hp = (t.match(/\b\d{1,2}HP\b/g) || []).filter(function (v, k, a) { return a.indexOf(v) === k; });
+      var info = [m ? m[1].trim() : '', hp.length ? '실외기 ' + hp.join('·') : ''].filter(Boolean).join(' · ');
+      if (info && String(p.text).split('\n').length < 2) { var nt = String(p.text).split('\n')[0] + '\n' + info; var e = await api({ op: 'p_edit', token: TOKEN, id: p.id, text: nt }); if (e.ok) p.text = nt; }
+      if (m && site && !site.addr && !/^\d+$/.test(m[2].trim())) {
+        var s = JSON.parse(JSON.stringify(site)); delete s.posts; s.addr = m[2].trim();
+        var sv = await api({ op: 's_save', token: TOKEN, site: s });
+        if (sv.ok) { site.addr = sv.site.addr; if (SCUR === site) { fillForm(SCUR); head(SCUR); } }
+      }
+      if (SCUR === site) drawDw();
+    } catch (e) {}
+  }
+  $('sDw').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dp]'), o = e.target.closest('[data-dpdf]');
+    if (b) { var p = SCUR.posts[+b.dataset.dp]; if (dwParts(p).pv.length) showPv(p); else showPdf(p, true); }
+    if (o) showPdf(SCUR.posts[+o.dataset.dpdf], false);
+  });
   $('wOpen').addEventListener('click', function () { $('wCard').classList.remove('closed'); $('wText').focus(); });
   function drawPosts() {
     drawDw();
@@ -970,11 +1009,11 @@
         '<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:14px">' + esc(p.at) + (p.who ? ' · ' + esc(p.who) : '') + '</b><button type="button" class="btn sub" data-pdel="' + i + '" style="padding:4px 10px;font-size:12.5px">삭제</button></div>' +
         (p.text ? '<p style="margin:8px 0;white-space:pre-wrap">' + esc(p.text) + '</p>' : '') +
         (imgs.length ? '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px">' + imgs.map(function (f) {
-          return '<div style="position:relative"><img data-th="' + esc(f.t || '') + '" data-full="' + esc(f.f) + '" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#f1f5f9;cursor:zoom-in">' +
+          return '<div style="position:relative"><img data-th="' + esc(f.t || '') + '" data-full="' + esc(f.f) + '" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#f1f5f9;cursor:zoom-in">' + (f.up ? '<span style="position:absolute;left:4px;bottom:4px;background:rgba(15,23,42,.75);color:#fff;font-size:11px;padding:2px 6px;border-radius:6px">올리는 중</span>' : '') +
             '</div>';
         }).join('') + '</div>' : '') +
         (docs.length ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">' + docs.map(function (f) {
-          return '<button type="button" class="btn sub" data-doc="' + esc(f.f) + '" style="padding:6px 10px;font-size:13px">📎 ' + esc(f.n) + ' <span class="hint">' + fsize(f.s || 0) + '</span></button>';
+          return '<button type="button" class="btn sub" data-doc="' + esc(f.f) + '"' + (f.up ? ' disabled' : '') + ' style="padding:6px 10px;font-size:13px">📎 ' + esc(f.n) + ' <span class="hint">' + fsize(f.s || 0) + '</span></button>';
         }).join('') + '</div>' : '') +
         '</div>';
     }).join('') : '<p class="hint">아직 기록이 없습니다. 위에서 사진과 내용을 올려 주세요.</p>';
@@ -982,17 +1021,19 @@
   async function loadThumbs() {
     var need = [].slice.call($('sPosts').querySelectorAll('img[data-th]')).map(function (im) { return im.dataset.th; }).filter(function (id) { return id && !THUMBS[id]; });
     need = need.filter(function (v, i) { return need.indexOf(v) === i; });
+    var cached = await Promise.all(need.map(function (id) { return cGet('t_' + id); }));
+    need = need.filter(function (id, i) { if (cached[i]) { THUMBS[id] = 'data:image/jpeg;base64,' + cached[i]; return false; } return true; });
+    paintThumbs();
     for (var i = 0; i < need.length; i += 24) {
-      try { var r = await api({ op: 'f_thumbs', token: TOKEN, ids: need.slice(i, i + 24) }); if (r.ok) for (var k in r.thumbs) THUMBS[k] = 'data:image/jpeg;base64,' + r.thumbs[k]; } catch (e) {}
+      try { var r = await api({ op: 'f_thumbs', token: TOKEN, ids: need.slice(i, i + 24) }); if (r.ok) for (var k in r.thumbs) { THUMBS[k] = 'data:image/jpeg;base64,' + r.thumbs[k]; cPut('t_' + k, r.thumbs[k]); } } catch (e) {}
       paintThumbs();
     }
-    paintThumbs();
   }
   function paintThumbs() { [].forEach.call($('sPosts').querySelectorAll('img[data-th]'), function (im) { if (THUMBS[im.dataset.th] && !im.src) im.src = THUMBS[im.dataset.th]; }); }
-  async function getFile(fid) { var r = await api({ op: 'f_get', token: TOKEN, fid: fid }); if (!r.ok) throw new Error(r.err); return r; }
   $('sPosts').addEventListener('click', async function (e) {
     var t = e.target;
     var im = t.closest('img[data-full]');
+    if (im && im.dataset.full.indexOf('_up') === 0) return;
     if (im) { // 크게 보기
       var ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;align-items:center;justify-content:center;padding:12px';
@@ -1067,36 +1108,48 @@
     this.value = ''; drawW();
   });
   $('wPrev').addEventListener('click', function (e) { var b = e.target.closest('[data-wrm]'); if (!b) return; var x = WFILES.splice(+b.dataset.wrm, 1)[0]; if (x && x.url) URL.revokeObjectURL(x.url); drawW(); });
+  // 사진은 2~3장씩 같이 보내고, 화면은 기다리지 않음 (올리는 동안 다른 기록도 볼 수 있음)
+  function upMsg(t, kind) { if (!t) { hideMsg($('sUp')); return; } msg($('sUp'), kind || 'info', t); }
   $('wSend').addEventListener('click', async function () {
     if (!SCUR) { msg($('wMsg'), 'err', '먼저 현장 정보를 저장해 주세요.'); return; }
     var text = $('wText').value.trim(), who = $('wWho').value.trim();
     if (!text && !WFILES.length) { msg($('wMsg'), 'err', '내용이나 사진을 넣어 주세요.'); return; }
     ss('ss_who', who);
-    var btn = this; btn.disabled = true;
-    try {
-      msg($('wMsg'), 'info', '올리는 중…');
-      var r = await api({ op: 'p_new', token: TOKEN, sid: SCUR.id, who: who, text: text });
-      if (!r.ok) throw new Error(r.err);
-      var post = r.post, fail = [];
-      SCUR.posts = SCUR.posts || []; SCUR.posts.unshift(post); SCUR.count++;
-      for (var i = 0; i < WFILES.length; i++) {
-        var f = WFILES[i].file, isImg = /^image\//.test(f.type);
-        msg($('wMsg'), 'info', '올리는 중… ' + (i + 1) + ' / ' + WFILES.length);
-        try {
-          var body = { op: 'f_add', token: TOKEN, pid: post.id };
-          if (isImg) { body.name = f.name.replace(/\.[^.]+$/, '') + '.jpg'; body.type = 'image/jpeg'; body.data = await resize(f, 1600, 0.82); body.thumb = await resize(f, 400, 0.7); THUMBS['_w' + i] = 'data:image/jpeg;base64,' + body.thumb; }
-          else { body.name = f.name; body.type = f.type || 'application/octet-stream'; body.data = await rawB64(f); }
-          var fr = await api(body);
-          if (!fr.ok) throw new Error(fr.err);
-          post.files.push(fr.file);
-          if (fr.file.t && body.thumb) THUMBS[fr.file.t] = 'data:image/jpeg;base64,' + body.thumb;
-        } catch (e1) { fail.push(f.name); }
-      }
-      WFILES.forEach(function (x) { if (x.url) URL.revokeObjectURL(x.url); }); WFILES = []; drawW(); $('wText').value = '';
-      drawPosts(); paintThumbs();
-      if (fail.length) msg($('wMsg'), 'err', '올리지 못한 파일: ' + fail.join(', ') + ' (다시 올려 주세요)'); else { msg($('wMsg'), 'ok', '✅ 올렸습니다.'); setTimeout(function () { hideMsg($('wMsg')); $('wCard').classList.add('closed'); }, 2000); }
-    } catch (e) { msg($('wMsg'), 'err', '올리지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); }
-    btn.disabled = false;
+    var btn = this, files = WFILES.slice(), site = SCUR, r;
+    btn.disabled = true; msg($('wMsg'), 'info', '올리는 중…');
+    try { r = await api({ op: 'p_new', token: TOKEN, sid: site.id, who: who, text: text }); if (!r.ok) throw new Error(r.err); }
+    catch (e) { msg($('wMsg'), 'err', '올리지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); btn.disabled = false; return; }
+    var post = r.post; site.posts = site.posts || []; site.posts.unshift(post); site.count++;
+    files.forEach(function (w, i) {
+      var img = /^image\//.test(w.file.type), id = '_up' + Date.now() + '_' + i;
+      w.ph = { f: id, n: w.file.name, m: img ? 'image/jpeg' : (w.file.type || ''), s: w.file.size, up: 1, t: img ? id : '' };
+      if (img) THUMBS[id] = w.url;
+      post.files.push(w.ph);
+    });
+    WFILES = []; drawW(); $('wText').value = ''; btn.disabled = false; hideMsg($('wMsg')); $('wCard').classList.add('closed');
+    function redraw() { if (SCUR === site) { drawPosts(); paintThumbs(); } }
+    redraw();
+    if (!files.length) return;
+    var done = 0, fail = [], next = 0;
+    upMsg('📤 올리는 중 0 / ' + files.length + ' · 이 화면을 닫지 마세요');
+    async function one(w) {
+      var f = w.file, img = /^image\//.test(f.type), body = { op: 'f_add', token: TOKEN, pid: post.id }, th = '';
+      try {
+        if (img) { body.name = f.name.replace(/\.[^.]+$/, '') + '.jpg'; body.type = 'image/jpeg'; body.data = await resize(f, 1280, 0.8); th = await resize(f, 320, 0.7); body.thumb = th; }
+        else { body.name = f.name; body.type = f.type || 'application/octet-stream'; body.data = await rawB64(f); }
+        var fr = await api(body); if (!fr.ok) throw new Error(fr.err);
+        var k = post.files.indexOf(w.ph); if (k >= 0) post.files[k] = fr.file; else post.files.push(fr.file);
+        if (fr.file.t && th) { THUMBS[fr.file.t] = 'data:image/jpeg;base64,' + th; cPut('t_' + fr.file.t, th); }
+        if (img) cPut('f_' + fr.file.f, { ok: true, type: 'image/jpeg', name: fr.file.n, data: body.data });
+      } catch (e) { fail.push(f.name); post.files = post.files.filter(function (x) { return x !== w.ph; }); }
+      done++; upMsg('📤 올리는 중 ' + done + ' / ' + files.length + ' · 이 화면을 닫지 마세요');
+      redraw();
+    }
+    async function worker() { while (next < files.length) { await one(files[next++]); } }
+    await Promise.all([worker(), worker(), worker()]);
+    files.forEach(function (w) { if (w.url) URL.revokeObjectURL(w.url); });
+    if (fail.length) upMsg('올리지 못한 파일: ' + fail.join(', ') + ' (다시 올려 주세요)', 'err');
+    else { upMsg('✅ ' + files.length + '개 올렸습니다.', 'ok'); setTimeout(function () { upMsg(''); }, 2500); }
   });
 
 })();
