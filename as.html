@@ -211,11 +211,12 @@
         <div><input id="admPw" name="password" type="password" autocomplete="current-password" placeholder="관리자 비밀번호"></div>
         <button class="btn" id="admBtn" type="submit">열기</button>
       </div>
-      <p class="hint" style="margin-top:8px">휴대폰에서 "비밀번호 저장"을 누르시면 다음부터 자동으로 채워집니다.</p>
+      <label class="hint" style="display:flex;align-items:center;gap:6px;margin-top:10px;cursor:pointer"><input type="checkbox" id="admKeep" checked style="width:18px;height:18px;margin:0"> 이 폰에서 로그인 유지 (30일)</label>
+      <p class="hint" style="margin-top:4px">다른 사람과 같이 쓰는 PC·폰에서는 체크를 빼 주세요.</p>
       <div class="msg" id="admMsg"></div>
     </form>
     <div id="admBody" class="hidden">
-      <div class="chips" style="margin-bottom:12px"><button class="btn" type="button" id="tabReq">AS 접수</button><button class="btn sub" type="button" id="tabHos">시공 병원</button><button class="btn sub" type="button" id="tabSite">현장 관리</button></div>
+      <div class="chips" style="margin-bottom:12px"><button class="btn" type="button" id="tabReq">AS 접수</button><button class="btn sub" type="button" id="tabHos">시공 병원</button><button class="btn sub" type="button" id="tabSite">현장 관리</button><button class="btn sub" type="button" id="admOut" style="margin-left:auto;padding:6px 10px;font-size:12.5px">로그아웃</button></div>
       <div id="reqBox"><p class="hint" id="reqCount">불러오는 중…</p><div id="reqList"></div></div>
       <div id="hosBox" class="hidden">
       <input id="admQ" placeholder="병원 이름 · 주소 · 사업자번호 · 장비 모델 검색">
@@ -677,20 +678,42 @@
   $('admLink').addEventListener('click', function (e) { e.preventDefault(); $('admin').classList.remove('hidden'); $('admPw').focus(); $('admin').scrollIntoView({ behavior: 'smooth' }); });
   function admHash() { if (location.hash === '#admin') { document.body.classList.add('admmode'); document.title = '서울시스템 관리'; [].forEach.call(document.querySelectorAll('meta[name=apple-mobile-web-app-title],meta[name=application-name]'), function (m) { m.content = '서울시스템 관리'; }); $('admin').classList.remove('hidden'); setTimeout(function () { window.scrollTo(0, 0); if (!$('admBody').classList.contains('hidden')) return; $('admPw').focus(); }, 300); } }
   admHash(); window.addEventListener('hashchange', admHash);
+  // 로그인 유지: 비밀번호 대신 풀린 열쇠만 이 기기에 30일 보관 (비밀번호가 바뀌면 자동으로 풀리지 않음)
+  var KEEP = 'ss_adm_k', KEEP_DAYS = 30;
+  function b64e(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
+  function keepGet() { try { var o = JSON.parse(localStorage.getItem(KEEP) || 'null'); if (o && o.k && o.exp > Date.now()) return b64u8(o.k); localStorage.removeItem(KEEP); } catch (e) {} return null; }
+  function keepSet(key) { try { localStorage.setItem(KEEP, JSON.stringify({ k: b64e(key), exp: Date.now() + KEEP_DAYS * 864e5 })); } catch (e) {} }
+  function keepDel() { try { localStorage.removeItem(KEEP); } catch (e) {} }
+  async function admOpen(key) {
+    ADM = JSON.parse(td.decode(await aesDec(key, await getBin('as/a.bin'))));
+    try { TOKEN = td.decode(await aesDec(key, await getBin('as/t.bin'))); } catch (e2) {}
+  }
+  $('admOut').addEventListener('click', function () { if (!confirm('로그아웃할까요?\n다음에 열 때 비밀번호를 다시 넣어야 합니다.')) return; keepDel(); try { if (window.caches) caches.delete('ss-files-1'); } catch (e) {} setTimeout(function () { location.reload(); }, 300); });
+  (async function autoLogin() {
+    if (location.hash !== '#admin') return;
+    var key = keepGet(); if (!key) return;
+    msg($('admMsg'), 'info', '여는 중…');
+    try { await loadList(); await admOpen(key); keepSet(key); admShow(); }
+    catch (e) { keepDel(); hideMsg($('admMsg')); }
+  })();
+  function admShow() {
+    try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
+    hideMsg($('admMsg'));
+    $('admLogin').classList.add('hidden'); $('admBody').classList.remove('hidden');
+    if (BK.indexOf(bkGuard) < 0) bkPush(bkGuard);
+    admRender('');
+    loadReqs();
+    if (ss('ss_adm_tab') === 'site') tab('site');
+  }
   $('admLogin').addEventListener('submit', async function (ev) { ev.preventDefault();
     await loadList();
     msg($('admMsg'), 'info', '여는 중…');
     try {
       var key = await pbkdf2($('admPw').value, LIST.as, LIST.ai, 32);
-      ADM = JSON.parse(td.decode(await aesDec(key, await getBin('as/a.bin'))));
-      try { TOKEN = td.decode(await aesDec(key, await getBin('as/t.bin'))); } catch (e2) {}
+      await admOpen(key);
+      if ($('admKeep').checked) keepSet(key); else keepDel();
       $('admPw').value = '';
-      try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
-      $('admLogin').classList.add('hidden'); $('admBody').classList.remove('hidden');
-      if (BK.indexOf(bkGuard) < 0) bkPush(bkGuard);
-      admRender('');
-      loadReqs();
-      if (ss('ss_adm_tab') === 'site') tab('site');
+      admShow();
     } catch (e) { msg($('admMsg'), 'err', '비밀번호가 맞지 않습니다.'); }
   });
 
@@ -813,11 +836,13 @@
   function ss(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
   async function loadSites() {
     $('sCount').textContent = '불러오는 중…';
+    var old = await cGet('sl'); if (old && !SITES) { SITES = old; sRender(); } // 지난번 목록을 먼저 바로 보여 주고
     try {
       var r = await api({ op: 's_list', token: TOKEN });
       if (!r.ok) throw new Error(r.err);
-      SITES = r.list; sRender();
-    } catch (e) { $('sCount').textContent = '현장 목록을 불러오지 못했습니다. (' + e.message + ')'; }
+      SITES = r.list; cPut('sl', r.list);
+      if (SCUR) { var cur = SITES.filter(function (x) { return x.id === SCUR.id; })[0]; if (cur) { cur.posts = SCUR.posts; SCUR = cur; } } else sRender(); // 새 목록으로 바꾸기
+    } catch (e) { if (!SITES) $('sCount').textContent = '현장 목록을 불러오지 못했습니다. (' + e.message + ')'; }
   }
   function sRender() {
     var q = $('sQ').value.trim().toLowerCase().replace(/\s+/g, '');
@@ -892,15 +917,20 @@
   });
 
   // 기록 목록
+  var PV = 0; // 기록을 올리거나 지울 때마다 1씩 올림
   async function loadPosts() {
     var sid = SCUR.id;
     $('sPosts').innerHTML = '<p class="hint">기록 불러오는 중…</p>';
+    var old = SCUR.posts || await cGet('pl_' + sid), shown = false, pv = PV; // 지난번 기록을 먼저 바로 보여 주고, 새 기록이 오면 바꿈
+    if (old && SCUR && SCUR.id === sid) { SCUR.posts = old; drawPosts(); loadThumbs(); shown = true; }
     try {
       var r = await api({ op: 'p_list', token: TOKEN, sid: sid });
       if (!r.ok) throw new Error(r.err);
+      cPut('pl_' + sid, r.list);
       if (!SCUR || SCUR.id !== sid) return;
+      if (shown && (PV !== pv || JSON.stringify(r.list) === JSON.stringify(old))) return; // 바뀐 것 없음, 또는 그 사이 올리거나 지운 기록이 있음
       SCUR.posts = r.list; drawPosts(); loadThumbs();
-    } catch (e) { $('sPosts').innerHTML = '<p class="hint">기록을 불러오지 못했습니다.</p>'; }
+    } catch (e) { if (!shown) $('sPosts').innerHTML = '<p class="hint">기록을 불러오지 못했습니다.</p>'; }
   }
   function isImgM(m) { return /^image\//.test(m || ''); }
   function fsize(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + 'MB' : Math.max(1, Math.round(n / 1024)) + 'KB'; }
@@ -1094,7 +1124,7 @@
       var dp = SCUR.posts[+del.dataset.pdel];
       if (!confirm('이 기록을 삭제할까요? 사진과 파일도 함께 지워집니다 (드라이브 휴지통으로 이동).')) return;
       del.textContent = '삭제 중…';
-      try { var r2 = await api({ op: 'p_del', token: TOKEN, id: dp.id }); if (!r2.ok) throw new Error(r2.err); SCUR.posts.splice(+del.dataset.pdel, 1); SCUR.count = Math.max(0, SCUR.count - 1); drawPosts(); paintThumbs(); }
+      try { var r2 = await api({ op: 'p_del', token: TOKEN, id: dp.id }); if (!r2.ok) throw new Error(r2.err); SCUR.posts.splice(+del.dataset.pdel, 1); PV++; SCUR.count = Math.max(0, SCUR.count - 1); drawPosts(); paintThumbs(); }
       catch (e4) { alert('삭제하지 못했습니다.'); del.textContent = '삭제'; }
     }
   });
@@ -1140,7 +1170,7 @@
     btn.disabled = true; msg($('wMsg'), 'info', '올리는 중…');
     try { r = await api({ op: 'p_new', token: TOKEN, sid: site.id, who: who, text: text }); if (!r.ok) throw new Error(r.err); }
     catch (e) { msg($('wMsg'), 'err', '올리지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); btn.disabled = false; return; }
-    var post = r.post; site.posts = site.posts || []; site.posts.unshift(post); site.count++;
+    var post = r.post; site.posts = site.posts || []; site.posts.unshift(post); site.count++; PV++;
     files.forEach(function (w, i) {
       var img = /^image\//.test(w.file.type), id = '_up' + Date.now() + '_' + i;
       w.ph = { f: id, n: w.file.name, m: img ? 'image/jpeg' : (w.file.type || ''), s: w.file.size, up: 1, t: img ? id : '' };
