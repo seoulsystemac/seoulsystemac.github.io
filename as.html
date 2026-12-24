@@ -950,11 +950,30 @@
   function ckey(k) { return location.origin + '/__c/' + encodeURIComponent(k); }
   async function cGet(k) { try { var c = await fcache(); if (!c) return null; var r = await c.match(ckey(k)); return r ? await r.json() : null; } catch (e) { return null; } }
   async function cPut(k, v) { try { var c = await fcache(); if (c) await c.put(ckey(k), new Response(JSON.stringify(v), { headers: { 'Content-Type': 'application/json' } })); } catch (e) {} }
-  async function getFile(fid) {
-    var hit = await cGet('f_' + fid); if (hit) return hit;
-    var r = await api({ op: 'f_get', token: TOKEN, fid: fid }); if (!r.ok) throw new Error(r.err);
-    if (String(r.data || '').length < 25e6) cPut('f_' + fid, { ok: true, type: r.type, name: r.name, data: r.data });
-    return r;
+  var FP = {}; // 받는 중인 파일 (미리 받기와 누르기가 겹쳐도 한 번만 받음)
+  function getFile(fid) {
+    if (FP[fid]) return FP[fid];
+    FP[fid] = (async function () {
+      var hit = await cGet('f_' + fid); if (hit) return hit;
+      var r = await api({ op: 'f_get', token: TOKEN, fid: fid }); if (!r.ok) throw new Error(r.err);
+      if (String(r.data || '').length < 25e6) cPut('f_' + fid, { ok: true, type: r.type, name: r.name, data: r.data });
+      return r;
+    })();
+    FP[fid].then(function () { delete FP[fid]; }, function () { delete FP[fid]; });
+    return FP[fid];
+  }
+  // 큰 사진 미리 받기: 위쪽 기록 2개의 사진(최대 8장)을 2장씩 미리 받아 두면, 누를 때 바로 크게 보임
+  var PF_RUN = 0;
+  async function prefetchFull() {
+    try { var cn = navigator.connection; if (cn && (cn.saveData || /2g/.test(cn.effectiveType || ''))) return; } catch (e) {}
+    var run = ++PF_RUN, ids = [];
+    [].slice.call($('sPosts').children).slice(0, 2).forEach(function (el) {
+      [].forEach.call(el.querySelectorAll('img[data-full]'), function (im) { var f = im.dataset.full; if (f && f.indexOf('_up') !== 0 && ids.indexOf(f) < 0) ids.push(f); });
+    });
+    if (!ids.length) [].forEach.call($('sPosts').querySelectorAll('img[data-full]'), function (im) { var f = im.dataset.full; if (f && f.indexOf('_up') !== 0 && ids.indexOf(f) < 0) ids.push(f); });
+    ids = ids.slice(0, 8);
+    async function w() { while (ids.length && run === PF_RUN && SCUR) { try { await getFile(ids.shift()); } catch (e) {} } }
+    await Promise.all([w(), w()]);
   }
   function b64u8(s) { var bin = atob(s), u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
 
@@ -1078,6 +1097,7 @@
       }
     }
     await Promise.all([w(), w(), w()]);
+    prefetchFull();
   }
   function paintThumbs() { [].forEach.call($('sPosts').querySelectorAll('img[data-th]'), function (im) { if (THUMBS[im.dataset.th] && !im.src) im.src = THUMBS[im.dataset.th]; }); }
   $('sPosts').addEventListener('click', async function (e) {
@@ -1087,10 +1107,11 @@
     if (im) { // 크게 보기
       var ov = document.createElement('div');
       ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;display:flex;align-items:center;justify-content:center;padding:12px';
-      ov.innerHTML = '<img src="' + (im.src || '') + '" style="max-width:100%;max-height:100%;border-radius:8px"><div style="position:absolute;top:12px;right:16px;color:#fff;font-size:28px">✕</div>';
+      ov.innerHTML = '<img src="' + (im.src || '') + '" style="max-width:100%;max-height:100%;border-radius:8px"><div style="position:absolute;top:12px;right:16px;color:#fff;font-size:28px">✕</div><div class="ldg" style="position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#cbd5e1;font-size:13px">크게 불러오는 중…</div>';
       var shut = function () { ov.remove(); }; bkPush(shut);
       ov.addEventListener('click', function () { if (!bkClose(shut)) shut(); }); document.body.appendChild(ov);
-      try { var g = await getFile(im.dataset.full); ov.querySelector('img').src = 'data:' + g.type + ';base64,' + g.data; } catch (e1) {}
+      var ldg = ov.querySelector('.ldg');
+      try { var g = await getFile(im.dataset.full); ov.querySelector('img').src = 'data:' + g.type + ';base64,' + g.data; ldg.remove(); } catch (e1) { ldg.textContent = '큰 사진을 불러오지 못했습니다.'; }
       return;
     }
     var d = t.closest('[data-doc]');
