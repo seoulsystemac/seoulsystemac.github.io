@@ -18,6 +18,7 @@
   (function () {
     var s = null; try { if (location.hash === '#admin') localStorage.setItem('ss_internal', '1'); s = localStorage.getItem('ss_internal'); } catch (e) {} // 관리자 화면을 연 폰·PC는 방문자 수에서 뺌
     var internal = s === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (internal) window['ga-disable-G-XL3DGLXMPP'] = true; // 우리 기기는 통계를 아예 보내지 않음
     gtag('config', 'G-XL3DGLXMPP', internal ? { traffic_type: 'internal' } : {});
   })();
 </script>
@@ -679,7 +680,7 @@
   // ---------- admin ----------
   var ADM = null;
   $('admLink').addEventListener('click', function (e) { e.preventDefault(); $('admin').classList.remove('hidden'); $('admPw').focus(); $('admin').scrollIntoView({ behavior: 'smooth' }); });
-  function admHash() { if (location.hash === '#admin') { document.body.classList.add('admmode'); document.title = '서울시스템 관리'; [].forEach.call(document.querySelectorAll('meta[name=apple-mobile-web-app-title],meta[name=application-name]'), function (m) { m.content = '서울시스템 관리'; }); $('admin').classList.remove('hidden'); setTimeout(function () { window.scrollTo(0, 0); if (!$('admBody').classList.contains('hidden')) return; $('admPw').focus(); }, 300); } }
+  function admHash() { if (location.hash === '#admin') { window['ga-disable-G-XL3DGLXMPP'] = true; try { localStorage.setItem('ss_internal', '1'); } catch (e) {} document.body.classList.add('admmode'); document.title = '서울시스템 관리'; [].forEach.call(document.querySelectorAll('meta[name=apple-mobile-web-app-title],meta[name=application-name]'), function (m) { m.content = '서울시스템 관리'; }); $('admin').classList.remove('hidden'); setTimeout(function () { window.scrollTo(0, 0); if (!$('admBody').classList.contains('hidden')) return; $('admPw').focus(); }, 300); } }
   admHash(); window.addEventListener('hashchange', admHash);
   // 로그인 유지: 비밀번호 대신 풀린 열쇠만 이 기기에 30일 보관 (비밀번호가 바뀌면 자동으로 풀리지 않음)
   var KEEP = 'ss_adm_k', KEEP_DAYS = 30;
@@ -700,7 +701,7 @@
     catch (e) { keepDel(); hideMsg($('admMsg')); }
   })();
   function admShow() {
-    try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
+    window['ga-disable-G-XL3DGLXMPP'] = true; try { localStorage.setItem('ss_internal', '1'); } catch (e3) {}
     hideMsg($('admMsg'));
     $('admLogin').classList.add('hidden'); $('admBody').classList.remove('hidden');
     if (BK.indexOf(bkGuard) < 0) bkPush(bkGuard);

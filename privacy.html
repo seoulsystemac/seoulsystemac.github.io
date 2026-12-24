@@ -16,6 +16,7 @@
   (function () {
     var s = null; try { s = localStorage.getItem('ss_internal'); } catch (e) {}
     var internal = s === '1' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    if (internal) window['ga-disable-G-XL3DGLXMPP'] = true; // 우리 기기는 통계를 아예 보내지 않음
     gtag('config', 'G-XL3DGLXMPP', internal ? { traffic_type: 'internal' } : {});
   })();
 </script>
