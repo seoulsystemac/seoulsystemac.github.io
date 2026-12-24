@@ -1261,6 +1261,19 @@
       img.src = url;
     });
   }
+  // 원본 사진을 한 번만 열어서 큰 사진(1280px)과 작은 사진(320px)을 같이 만듦
+  async function resize2(file) {
+    var src = null, w, h;
+    try { src = await createImageBitmap(file, { imageOrientation: 'from-image' }); w = src.width; h = src.height; } catch (e) { src = null; }
+    if (!src) {
+      src = await new Promise(function (ok, no) { var im = new Image(), u = URL.createObjectURL(file); im.onload = function () { URL.revokeObjectURL(u); ok(im); }; im.onerror = function () { URL.revokeObjectURL(u); no(new Error('img')); }; im.src = u; });
+      w = src.naturalWidth || src.width; h = src.naturalHeight || src.height;
+    }
+    function out(max, q) { var s = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', q).split(',')[1]; }
+    var r = { big: out(1280, 0.8), th: out(320, 0.7) };
+    if (src.close) try { src.close(); } catch (e2) {}
+    return r;
+  }
   function rawB64(file) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result).split(',')[1]); }; r.onerror = no; r.readAsDataURL(file); }); }
   function drawW() {
     $('wPrev').innerHTML = WFILES.map(function (f, i) {
@@ -1304,21 +1317,33 @@
     if (!files.length) return;
     var done = 0, fail = [], next = 0;
     upMsg('📤 올리는 중 0 / ' + files.length + ' · 이 화면을 닫지 마세요');
-    async function one(w) {
-      var f = w.file, img = /^image\//.test(f.type), body = { op: 'f_add', token: TOKEN, pid: post.id }, th = '';
+    // 사진은 3장씩 한 묶음으로, 4묶음을 동시에 보냄 (서버 준비 시간이 묶음당 한 번). 사진이 아닌 파일은 하나씩.
+    var groups = [], cur = [];
+    files.forEach(function (w) { if (/^image\//.test(w.file.type)) { cur.push(w); if (cur.length === 3) { groups.push(cur); cur = []; } } else groups.push([w]); });
+    if (cur.length) groups.push(cur);
+    async function prep(w) {
+      var f = w.file;
+      if (/^image\//.test(f.type)) { var r2 = await resize2(f); return { name: f.name.replace(/\.[^.]+$/, '') + '.jpg', type: 'image/jpeg', data: r2.big, thumb: r2.th }; }
+      return { name: f.name, type: f.type || 'application/octet-stream', data: await rawB64(f) };
+    }
+    async function one(g) {
+      var items = [];
       try {
-        if (img) { body.name = f.name.replace(/\.[^.]+$/, '') + '.jpg'; body.type = 'image/jpeg'; body.data = await resize(f, 1280, 0.8); th = await resize(f, 320, 0.7); body.thumb = th; }
-        else { body.name = f.name; body.type = f.type || 'application/octet-stream'; body.data = await rawB64(f); }
-        var fr = await api(body); if (!fr.ok) throw new Error(fr.err);
-        var k = post.files.indexOf(w.ph); if (k >= 0) post.files[k] = fr.file; else post.files.push(fr.file);
-        if (fr.file.t && th) { THUMBS[fr.file.t] = 'data:image/jpeg;base64,' + th; cPut('t_' + fr.file.t, th); }
-        if (img) cPut('f_' + fr.file.f, { ok: true, type: 'image/jpeg', name: fr.file.n, data: body.data });
-      } catch (e) { fail.push(f.name); post.files = post.files.filter(function (x) { return x !== w.ph; }); }
-      done++; upMsg('📤 올리는 중 ' + done + ' / ' + files.length + ' · 이 화면을 닫지 마세요');
+        for (var i = 0; i < g.length; i++) items.push(await prep(g[i]));
+        var fr = await api({ op: 'f_add', token: TOKEN, pid: post.id, files: items }); if (!fr.ok) throw new Error(fr.err);
+        var got = fr.files || [fr.file];
+        g.forEach(function (w, j) {
+          var m = got[j]; if (!m) return;
+          var k = post.files.indexOf(w.ph); if (k >= 0) post.files[k] = m; else post.files.push(m);
+          if (m.t && items[j].thumb) { THUMBS[m.t] = 'data:image/jpeg;base64,' + items[j].thumb; cPut('t_' + m.t, items[j].thumb); }
+          if (items[j].thumb) cPut('f_' + m.f, { ok: true, type: 'image/jpeg', name: m.n, data: items[j].data });
+        });
+      } catch (e) { g.forEach(function (w) { fail.push(w.file.name); post.files = post.files.filter(function (x) { return x !== w.ph; }); }); }
+      done += g.length; upMsg('📤 올리는 중 ' + done + ' / ' + files.length + ' · 이 화면을 닫지 마세요');
       redraw();
     }
-    async function worker() { while (next < files.length) { await one(files[next++]); } }
-    await Promise.all([worker(), worker(), worker()]);
+    async function worker() { while (next < groups.length) { await one(groups[next++]); } }
+    await Promise.all([worker(), worker(), worker(), worker()]);
     files.forEach(function (w) { if (w.url) URL.revokeObjectURL(w.url); });
     if (fail.length) upMsg('올리지 못한 파일: ' + fail.join(', ') + ' (다시 올려 주세요)', 'err');
     else { upMsg('✅ ' + files.length + '개 올렸습니다.', 'ok'); setTimeout(function () { upMsg(''); }, 2500); }
