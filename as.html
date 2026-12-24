@@ -856,7 +856,7 @@
     res.sort(function (a, b) { return (b.updated || '').localeCompare(a.updated || ''); });
     $('sCount').textContent = (SFIL || '전체') + ' ' + res.length + '곳' + (SITES.length !== res.length ? ' (전체 ' + SITES.length + '곳)' : '');
     $('sList').innerHTML = res.map(function (s) {
-      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '완료' ? 'g' : s.status === '진행중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + (s.boss ? '소장 ' + esc(s.boss) + ' · ' : '') + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
+      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '완료' ? 'g' : s.status === '진행중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.stage ? ' <span class="tag" style="color:#fff;background:' + ['', '#2563eb', '#d97706', '#16a34a'][s.stage] + '">' + s.stage + '단계 ' + ['', '선배관', '타공', '설치마감'][s.stage] + '</span>' : '') + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + (s.boss ? '소장 ' + esc(s.boss) + ' · ' : '') + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
     }).join('') || '<p class="hint" style="padding:12px">현장이 없습니다. "+ 현장 추가"를 눌러 주세요.</p>';
   }
   $('sQ').addEventListener('input', function () { if (SITES) sRender(); });
@@ -1291,6 +1291,7 @@
     try { r = await api({ op: 'p_new', token: TOKEN, sid: site.id, who: who, text: text }); if (!r.ok) throw new Error(r.err); }
     catch (e) { msg($('wMsg'), 'err', '올리지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'); btn.disabled = false; return; }
     var post = r.post; site.posts = site.posts || []; site.posts.unshift(post); site.count++; PV++;
+    if (+WSTG >= (site.stage || 0) && WSTG !== '0') { site.stage = +WSTG; site.stageWho = who; } // 목록의 단계 표시도 바로 바꿈
     files.forEach(function (w, i) {
       var img = /^image\//.test(w.file.type), id = '_up' + Date.now() + '_' + i;
       w.ph = { f: id, n: w.file.name, m: img ? 'image/jpeg' : (w.file.type || ''), s: w.file.size, up: 1, t: img ? id : '' };
