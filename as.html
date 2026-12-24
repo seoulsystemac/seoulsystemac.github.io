@@ -884,13 +884,48 @@
     } catch (e) { alert('저장하지 못했습니다. 다시 눌러 주세요.'); }
     btn.disabled = false;
   });
+  function openNav(app, web) { // 내비 앱 먼저 열고, 1.5초 안에 앱이 안 열리면 지도 웹으로
+    var left = false, onHide = function () { if (document.hidden) left = true; };
+    document.addEventListener('visibilitychange', onHide);
+    location.href = app;
+    setTimeout(function () { document.removeEventListener('visibilitychange', onHide); if (!left && !document.hidden) window.open(web, '_blank', 'noopener'); }, 1500);
+  }
+  function navSheet(s) { // 내비 버튼 1개 → 각자 쓰는 앱을 고름 (마지막으로 고른 앱이 맨 위)
+    var la = s.lat, lo = s.lng, nm = encodeURIComponent(s.name || '현장'), kweb = 'https://map.kakao.com/link/to/' + nm + ',' + la + ',' + lo;
+    var apps = [
+      { k: 'tmap', t: 'T맵', c: '#ef4444', f: '#fff', app: 'tmap://route?rGoName=' + nm + '&rGoX=' + lo + '&rGoY=' + la + '&goalname=' + nm + '&goalx=' + lo + '&goaly=' + la, web: kweb },
+      { k: 'kakao', t: '카카오', c: '#fee500', f: '#191919', app: 'kakaomap://route?ep=' + la + ',' + lo + '&by=CAR', web: kweb },
+      { k: 'naver', t: '네이버 지도', c: '#03c75a', f: '#fff', app: 'nmap://navigation?dlat=' + la + '&dlng=' + lo + '&dname=' + nm + '&appname=kr.co.seoulsystem', web: 'https://map.naver.com/p/search/' + encodeURIComponent(s.addr || '') }
+    ], last = ''; try { last = localStorage.getItem('ss_nav') || ''; } catch (e) {}
+    apps.sort(function (a, b) { return (b.k === last) - (a.k === last); });
+    var ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:99;display:flex;align-items:flex-end;justify-content:center';
+    ov.innerHTML = '<div style="background:#fff;width:100%;max-width:480px;border-radius:16px 16px 0 0;padding:18px 16px 22px">' +
+      '<b style="font-size:16px">🚗 어떤 내비로 갈까요?</b><p class="hint" style="margin:4px 0 12px">' + esc(s.name || '') + ' · ' + esc(s.addr || '') + '</p>' +
+      apps.map(function (a) { return '<button type="button" data-k="' + a.k + '" style="display:block;width:100%;margin:0 0 8px;padding:14px;border:0;border-radius:12px;font-size:16px;font-weight:700;background:' + a.c + ';color:' + a.f + '">' + a.t + (a.k === last ? ' <span style="font-weight:400;font-size:13px">(지난번)</span>' : '') + '</button>'; }).join('') +
+      '<button type="button" data-k="" style="display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:15px">취소</button></div>';
+    var shut = function () { ov.remove(); }; bkPush(shut);
+    ov.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b && e.target !== ov) return;
+      var a = b && apps.filter(function (x) { return x.k === b.dataset.k; })[0];
+      if (!bkClose(shut)) shut();
+      if (a) { try { localStorage.setItem('ss_nav', a.k); } catch (e2) {} setTimeout(function () { openNav(a.app, a.web); }, 150); }
+    });
+    document.body.appendChild(ov);
+  }
+  $('sInfo').addEventListener('click', function (e) { if (e.target.closest('#navBtn') && SCUR) navSheet(SCUR); });
   function head(s) {
     setTimeout(doneBtn, 0);
     var tel = String(s.bossTel || '').replace(/[^\d+]/g, ''), q = encodeURIComponent(String(s.addr || '').trim());
-    var nav = q ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0fdf4;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="min-width:0">📍 ' + esc(s.addr) + '</span><span style="display:flex;gap:6px">' +
-      '<a class="btn" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener" style="padding:6px 12px;text-decoration:none;background:#03c75a">네이버지도</a>' +
-      '<a class="btn" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" style="padding:6px 12px;text-decoration:none;background:#fee500;color:#191919">카카오맵</a></span></div>'
-      : '<p class="hint" style="margin:10px 0 0;font-size:12.5px">📍 주소 없음 → "정보 수정"에서 주소를 넣으면 길찾기 버튼이 생깁니다</p>';
+    // 내비 바로 안내: 좌표가 있으면 T맵·카카오·네이버 앱으로 바로 길안내, 앱이 없으면 지도 웹으로
+    var la = parseFloat(s.lat), lo = parseFloat(s.lng), nm = encodeURIComponent(s.name || '현장'), bs = 'padding:7px 12px;text-decoration:none;font-size:14px';
+    var nb = function (lbl, app, web, css) { return '<a class="btn" data-nav="' + esc(app) + '" href="' + esc(web) + '" target="_blank" rel="noopener" style="' + bs + ';' + css + '">' + lbl + '</a>'; };
+    var nav = !q ? '<p class="hint" style="margin:10px 0 0;font-size:12.5px">📍 주소 없음 → "정보 수정"에서 주소를 넣으면 내비 버튼이 생깁니다</p>' :
+      '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0fdf4"><div>📍 ' + esc(s.addr) + '</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">' +
+      (la && lo ? '<button type="button" class="btn" id="navBtn" style="padding:9px 18px;font-size:15px">🚗 내비 안내</button>'
+        : nb('네이버지도', '', 'https://map.naver.com/p/search/' + q, 'background:#03c75a') + nb('카카오맵', '', 'https://map.kakao.com/link/search/' + q, 'background:#fee500;color:#191919') +
+          '<span class="hint" style="font-size:12px;align-self:center">(좌표 준비 중 · 잠시 뒤 내비 버튼으로 바뀝니다)</span>') +
+      '</div></div>';
     $('sInfo').innerHTML = nav + (s.boss || s.bossTel ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0f9ff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>👷 현장소장 <b>' + esc(s.boss || '') + '</b> ' + esc(s.bossTel || '') + '</span>' + (tel ? '<a class="btn" href="tel:' + esc(tel) + '" style="padding:6px 12px;text-decoration:none">📞 전화</a>' : '') + '</div>' : '') +
       (s.issue ? '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef9c3;white-space:pre-wrap"><b>⚠ 특이사항</b>\n' + esc(s.issue) + '</div>' : '') +
       (!s.boss && !s.issue ? '<p class="hint" style="margin:6px 0 0;font-size:12.5px">현장소장 없음 → "정보 수정"에서 입력</p>' : '') +
