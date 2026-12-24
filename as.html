@@ -227,7 +227,7 @@
       <div id="siteBox" class="hidden">
         <div id="sListView">
           <div class="row" style="grid-template-columns:1fr auto"><input id="sQ" placeholder="현장 이름 · 주소 · 건축주 검색"><button class="btn" type="button" id="sAdd">+ 현장 추가</button></div>
-          <div class="chips" id="sFil" style="margin-top:10px"><button class="btn" type="button" data-st="진행중">진행중</button><button class="btn sub" type="button" data-st="정산중">정산중</button><button class="btn sub" type="button" data-st="완료">완료</button><button class="btn sub" type="button" data-st="">전체</button></div>
+          <div class="chips" id="sFil" style="margin-top:10px"><button class="btn" type="button" data-st="진행중">진행중</button><button class="btn sub" type="button" data-st="완료">완료</button><button class="btn sub" type="button" data-st="">전체</button></div>
           <p class="hint" id="sCount">불러오는 중…</p>
           <div class="adm-list" id="sList"></div>
         </div>
@@ -246,7 +246,7 @@
               <label>건축주 · 원장님 · 인테리어 업체</label><input id="fClient">
               <div class="row"><div><label>지역 (홈페이지 표시용)</label><input id="fRegion" placeholder="예: 서울 반포"></div><div><label>진료과 (홈페이지 표시용)</label><input id="fSpec" list="specList" placeholder="예: 피부과"></div></div>
               <datalist id="specList"><option>피부과</option><option>성형외과</option><option>치과</option><option>정형외과</option><option>신경외과</option><option>재활의학과</option><option>통증의학과</option><option>내과</option><option>소아청소년과</option><option>산부인과</option><option>여성의원</option><option>이비인후과</option><option>안과</option><option>한의원</option><option>비뇨의학과</option><option>정신건강의학과</option><option>가정의학과</option><option>검진센터</option><option>의원</option></datalist>
-              <label>상태</label><select id="fStatus"><option>진행중</option><option>정산중</option><option>완료</option><option>보류</option></select>
+              <label>상태</label><select id="fStatus"><option>진행중</option><option>완료</option><option>보류</option></select>
               <label>메모</label><textarea id="fNote" rows="2"></textarea>
               <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="submit">저장</button><button class="btn sub" type="button" id="fCancel">취소</button></div>
               <div class="msg" id="fMsg"></div>
@@ -853,7 +853,7 @@
     res.sort(function (a, b) { return (b.updated || '').localeCompare(a.updated || ''); });
     $('sCount').textContent = (SFIL || '전체') + ' ' + res.length + '곳' + (SITES.length !== res.length ? ' (전체 ' + SITES.length + '곳)' : '');
     $('sList').innerHTML = res.map(function (s) {
-      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '완료' ? 'g' : s.status === '진행중' || s.status === '정산중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + (s.boss ? '소장 ' + esc(s.boss) + ' · ' : '') + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
+      return '<button type="button" data-s="' + esc(s.id) + '"><span>' + esc(s.name) + '</span><span><span class="tag ' + (s.status === '완료' ? 'g' : s.status === '진행중' ? 'y' : '') + '">' + esc(s.status) + '</span>' + (s.count ? ' <span class="tag">기록 ' + s.count + '</span>' : '') + '</span><small>' + (s.boss ? '소장 ' + esc(s.boss) + ' · ' : '') + esc(s.addr || s.region || '') + (s.updated ? ' · 최근 ' + esc(s.updated.slice(5, 16)) : '') + '</small></button>';
     }).join('') || '<p class="hint" style="padding:12px">현장이 없습니다. "+ 현장 추가"를 눌러 주세요.</p>';
   }
   $('sQ').addEventListener('input', function () { if (SITES) sRender(); });
