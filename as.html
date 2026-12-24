@@ -886,8 +886,12 @@
   });
   function head(s) {
     setTimeout(doneBtn, 0);
-    var tel = String(s.bossTel || '').replace(/[^\d+]/g, '');
-    $('sInfo').innerHTML = (s.boss || s.bossTel ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0f9ff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>👷 현장소장 <b>' + esc(s.boss || '') + '</b> ' + esc(s.bossTel || '') + '</span>' + (tel ? '<a class="btn" href="tel:' + esc(tel) + '" style="padding:6px 12px;text-decoration:none">📞 전화</a>' : '') + '</div>' : '') +
+    var tel = String(s.bossTel || '').replace(/[^\d+]/g, ''), q = encodeURIComponent(String(s.addr || '').trim());
+    var nav = q ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0fdf4;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span style="min-width:0">📍 ' + esc(s.addr) + '</span><span style="display:flex;gap:6px">' +
+      '<a class="btn" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener" style="padding:6px 12px;text-decoration:none;background:#03c75a">네이버지도</a>' +
+      '<a class="btn" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" style="padding:6px 12px;text-decoration:none;background:#fee500;color:#191919">카카오맵</a></span></div>'
+      : '<p class="hint" style="margin:10px 0 0;font-size:12.5px">📍 주소 없음 → "정보 수정"에서 주소를 넣으면 길찾기 버튼이 생깁니다</p>';
+    $('sInfo').innerHTML = nav + (s.boss || s.bossTel ? '<div style="margin-top:12px;padding:10px 12px;border-radius:10px;background:#f0f9ff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span>👷 현장소장 <b>' + esc(s.boss || '') + '</b> ' + esc(s.bossTel || '') + '</span>' + (tel ? '<a class="btn" href="tel:' + esc(tel) + '" style="padding:6px 12px;text-decoration:none">📞 전화</a>' : '') + '</div>' : '') +
       (s.issue ? '<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fef9c3;white-space:pre-wrap"><b>⚠ 특이사항</b>\n' + esc(s.issue) + '</div>' : '') +
       (!s.boss && !s.issue ? '<p class="hint" style="margin:6px 0 0;font-size:12.5px">현장소장 없음 → "정보 수정"에서 입력</p>' : '') +
       '<button class="btn sub" type="button" id="sIssueAdd" style="margin-top:8px;padding:6px 12px;font-size:13.5px">+ 특이사항 추가</button>' +
