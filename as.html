@@ -841,7 +841,7 @@
       var r = await api({ op: 's_list', token: TOKEN });
       if (!r.ok) throw new Error(r.err);
       SITES = r.list; cPut('sl', r.list);
-      if (SCUR) { var cur = SITES.filter(function (x) { return x.id === SCUR.id; })[0]; if (cur) { cur.posts = SCUR.posts; SCUR = cur; } } else sRender(); // 새 목록으로 바꾸기
+      if (SCUR) { var cur = SITES.filter(function (x) { return x.id === SCUR.id; })[0]; if (cur) { cur.posts = SCUR.posts; SCUR = cur; head(SCUR); } } else sRender(); // 새 목록으로 바꾸기 (열어 둔 현장 정보도 새로 그림)
     } catch (e) { if (!SITES) $('sCount').textContent = '현장 목록을 불러오지 못했습니다. (' + e.message + ')'; }
   }
   function sRender() {
