@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://seoulsystem.co.kr/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://seoulsystem.co.kr/images/og-image.jpg</image:loc></image:image>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://seoulsystem.co.kr/cases.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://seoulsystem.co.kr/images/cases/onecell/01-tline-coffered.jpg</image:loc></image:image>
@@ -84,5 +84,101 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/gangnam.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s004-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s049-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s050-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s083-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s110-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s031-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/songpa.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s108-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s037-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s045-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s069-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s070-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s003-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/seoul-west.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s040-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s043-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s044-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s023-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s034-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s039-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/seoul-north.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s068-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s024-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s016-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s042-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s073-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s126-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/gyeonggi-south.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s014-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s036-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s121-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s012-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s013-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s061-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/gyeonggi-north.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s010-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s017-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s099-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s021-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s055-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s015-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/incheon.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s058-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s059-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s005-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s009-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s111-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s056-1.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://seoulsystem.co.kr/region/local.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s027-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s029-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s112-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s028-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s030-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://seoulsystem.co.kr/images/sites/s072-1.jpg</image:loc></image:image>
   </url>
 </urlset>
