@@ -12,6 +12,19 @@
 <meta property="og:url" content="https://seoulsystem.co.kr/review.html">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script>
+  // 병원 전용 열쇠는 주소창에서 바로 지움 (통계나 방문 기록에 남지 않게)
+  (function () {
+    var m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?/.exec(location.hash);
+    try {
+      if (m) sessionStorage.setItem('rv_k', m[0]);
+      else m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?/.exec(sessionStorage.getItem('rv_k') || '');
+    } catch (e) {}
+    window.RVKEY = m ? { h: m[1], k: m[2], f: m[3] || '' } : null;
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    addEventListener('hashchange', function () { location.reload(); }); // 열어 둔 창에서 다른 링크를 누른 경우
+  })();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XL3DGLXMPP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -60,6 +73,33 @@
   .done p { margin: 0 0 18px; color: #475569; }
   .done a { color: #0284c7; font-weight: 700; }
   .hp { position: absolute; left: -9999px; }
+  #rec { margin-bottom: 26px; }
+  #rec h1 em { font-style: normal; color: #0284c7; }
+  .rows { margin: 0; }
+  .rows dt { font-size: 14px; font-weight: 700; color: #64748b; }
+  .rows dd { margin: 0 0 14px; font-size: 16px; overflow-wrap: anywhere; }
+  .rows dd:last-child { margin-bottom: 0; }
+  .rows ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .rows li { padding: 7px 0; border-bottom: 1px solid #f1f5f9; }
+  .rows li:last-child { border-bottom: 0; }
+  .more { width: auto; background: none; color: #0284c7; font-size: 15px; padding: 6px 0; border-radius: 4px; }
+  .dw { margin: 16px 0 0; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; }
+  .dw div { overflow: auto; }
+  .dw img { display: block; width: 100%; cursor: zoom-in; }
+  .dw.big img { width: 280%; cursor: zoom-out; }
+  .dw figcaption { padding: 8px 12px; font-size: 14px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  .srch { position: relative; }
+  .ac { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 30px rgba(15,23,42,.14); max-height: 260px; overflow: auto; }
+  .ac button { display: flex; justify-content: space-between; gap: 10px; text-align: left; background: #fff; color: #1e293b; font-size: 15.5px; font-weight: 600; padding: 12px 13px; border-radius: 0; border-bottom: 1px solid #f1f5f9; }
+  .ac button:hover, .ac button:focus { background: #f0f9ff; }
+  .ac small { color: #64748b; font-weight: 500; flex: none; }
+  .biz { margin: -8px 0 20px; padding: 13px; border-radius: 10px; background: #f0f9ff; }
+  .biz p { margin: 0 0 8px; font-size: 14.5px; }
+  .biz .ln { display: flex; gap: 8px; }
+  .biz .ln input { flex: 1; min-width: 0; }
+  .biz .ln button { width: auto; flex: none; font-size: 15px; padding: 0 15px; border-radius: 10px; }
+  .biz .st { margin: 8px 0 0; color: #b91c1c; font-weight: 600; }
+  .biz .st:empty { display: none; }
   [hidden] { display: none !important; }
 </style>
 </head>
@@ -69,13 +109,23 @@
 </div></header>
 
 <main><div class="in">
+  <section id="rec" hidden>
+    <h1><em id="recName"></em><br>시공 기록입니다</h1>
+    <p class="lead">저희가 시공한 내용을 정리해 두었습니다.</p>
+    <div class="card"><dl class="rows" id="recRows"></dl><div id="recDraw"></div></div>
+  </section>
   <div id="formBox">
-    <h1>이용해 보시니 어떠셨나요?</h1>
+    <h1 id="askT">이용해 보시니 어떠셨나요?</h1>
     <p class="lead">한두 줄이면 충분합니다. 좋았던 점도, 아쉬웠던 점도 편하게 적어 주세요.</p>
     <form class="card" id="rv" novalidate>
       <div class="f">
         <label class="t" for="h">병원 이름</label>
-        <input type="text" id="h" maxlength="60" autocomplete="organization">
+        <div class="srch"><input type="text" id="h" maxlength="60" autocomplete="off"><div class="ac" id="ac" hidden></div></div>
+      </div>
+      <div class="biz" id="biz" hidden>
+        <p><b id="bizN"></b> 시공 기록을 보시려면 사업자등록번호를 넣어 주세요. 안 넣고 후기만 쓰셔도 됩니다.</p>
+        <div class="ln"><input type="text" id="bn" inputmode="numeric" maxlength="12" placeholder="숫자 10자리" aria-label="사업자등록번호"><button type="button" id="bgo">기록 보기</button></div>
+        <p class="st" id="bst" role="alert"></p>
       </div>
       <div class="f">
         <label class="t" for="w">작성하신 분 <span class="opt">(안 적으셔도 됩니다)</span></label>
@@ -110,6 +160,132 @@
   var $ = function (id) { return document.getElementById(id); };
   var err = $('err'), go = $('go');
   function fail(msg, el) { err.textContent = msg; if (el) el.focus(); }
+
+  // ---------- 시공 기록 (AS 접수와 같은 암호화 자료: 그 병원의 열쇠가 있어야 열림) ----------
+  var LIST = null, CUR = null, VER = null, te = new TextEncoder(), td = new TextDecoder();
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function norm(s) { return String(s).toLowerCase().replace(/\s+|\(.*?\)|주식회사|\(주\)/g, ''); }
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function unhex(s) { return new Uint8Array(s.match(/../g).map(function (x) { return parseInt(x, 16); })); }
+  async function pbkdf2(pass, salt, iter, len) {
+    var k = await crypto.subtle.importKey('raw', te.encode(pass), 'PBKDF2', false, ['deriveBits']);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: te.encode(salt), iterations: iter, hash: 'SHA-256' }, k, len * 8));
+  }
+  async function aesDec(key, u) {
+    var k = await crypto.subtle.importKey('raw', key, 'AES-CBC', false, ['decrypt']);
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-CBC', iv: u.slice(0, 16) }, k, u.slice(16)));
+  }
+  async function getJ(p) { var r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return r.json(); }
+  async function loadList() { if (!LIST) LIST = await getJ('/as/list.json'); return LIST; }
+  async function openRec(hid, key) {
+    var pack = await getJ('/as/c.json');
+    return JSON.parse(td.decode(await aesDec(key, b64(pack[hid]))));
+  }
+  // 이 병원 도면 고르기 (as.html 의 drawPicker 와 같은 규칙: 고치면 두 곳 모두)
+  function draws(d) {
+    var admin = false, list = (d.cands || []).slice();
+    if (d.img && !list.some(function (x) { return x.f === d.img.f; })) list.unshift({ f: d.img.f, k: d.img.k, t: d.drawname || '냉난방 평면도' });
+    var addr = String(d.addr || '');
+    function score(c) {
+      var s = 0;
+      String(c.t || '').split(/[\s()]+/).forEach(function (w) { w = w.replace(/(동|구|시)$/, ''); if (w.length >= 2 && addr.indexOf(w) >= 0) s += 2; });
+      if (d.img && c.f === d.img.f) s += 1;
+      return s;
+    }
+    // 고객 화면: 이 병원 이름이 들어간 도면만, 주소와 다른 지역 지점은 빼기 (혼선 방지)
+    if (!admin) {
+      var core = String(d.name || '').replace(/\(.*?\)/g, '').replace(/\s/g, '').replace(/(성형외과|피부과|치과|한의원|안과|산부인과|정형외과|이비인후과|내과|외과|의원|병원|클리닉)+$/, '');
+      var key = core.slice(0, 2);
+      var PL = '서울 강남 서초 송파 강동 강서 마곡 목동 청담 신사 논현 압구정 잠실 여의도 영등포 동대문 성수 분당 판교 일산 동탄 수원 성남 안양 광명 평택 김포 시흥 안산 이천 인천 검단 부천 대전 대구 부산 광주 울산 제주 춘천 청주 천안 서산 속초 김천 원주 전주 창원'.split(' ');
+      PL = PL.concat('남양주 과천 여수 호계 철산 광교 하남 구리 의정부 고양 파주 용인 화성 오산 군포 의왕 세종 포항 경주 목포 순천 강릉 제천 충주 구미 진주 양산 김해 거제 반포 잠원 방배 역삼 대치 삼성 개포 도곡 천호 길동 명일 고덕 문정 가락 방이 홍대 합정 망원 연남 신촌 이대 종로 명동 을지로 성북 노원 상계 중계 미아 수유 은평 불광 연신내 구로 신도림 가산 금천 관악 신림 사당 이수 동작 노량진 용산 이태원 한남 옥수 왕십리 건대 구의 광진 면목 중랑 상봉 청량리 회기 전농 답십리 장안 목동 신정 화곡 발산 등촌 염창 당산 문래 신길 대림 공덕 마포 상암 북아현 인계 영통 망포 정자 서현 미금 야탑 범계 평촌 산본 중동 상동 송도 청라 구월 부평 계양 작전 배곧 정왕 고잔 중앙'.split(' '));
+      var nm = String(d.name || '').replace(/\s/g, '');
+      var SP = /(치과|한의원|한방|산부인과|여성|안과|이비인후과|비뇨|소아|정형외과|통증|재활의학|신경외과|영상의학|가정의학|정신건강|내과|피부과|성형외과|약국|동물)/g;
+      var hs = nm.match(SP) || [];
+      var kept = list.filter(function (c) {
+        var t = String(c.t || '').replace(/\s/g, '');
+        if (key.length < 2 || t.indexOf(key) < 0) return !!(d.img && c.f === d.img.f);
+        // 다른 지역 이름이 들어 있으면 다른 지점
+        for (var i = 0; i < PL.length; i++) { var p = PL[i]; if (p.length >= 2 && t.indexOf(p) >= 0 && addr.indexOf(p) < 0 && nm.indexOf(p) < 0) return false; }
+        var m = t.match(/([가-힣]{2,})(동|구|시)(?=[가-힣\s]|$)/);
+        if (m && addr.indexOf(m[1]) < 0 && nm.indexOf(m[1]) < 0 && m[1] !== core) return false;
+        // 진료과가 다르면 다른 병원
+        var cs = t.match(SP) || [];
+        if (hs.length && cs.length && !cs.some(function (x) { return hs.indexOf(x) >= 0; })) return false;
+        return true;
+      });
+      list = kept;
+    }
+    list = list.map(function (c, i) { return { c: c, s: score(c), i: i }; }).sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); }).map(function (x) { return x.c; });
+    return list;
+  }
+  function showRec(d, img) {
+    var r = [], eq = d.equip || [];
+    if (d.addr) r.push(['주소', esc(d.addr)]);
+    if (d.period) r.push(['시공·거래', esc(d.period)]);
+    if (d.brand) r.push(['브랜드', esc(d.brand)]);
+    if (eq.length) r.push(['설치 장비', '<ul>' + eq.map(function (e, i) { return '<li' + (i > 7 ? ' hidden' : '') + '>' + esc(e) + '</li>'; }).join('') + '</ul>' + (eq.length > 8 ? '<button type="button" class="more">' + (eq.length - 8) + '개 더 보기</button>' : '')]);
+    $('recName').textContent = d.name;
+    $('recRows').innerHTML = r.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('');
+    $('rec').hidden = false;
+    $('askT').textContent = '이용해 보시니 어떠세요?';
+    $('ch').textContent = '공사 과정, 냉난방 상태, 소음, AS 등 느끼신 대로 적어 주세요. 위 기록이 실제와 다르면 그것도 적어 주세요. 환자 정보는 적지 말아 주세요.';
+    if (img) drawImg(img);
+  }
+  $('recRows').addEventListener('click', function (e) {
+    var b = e.target.closest('.more'); if (!b) return;
+    [].forEach.call(this.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); b.remove();
+  });
+  async function drawImg(img) {
+    try {
+      var r = await fetch('/as/' + img.f + '.bin'); if (!r.ok) throw 0;
+      var u = URL.createObjectURL(new Blob([await aesDec(b64(img.k), new Uint8Array(await r.arrayBuffer()))], { type: 'image/jpeg' }));
+      $('recDraw').innerHTML = '<figure class="dw"><div><img alt="냉난방 평면도" src="' + u + '"></div><figcaption>냉난방 평면도 · 누르면 커집니다</figcaption></figure>';
+      $('recDraw').querySelector('img').addEventListener('click', function () { $('recDraw').firstChild.classList.toggle('big'); });
+    } catch (e) { $('recDraw').innerHTML = ''; }
+  }
+  // 1) 전용 링크로 들어온 경우: 바로 보여 줌
+  if (window.RVKEY) (async function () {
+    try {
+      var d = await openRec(RVKEY.h, unhex(RVKEY.k));
+      var all = (d.cands || []).concat(d.img ? [d.img] : []);
+      showRec(d, RVKEY.f && all.filter(function (x) { return x.f === RVKEY.f; })[0]);
+      if (!$('h').value) $('h').value = d.name;
+      VER = { n: d.name, t: '전용 링크 확인 (' + d.hid + ')' };
+    } catch (e) {} // 열리지 않으면 보통 후기 화면으로 씀
+  })();
+  // 2) 병원 이름으로 찾기: 이름·동네까지만 나오고, 사업자번호를 넣으면 기록이 열림
+  var shown = [];
+  function acOff() { $('ac').hidden = true; }
+  $('h').addEventListener('input', async function () {
+    var v = this.value.trim(); CUR = null; $('biz').hidden = true;
+    if (VER || v.length < 2) { acOff(); return; }
+    try { await loadList(); } catch (e) { return; }
+    if (v !== $('h').value.trim()) return;
+    var ps = v.split(/\s+/).map(norm).filter(Boolean);
+    shown = LIST.h.filter(function (x) { var s = norm(x[1]) + '|' + norm(x[2]) + '|' + norm(x[3] || ''); return ps.every(function (p) { return s.indexOf(p) >= 0; }); }).slice(0, 20);
+    $('ac').innerHTML = shown.map(function (x, i) { return '<button type="button" data-i="' + i + '"><span>' + esc(x[1]) + '</span><small>' + esc(x[2]) + '</small></button>'; }).join('');
+    $('ac').hidden = !shown.length;
+  });
+  $('ac').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    CUR = shown[+b.dataset.i]; $('h').value = CUR[1]; acOff();
+    $('bizN').textContent = CUR[1]; $('bn').value = ''; $('bst').textContent = ''; $('biz').hidden = false;
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.srch')) acOff(); });
+  $('h').addEventListener('keydown', function (e) { if (e.key === 'Escape') acOff(); });
+  $('bn').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('bgo').click(); } });
+  $('bgo').addEventListener('click', async function () {
+    var n = $('bn').value.replace(/\D/g, ''); if (!CUR) return;
+    if (n.length !== 10) { $('bst').textContent = '사업자등록번호 10자리를 넣어 주세요.'; return; }
+    this.disabled = true; $('bst').textContent = '';
+    try {
+      var d = await openRec(CUR[0], await pbkdf2(n, LIST.ks + CUR[0], LIST.ki, 32));
+      VER = { n: d.name, t: '사업자번호 확인 (' + d.hid + ')' };
+      $('h').value = d.name; $('biz').hidden = true;
+      showRec(d, draws(d)[0]); window.scrollTo(0, 0);
+    } catch (e) { $('bst').textContent = '번호가 맞지 않습니다. 번호 없이 후기만 쓰셔도 됩니다.'; }
+    this.disabled = false;
+  });
   $('rv').addEventListener('submit', async function (e) {
     e.preventDefault();
     if (go.disabled) return;
@@ -130,7 +306,7 @@
           access_key: 'f9f205af-4a62-49d3-8dca-82399295ee7e',
           subject: '[홈페이지 후기] ' + h,
           from_name: '서울시스템 홈페이지',
-          '병원명': h, '작성자': w || '-', '후기': c, '공개 여부': pub.value, '개인정보 동의': '동의함'
+          '병원명': h, '작성자': w || '-', '후기': c, '병원 확인': VER && h === VER.n ? VER.t : '직접 입력 (미확인)', '공개 여부': pub.value, '개인정보 동의': '동의함'
         })
       });
       var d = await r.json();
@@ -138,7 +314,7 @@
       $('doneMsg').textContent = pub.value === '공개 안 함'
         ? '소중한 말씀 감사합니다. 홈페이지에는 올리지 않습니다.'
         : '소중한 말씀 감사합니다. 확인한 뒤 홈페이지에 소개하겠습니다. 언제든 말씀하시면 내려 드립니다.';
-      $('formBox').hidden = true; $('done').hidden = false; $('done').focus(); window.scrollTo(0, 0);
+      $('formBox').hidden = true; $('rec').hidden = true; $('done').hidden = false; $('done').focus(); window.scrollTo(0, 0);
       gtag('event', 'review_submit');
     } catch (x) {
       err.innerHTML = '보내지 못했습니다. 적으신 내용은 그대로 있으니 다시 눌러 주세요. 계속 안 되면 <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener">카카오톡</a>으로 보내 주세요.';
