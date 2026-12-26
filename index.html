@@ -51,7 +51,8 @@
       "url": "https://seoulsystem.co.kr/",
       "sameAs": [
         "https://blog.naver.com/hoonjin1",
-        "https://pf.kakao.com/_xhghXX"
+        "https://pf.kakao.com/_xhghXX",
+        "https://naver.me/GCJoRj83"
       ],
       "logo": "https://seoulsystem.co.kr/logo.png",
       "image": [
@@ -7682,6 +7683,7 @@
           <div class="info-item"><b>카톡 상담</b><span><a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="info" style="color:var(--accent);font-weight:700;text-decoration:underline">💬 카카오톡으로 도면 보내기</a></span></div>
           <div class="info-item"><b>이메일</b><span>wjdgnswls2@gmail.com</span></div>
           <div class="info-item"><b>본사 사무실</b><span>서울 금천구 디지털로10길 78, 12층 1229호 (가산테라타워)</span></div>
+          <div class="info-item"><b>네이버플레이스</b><span><a href="https://naver.me/GCJoRj83" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;text-decoration:underline">📍 네이버플레이스 보기 ↗</a></span></div>
           <div class="info-item"><b>물류창고</b><span>서울 금천구 가산로3길 37</span></div>
           <div class="info-item"><b>사업자등록</b><span>법인 393-87-02589 · 개인 263-42-00464</span></div>
           <div class="info-item"><b>시공·A/S</b><span>설치 하자 2년 보증 · 개원 후 직통 A/S 지원</span></div>
@@ -7745,7 +7747,7 @@
       본사: 서울특별시 금천구 디지털로10길 78, 12층 1229호 (가산테라타워) · 창고: 서울특별시 금천구 가산로3길 37
     </div>
     <div>
-      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com<br>
+      <strong><a href="tel:010-5691-1722" style="color:var(--accent);font-weight:700">📞 전화 상담 연결</a></strong> · <a href="https://pf.kakao.com/_xhghXX/chat" target="_blank" rel="noopener" data-kakao="footer" style="color:var(--accent);font-weight:700">💬 카톡 상담</a> · <a href="https://naver.me/GCJoRj83" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">📍 네이버플레이스</a> · <a href="https://blog.naver.com/hoonjin1" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">시공 블로그 ↗</a> · 이메일 wjdgnswls2@gmail.com<br>
       <a href="as.html" data-as="footer" style="color:var(--accent);font-weight:700">🔧 AS 접수</a> · <a href="privacy.html" style="font-weight:700;color:inherit;text-decoration:underline">개인정보처리방침</a>
     </div>
   </div>
@@ -7920,7 +7922,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || typeof gtag !== 'function') return;
     var h = a.getAttribute('href');
-    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : h === '#inquiry' ? 'click_quote' : /(^|\/)as\.html/.test(h) ? 'click_as' : null;
+    var ev = /^tel:/.test(h) ? 'click_call' : /pf\.kakao\.com/.test(h) ? 'click_kakao' : /naver\.me/.test(h) ? 'click_place' : h === '#inquiry' ? 'click_quote' : /(^|\/)as\.html/.test(h) ? 'click_as' : null;
     if (!ev) return;
     var sec = a.closest('.m-cta') ? null : a.closest('section,nav,footer,header,form');
     var label = a.getAttribute('data-kakao') || a.getAttribute('data-as') || (a.closest('.m-cta') ? 'mobile_bar' : (sec && (sec.id || (sec.getAttribute('class') || '').split(' ')[0] || sec.tagName.toLowerCase())) || 'page');
