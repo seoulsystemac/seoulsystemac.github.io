@@ -580,16 +580,6 @@
   .q-more summary { cursor: pointer; padding: 12px 0; font-size: 14px; font-weight: 700; color: var(--accent); list-style: none; }
   .q-more summary::-webkit-details-marker { display: none; }
   .q-more[open] summary { margin-bottom: 4px; }
-  /* ❄️ 겨울 눈 효과 (2026-12-18) — 화면 장식 전용 레이어. 클릭·스크롤을 가로막지 않음 */
-  #snow-layer {
-    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-    inset: 0; width: 100%; height: 100%;
-    pointer-events: none; z-index: 9999;
-    display: block; overflow: hidden;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    #snow-layer { display: none !important; }
-  }
 </style>
 <style id="pf-style">
   /* ===== 진료과별 시공 사례 탐색 (2026-12-19) ===== */
@@ -7959,7 +7949,9 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   var PF_SITES = [["002","","의원","etc",2026],["003","서울 강동","피부과·내과","derma",2024],["004","서울 개포","피부과","derma",2026],["005","인천 검단","치과","dental",2025],["006","경기 광주","치과","dental",2023],["007","경기 광주","치과","dental",2022],["008","경기 양주","치과","dental",2022],["009","인천 계산동","내과","internal",2025],["010","경기 고양","피부과","derma",2025],["011","경기 과천","피부과","derma",2022],["012","경기 과천","치과","dental",2024],["013","경기 광교","의원","etc",2024],["014","경기 광교","피부과","derma",2025],["015","경기 광명","치과","dental",2023],["016","서울 성동","산부인과","women",2024],["017","경기 김포","의원","etc",2025],["018","경기 김포","의원","derma",2022],["019","경기 남양주","의원","derma",2023],["020","경기 남양주","클리닉","derma",2023],["021","경기 남양주","안과","ent",2024],["022","경기 남양주","치과","dental",2023],["023","서울 내발산동","정형외과","ortho",2025],["024","서울 노원","의원","derma",2025],["025","서울 논현동","클리닉","derma",2024],["026","서울 당산동","영상의학과","etc",2024],["027","대구","한방병원","oriental",2025],["028","대전","검진내과","internal",2024],["029","대전","의원","derma",2025],["030","대전","성형외과","plastic",2024],["031","서울 대치동","이비인후과","ent",2025],["032","서울 대치동","이비인후과","ent",2025],["033","서울 도곡동","의원","derma",2023],["034","서울 동교동","의원","derma",2025],["035","경기 동탄","치과","dental",2023],["036","경기 동탄","한방병원","oriental",2025],["037","서울 둔촌동","메디컬 상가","etc",2025],["038","서울 마곡","여성의원","women",2024],["039","서울 마곡","이비인후과","ent",2025],["040","서울 마곡","여성의원","women",2026],["041","서울 마포","피부과","derma",2023],["042","서울 명동","의원","derma",2024],["043","서울 목동","피부과","derma",2026],["044","서울 목동","한의원","oriental",2026],["045","서울 문정동","이비인후과","ent",2025],["046","경기 미사","치과","dental",2023],["047","서울 서초","성형외과","plastic",2023],["048","서울 반포","한의원","oriental",2023],["049","서울 반포","정신건강의학과","etc",2026],["050","서울 반포","피부과","derma",2026],["051","서울 반포","피부과","derma",2024],["052","서울 반포","피부과","derma",2024],["053","서울 방배동","피부과","derma",2024],["054","서울 방배동","통증클리닉","ortho",2024],["055","경기 부천","이비인후과","ent",2024],["056","인천 부평","이비인후과","ent",2024],["057","인천 부평","치과","dental",2023],["058","인천 부평","외과 증축","ortho",2026],["059","인천 부평","한의원","oriental",2026],["060","경기 분당","비뇨의학과","etc",2023],["061","경기 분당","내과","internal",2024],["062","경기 분당","한의원","oriental",2022],["063","경기 분당","안과","ent",2023],["064","경기 분당","산부인과","women",2024],["065","경기 분당","내과","internal",2024],["066","서울 사당동","정형외과","ortho",2024],["067","경기 산본","클리닉","derma",2024],["068","서울 상봉동","의원","derma",2026],["069","서울 상일동","통증의학과","ortho",2025],["070","서울 상일동","검진내과","internal",2025],["071","서울 서교동","비뇨의학과","etc",2025],["072","충남 서산","치과","dental",2024],["073","서울 성북동","산부인과","women",2023],["074","경기 광교","클리닉","derma",2023],["075","경기 수지","치과","dental",2023],["076","경기 시흥","내과","internal",2024],["077","서울 신사동","성형외과","plastic",2024],["078","서울 신사동","피부과","derma",2025],["079","","치과","dental",2026],["080","경기 안산","의원","derma",2024],["081","경기 안양","클리닉","derma",2024],["082","경기 안양","내과","internal",2023],["083","서울 압구정","피부과","derma",2026],["084","서울 여의도","이비인후과","ent",2025],["085","서울 여의도","피부과","derma",2024],["086","경기 여주","신경외과","ortho",2023],["087","서울 역삼동","치과","dental",2024],["088","","성형외과","plastic",2026],["089","경기 용인","치과","dental",2024],["090","강원 원주","치과","dental",2024],["091","경기 의정부","치과","dental",2023],["092","인천 검단","내과","internal",2023],["093","인천 검단","의원","derma",2024],["094","인천 검단","의원","ortho",2022],["095","인천 검단","이비인후과","ent",2022],["096","인천 검단","치과","dental",2022],["097","인천 검단","정형외과","ortho",2022],["098","인천 중신동","검진내과","internal",2024],["099","경기 일산","의원","derma",2025],["100","경기 일산","치과","dental",2023],["101","경기 일산","내과","internal",2023],["102","서울 잠실","영상의학과","etc",2022],["103","서울 잠실","의원","derma",2023],["104","서울 잠원동","클리닉","derma",2025],["105","서울 잠원동","성형외과","plastic",2024],["106","충남 천안","정형외과","ortho",2023],["107","충남 천안","소아치과","dental",2024],["108","서울 천호","치과","dental",2026],["109","서울 청담","스킨케어","derma",2025],["110","서울 청담","성형외과","plastic",2026],["111","인천 청라","피부과","derma",2025],["112","충북 청주","의원","derma",2025],["113","충북 청주","치과","dental",2024],["114","","여성의원·성형외과","women",2026],["115","강원 춘천","치과","dental",2023],["116","서울 강남","성형외과","plastic",2025],["117","","이비인후과","ent",2026],["118","경기 파주","치과","dental",2023],["119","경기 판교","의원","internal",2024],["120","경기 평택","치과","dental",2024],["121","경기 평택","의원","derma",2025],["122","경기 평택","의원","derma",2023],["123","경기 평택","소아치과","dental",2024],["124","","성형외과","plastic",2026],["125","경기 부천","치과 교체","dental",2021],["126","서울 신당","가정의학과","internal",2023,1],["127","서울 강남","정형외과","ortho",2023,1],["128","서울 개포","이비인후과·피부과","ent",2023,1],["129","인천 검단","소아청소년과 병원","etc",2023,1],["130","서울 구의","이비인후과","ent",2023,1],["131","서울 군자","안과","ent",2023,1],["132","경기 군포","마취통증의학과","ortho",2023,1],["133","경기 동탄","산부인과","women",2023,1],["134","서울 군자","내과","internal",2023,0],["135","경기 성남","치과","dental",2023,1],["136","서울 송파","내과","internal",2023,1],["137","서울 송파","정형외과","ortho",2023,1],["138","서울 신림","산부인과","women",2023,0],["139","경기 안양","이비인후과","ent",2023,1],["140","경기 안양","치과","dental",2023,1],["141","서울 은평","피부과","derma",2023,0],["142","서울 은평","안과","ent",2023,1],["143","경기 인덕원","피부과","derma",2023,1],["144","인천","이비인후과","ent",2023,1],["146","서울 천호","산부인과","women",2023,1],["148","충남","치과","dental",2023,0],["149","서울 충무로","정형외과","ortho",2023,1],["150","경기 파주","치과","dental",2023,1],["151","경기 평택","안과","ent",2023,1]];
   PF_SITES.sort(function (a, b) { return (b[4] - a[4]) || ((a[1] ? 0 : 1) - (b[1] ? 0 : 1)); });
   var SITE_CAT = { derma: 'derma', plastic: 'derma', dental: 'dental', internal: 'internal', women: 'internal', oriental: 'internal', etc: 'internal', ent: 'ortho', ortho: 'ortho' };
-  var SITE_STEP = 8, SITE_SHOWN = SITE_STEP;
+  var PF_SMALL = window.matchMedia && window.matchMedia('(max-width: 640px)').matches; // 휴대폰은 처음에 적게 보여 줌
+  var SITE_STEP = PF_SMALL ? 4 : 8, SITE_SHOWN = SITE_STEP;
+  var CASE_STEP = PF_SMALL ? 4 : 999, CASE_SHOWN = CASE_STEP;
   function sitesFor(cat) { return PF_SITES.filter(function (s) { return cat === 'all' || SITE_CAT[s[3]] === cat; }); }
   function siteBase(s) { return s[1] ? s[1] + ' ' + s[2] : s[2] + ' 개원 현장'; }
   var SLN = {}, SLI = {};
@@ -7981,7 +7973,8 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
     if (cs.length) {
       html += '<div class="pf-group-title">📷 사진·시공정보가 있는 현장 <small>' + cs.length + '곳 · 이름을 누르면 도면·현장 사진과 시공 스펙이 열립니다</small></div>';
       html += '<div class="pf-cases">';
-      for (var i = 0; i < cs.length; i++) {
+      var cn = Math.min(CASE_SHOWN, cs.length); // 휴대폰은 4곳만 먼저 보여 줌
+      for (var i = 0; i < cn; i++) {
         var x = cs[i];
         html += '<button type="button" class="pf-case" data-case="' + x.id + '">' +
           '<span class="pf-case-thumb"><img loading="lazy" src="' + x.thumb + '" alt="' + esc(x.name) + ' 시공 사진"><span class="pf-badge">📷 사진·시공정보</span><span class="pf-count">사진 ' + x.photos.length + '장</span></span>' +
@@ -7991,6 +7984,7 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
           '<span class="pf-case-more">사진·시공정보 보기 →</span></span></button>';
       }
       html += '</div>';
+      if (cn < cs.length) html += '<div class="pf-sites-more"><button type="button" class="pf-morebtn" data-cmore="1">+ 사진·시공정보 현장 더 보기 (' + (cs.length - cn) + '곳 남음)</button></div>';
     }
     var ss = sitesFor(CUR);
     if (ss.length) {
@@ -8093,7 +8087,7 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
   var tabs = document.querySelectorAll('.pf-tab');
   for (var t = 0; t < tabs.length; t++) {
     tabs[t].addEventListener('click', function () {
-      CUR = this.getAttribute('data-cat'); SITE_SHOWN = SITE_STEP;
+      CUR = this.getAttribute('data-cat'); SITE_SHOWN = SITE_STEP; CASE_SHOWN = CASE_STEP;
       for (var k = 0; k < tabs.length; k++) {
         var on = tabs[k] === this;
         tabs[k].classList.toggle('active', on);
@@ -8109,6 +8103,7 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
     if (cs) { openCase(cs.getAttribute('data-case')); return; }
     var st = e.target.closest('[data-site]');
     if (st) { openSite(st.getAttribute('data-site')); return; }
+    if (e.target.closest('[data-cmore]')) { CASE_SHOWN = 999; render(false); return; }
     var sm = e.target.closest('[data-smore]');
     if (sm) { SITE_SHOWN += 16; render(false); return; }
     var hb = e.target.closest('[data-h]');
@@ -8141,230 +8136,5 @@ var PF_HOSP = [["에스앤유안과의원","ortho","안과·이비인후","서�
 })();
 </script>
 
-<!-- ❄️ 겨울 눈 효과 (2026-12-18 추가 · 함박눈 v2.1 크기·진하기 강화) — 시즌이 끝나면 이 캔버스와 스크립트를 지우면 됩니다. -->
-<canvas id="snow-layer" aria-hidden="true"></canvas>
-<script>
-(function () {
-  var cv = document.getElementById('snow-layer');
-  if (!cv || !cv.getContext) return;
-  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  if (mq && mq.matches) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
-  var ctx = cv.getContext('2d');
-  var W = 0, H = 0, DPR = 1, flakes = [], sprites = [], raf = 0, last = 0, lastDraw = 0, mobile = false, reduced = false;
-
-  // 함박눈 그라데이션: 밝은 흰 코어 → 아이스블루 → 선명한 스카이블루 테두리
-  var PUFF_GRAD = [
-    [0, 'rgba(255,255,255,1)'],
-    [0.18, 'rgba(240,249,255,1)'],
-    [0.36, 'rgba(186,230,253,1)'],
-    [0.55, 'rgba(125,211,252,1)'],
-    [0.72, 'rgba(56,189,248,1)'],
-    [0.86, 'rgba(14,165,233,1)'],
-    [1, 'rgba(2,132,199,1)']
-  ];
-
-  function radialFill(g, cx, cy, rad, stops) {
-    var gr = g.createRadialGradient(cx, cy, 0, cx, cy, rad);
-    for (var i = 0; i < stops.length; i++) gr.addColorStop(stops[i][0], stops[i][1]);
-    g.fillStyle = gr;
-    g.beginPath(); g.arc(cx, cy, rad, 0, Math.PI * 2); g.fill();
-  }
-
-  // 뭉게뭉게 포근한 함박눈 덩이: 둥근 구슬들을 합쳐 실루엣을 만들고,
-  // 그 안쪽에만 흰 하이라이트 → 아이스블루 → 스카이블루 그라데이션을 입힌 뒤
-  // 스카이블루 헤일로(그림자)를 뒤에 깐다.
-  function makePuff(S, lobes) {
-    var sil = document.createElement('canvas'); sil.width = sil.height = S;
-    var sg = sil.getContext('2d');
-    sg.fillStyle = '#ffffff';
-    sg.beginPath();
-    for (var i = 0; i < lobes.length; i++) {
-      var x = lobes[i][0] * S, y = lobes[i][1] * S, r = lobes[i][2] * S;
-      sg.moveTo(x + r, y);
-      sg.arc(x, y, r, 0, Math.PI * 2);
-    }
-    sg.fill();
-
-    var body = document.createElement('canvas'); body.width = body.height = S;
-    var bg = body.getContext('2d');
-    bg.drawImage(sil, 0, 0);
-    bg.globalCompositeOperation = 'source-atop';
-    var gr = bg.createRadialGradient(S * 0.40, S * 0.36, S * 0.03, S * 0.50, S * 0.52, S * 0.45);
-    for (var k = 0; k < PUFF_GRAD.length; k++) gr.addColorStop(PUFF_GRAD[k][0], PUFF_GRAD[k][1]);
-    bg.fillStyle = gr;
-    bg.fillRect(0, 0, S, S);
-    radialFill(bg, S * 0.40, S * 0.35, S * 0.17, [
-      [0, 'rgba(255,255,255,0.96)'],
-      [0.5, 'rgba(255,255,255,0.55)'],
-      [1, 'rgba(255,255,255,0)']
-    ]);
-
-    var c = document.createElement('canvas'); c.width = c.height = S;
-    var g = c.getContext('2d');
-    g.save();
-    g.shadowColor = 'rgba(56,189,248,0.75)';
-    g.shadowBlur = S * 0.08;
-    g.shadowOffsetX = 0;
-    g.shadowOffsetY = S * 0.03;
-    g.drawImage(body, 0, 0);
-    g.restore();
-    g.drawImage(body, 0, 0);
-    return c;
-  }
-
-  // 결정 모양 눈송이 (6갈래 + 가지)
-  function makeCrystal(S) {
-    var c = document.createElement('canvas'); c.width = c.height = S;
-    var g = c.getContext('2d');
-    var cx = S / 2, cy = S / 2, L = S * 0.41;
-    g.lineCap = 'round'; g.lineJoin = 'round';
-    function arms() {
-      g.beginPath();
-      for (var k = 0; k < 6; k++) {
-        var a = k * Math.PI / 3, ux = Math.cos(a), uy = Math.sin(a);
-        g.moveTo(cx, cy); g.lineTo(cx + ux * L, cy + uy * L);
-        var at = [0.46, 0.72], len = [0.30, 0.22];
-        for (var p = 0; p < at.length; p++) {
-          var bx = cx + ux * L * at[p], by = cy + uy * L * at[p], bl = L * len[p];
-          for (var s = -1; s <= 1; s += 2) {
-            var ba = a + s * Math.PI / 3;
-            g.moveTo(bx, by); g.lineTo(bx + Math.cos(ba) * bl, by + Math.sin(ba) * bl);
-          }
-        }
-      }
-      g.stroke();
-    }
-    g.strokeStyle = 'rgba(56,189,248,0.96)';
-    g.lineWidth = S * 0.075;
-    g.shadowColor = 'rgba(14,165,233,0.55)';
-    g.shadowBlur = S * 0.05;
-    arms();
-    g.shadowBlur = 0;
-    g.strokeStyle = 'rgba(255,255,255,0.98)';
-    g.lineWidth = S * 0.032;
-    arms();
-    radialFill(g, cx, cy, S * 0.15, [
-      [0, 'rgba(255,255,255,1)'],
-      [0.45, 'rgba(224,242,254,0.96)'],
-      [0.80, 'rgba(56,189,248,0.55)'],
-      [1, 'rgba(14,165,233,0)']
-    ]);
-    return c;
-  }
-
-  function rand(a, b) { return a + Math.random() * (b - a); }
-
-  function newFlake(initial) {
-    var depth = Math.random();
-    var r = 2.8 + depth * 6.4;              // 기존(1.1~3.4)의 약 2.2~2.7배 — 함박눈 크기
-    var sprite;
-    if (depth < 0.30) sprite = 0;           // 둥근 작은 눈송이
-    else if (depth < 0.58) sprite = 1;      // 중간 뭉게 눈덩이
-    else if (depth < 0.80) sprite = 2;      // 큰 뭉게 눈덩이
-    else if (depth < 0.90) sprite = 4;      // 가장 큰 뭉게 눈덩이
-    else sprite = 3;                        // 결정 모양 눈송이
-    var crystal = (sprite === 3);
-    return {
-      x: Math.random() * W,
-      y: initial ? Math.random() * H : -30 - Math.random() * 80,
-      r: r,
-      vx: rand(-0.14, 0.14) * (0.6 + depth),
-      vy: 0.16 + depth * 0.48,
-      sway: rand(6, 16) * (0.5 + depth),
-      phase: Math.random() * Math.PI * 2,
-      speed: rand(0.45, 1.0) * (0.6 + depth * 0.7),
-      alpha: 0.76 + depth * 0.19,
-      sprite: sprite,
-      crystal: crystal,
-      rot: Math.random() * Math.PI * 2,
-      spin: crystal ? rand(-0.28, 0.28) : 0
-    };
-  }
-
-  function resize() {
-    W = Math.max(1, window.innerWidth);
-    H = Math.max(1, window.innerHeight);
-    mobile = W < 768;
-    DPR = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
-    cv.width = Math.round(W * DPR);
-    cv.height = Math.round(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var target = Math.round((W * H) / 17000);
-    var cap = mobile ? 34 : 80;
-    var n = Math.max(mobile ? 16 : 24, Math.min(cap, target));
-    if (flakes.length !== n) {
-      flakes = [];
-      for (var i = 0; i < n; i++) flakes.push(newFlake(true));
-    } else {
-      for (var j = 0; j < flakes.length; j++) {
-        if (flakes[j].x > W) flakes[j].x = Math.random() * W;
-        if (flakes[j].y > H) flakes[j].y = Math.random() * H;
-      }
-    }
-  }
-
-  function draw(now) {
-    if (reduced) return;
-    if (!last) last = now;
-    var dt = Math.min(48, now - last) / 16.667;
-    last = now;
-    if (mobile && now - lastDraw < 30) { raf = requestAnimationFrame(draw); return; }
-    lastDraw = now;
-    ctx.clearRect(0, 0, W, H);
-    var t = now / 1000;
-    for (var i = 0; i < flakes.length; i++) {
-      var f = flakes[i];
-      f.y += f.vy * dt;
-      f.x += f.vx * dt;
-      if (f.y - f.r * 2.6 > H + 14) { flakes[i] = newFlake(false); continue; }
-      if (f.x < -50) f.x = W + 40; else if (f.x > W + 50) f.x = -40;
-      var sx = f.x + Math.sin(t * f.speed + f.phase) * f.sway;
-      var d = f.r * 4.6;
-      ctx.globalAlpha = f.alpha;
-      if (f.crystal) {
-        ctx.save();
-        ctx.translate(sx, f.y);
-        ctx.rotate(f.rot + t * f.spin);
-        ctx.drawImage(sprites[3], -d / 2, -d / 2, d, d);
-        ctx.restore();
-      } else {
-        ctx.drawImage(sprites[f.sprite], sx - d / 2, f.y - d / 2, d, d);
-      }
-    }
-    ctx.globalAlpha = 1;
-    raf = requestAnimationFrame(draw);
-  }
-
-  function start() { if (raf || reduced || document.hidden) return; last = 0; raf = requestAnimationFrame(draw); }
-  function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
-
-  sprites = [
-    makePuff(96, [[0.50, 0.50, 0.40]]),
-    makePuff(128, [[0.50, 0.50, 0.22], [0.34, 0.40, 0.17], [0.66, 0.43, 0.16], [0.40, 0.64, 0.16], [0.62, 0.62, 0.16]]),
-    makePuff(128, [[0.50, 0.48, 0.21], [0.32, 0.42, 0.16], [0.67, 0.38, 0.15], [0.30, 0.60, 0.15], [0.69, 0.58, 0.16], [0.50, 0.68, 0.16]]),
-    makeCrystal(128),
-    makePuff(128, [[0.50, 0.50, 0.21], [0.35, 0.35, 0.16], [0.64, 0.35, 0.16], [0.35, 0.63, 0.16], [0.66, 0.62, 0.15], [0.50, 0.26, 0.13], [0.52, 0.72, 0.13]])
-  ];
-  resize();
-  var rz = 0;
-  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(resize, 150); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-  (function () { // 견적 문의 칸에서는 눈이 글씨를 가리지 않게
-    var inqEl = document.getElementById('inquiry');
-    if (!inqEl || !('IntersectionObserver' in window)) return;
-    cv.style.transition = 'opacity .4s';
-    new IntersectionObserver(function (es) { cv.style.opacity = es[0].isIntersecting ? '0' : ''; }, { threshold: 0.05 }).observe(inqEl);
-  })();
-  if (mq) {
-    var onChange = function () {
-      reduced = mq.matches;
-      if (reduced) { stop(); ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; }
-      else { cv.style.display = 'block'; start(); }
-    };
-    if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
-  }
-  start();
-})();
-</script>
 </body>
 </html>
