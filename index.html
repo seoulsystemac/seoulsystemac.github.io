@@ -581,6 +581,14 @@
   .q-more summary::-webkit-details-marker { display: none; }
   .q-more[open] summary { margin-bottom: 4px; }
 </style>
+<style id="hero-photo-style">
+  .hero-photo { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); }
+  .hero-photo img { display: block; width: 100%; height: 230px; object-fit: cover; }
+  .hero-photo figcaption { position: absolute; left: 10px; bottom: 10px; background: rgba(15,23,42,.78); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  @media (min-width: 961px) { .hero-in { row-gap: 18px; } .hero-in > div:first-child { grid-row: 1 / span 2; } }
+  @media (max-width: 960px) { .hero-photo { order: -1; } .hero-in { gap: 22px; } }
+  @media (max-width: 640px) { .hero { padding-top: 16px; } .hero-photo img { height: 170px; } }
+</style>
 <style id="pf-style">
   /* ===== 진료과별 시공 사례 탐색 (2026-12-19) ===== */
   html { scroll-padding-top: 64px; }
@@ -694,7 +702,7 @@
   <div class="hero-in">
     <div>
       <a href="#award" class="award-badge">🏆 LG전자 선정 <b>2024·2025 2년 연속 최우수 Partner점</b></a>
-      <div class="hero-kicker">MEDICAL HVAC SPECIALIST</div>
+      <div class="hero-kicker">병원 냉난방 전문</div>
       <h1><span style="display:block;font-size:.46em;letter-spacing:0;font-weight:800;color:#0284c7;margin-bottom:10px">병원·의원 시스템에어컨 설계·시공</span>의료 공간의 공기를<br><em>도면부터 완벽하게</em> 설계합니다</h1>
       <p>피부과 · 성형외과 · 정형외과 · 내과 · 치과 개원 현장의 LG · 삼성 시스템에어컨 전문 시공. CAD 도면 기반 정밀 부하 계산부터 배관·전열교환기(환기), 사후 관리까지 원스톱으로 책임집니다.</p>
       <div class="hero-btns">
@@ -704,6 +712,7 @@
         <a href="as.html" class="btn-sub btn-as" data-as="hero" title="시공 병원 AS 접수 · 병원 이름으로 시공 정보와 도면을 찾아 접수">🔧 AS 접수</a>
       </div>
     </div>
+    <figure class="hero-photo"><img src="images/hero/clinic-ceiling.jpg" width="900" height="540" alt="서울 강남구 의원 천장 라인 디퓨저 시스템에어컨 준공 사진" fetchpriority="high"><figcaption>서울 강남구 의원 · 천장 라인 디퓨저 시공</figcaption></figure>
     <div class="hero-card">
       <div class="hero-stat-grid">
         <a class="stat-box" href="as.html" data-as="hero_stat" style="display:block;text-decoration:none;color:inherit">
@@ -711,7 +720,7 @@
           <div class="lbl">접수 · 처리 결과 · 사진까지 홈페이지에서</div>
         </a>
         <div class="stat-box">
-          <div class="num">1,000+ Clinics</div>
+          <div class="num">1,000곳+ 시공</div>
           <div class="lbl">2021년~ 전국 병·의원 누적 시공</div>
         </div>
         <div class="stat-box">
@@ -736,7 +745,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">FIND YOUR CASE</div>
+        <div class="sec-kicker">현장 찾아보기</div>
         <h2 class="sec-title">진료과별 <strong>시공 사례 찾아보기</strong></h2>
       </div>
       <p class="sec-desc">진료과 탭을 누른 뒤 현장 이름을 클릭하면 사진과 시공 정보를 바로 볼 수 있습니다. <span class="pf-legend">📷 사진·시공정보</span> 표시가 있는 현장은 사진이 등록되어 있습니다.</p>
@@ -778,7 +787,7 @@
 <section class="sec" id="strength">
   <div class="sec-head">
     <div>
-      <div class="sec-kicker">WHY SEOUL SYSTEM</div>
+      <div class="sec-kicker">서울시스템의 강점</div>
       <h2 class="sec-title">병원 개원 현장이 <strong>서울시스템을 찾는 이유</strong></h2>
     </div>
     <p class="sec-desc">일반 상가와 달리 수술실·시술실·진료실이 나뉘는 병원은 정밀한 공조 설계가 필수입니다.</p>
@@ -817,7 +826,7 @@
   <div class="award" id="award">
     <figure class="zoomable"><img loading="lazy" src="images/award/lg-partner-2025.jpg" alt="LG전자 2025 최우수 Partner점 인증서 - (주)서울시스템에어컨" width="900" height="630"><figcaption>LG전자 2025 최우수 Partner점 인증서</figcaption></figure>
     <div>
-      <div class="award-kicker">🏆 PARTNER AWARD</div>
+      <div class="award-kicker">🏆 수상 실적</div>
       <h3>LG전자 선정 2024·2025 2년 연속 최우수 Partner점</h3>
       <p>LG전자와의 지속적인 파트너십과 시스템에어컨 판매·시공 실적을 인정받아 <b>2024년·2025년 2년 연속 최우수 Partner점</b>으로 선정되었습니다. (사진: 2025년 인증서)</p>
       <p>제조사와 긴밀히 협업하는 파트너로서 장비 선정부터 시공, 개원 후 A/S까지 책임지고 연결해 드립니다.</p>
@@ -831,7 +840,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">PROVEN TRACK RECORD</div>
+        <div class="sec-kicker">시공 실적</div>
         <h2 class="sec-title">서울시스템 <strong>주요 병·의원 시공 실적</strong></h2>
       </div>
       <p class="sec-desc">2021년부터 병·의원 누적 1,000곳 이상을 시공했습니다. 아래는 그중 병원과 직접 계약해 홈택스 전자세금계산서로 확인되는 650곳의 실제 목록입니다. (디자인·인테리어 업체와 계약해 시공한 현장은 목록에서 제외)</p>
@@ -7356,7 +7365,7 @@
 
     <!-- Client Network Strip -->
     <div class="client-strip">
-      <h4>Partner Clinics & Medical Groups</h4>
+      <h4>함께한 병·의원</h4>
       <div class="client-tags">
         <a class="client-tag" href="https://www.ajourclinic.com/" target="_blank" rel="noopener noreferrer">강남아쥬르의원 ↗</a>
         <a class="client-tag" href="https://www.uni114.co.kr/" target="_blank" rel="noopener noreferrer">유앤아이의원 네트워크 ↗</a>
@@ -7426,7 +7435,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">FEATURED PROJECT</div>
+        <div class="sec-kicker">대표 현장</div>
         <h2 class="sec-title">대표 시공 사례 · <strong>원셀의원</strong></h2>
       </div>
       <p class="sec-desc">클래식 몰딩·샹들리에·미러 천장까지 인테리어 디자인을 그대로 살리도록 실내기는 천장 속에 숨기고, T라인 디퓨저와 사각 디퓨저로만 바람을 내보내는 덕트형으로 시공했습니다.</p>
@@ -7449,7 +7458,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">RECENT PROJECT</div>
+        <div class="sec-kicker">최근 현장</div>
         <h2 class="sec-title">최근 준공 · <strong>용인 수지구 풍덕천동 연세바로치과</strong></h2>
       </div>
       <p class="sec-desc">수지구청역 앞 리더스타워 9층에 개원을 준비하는 연세바로치과 현장입니다. 풍덕천동치과 냉난방 평면도(A-103)로 10실 구역과 실외기 계통을 잡고, LG Multi V Super 5 실외기와 1Way·4Way·원형 카세트를 설치했습니다. Testo 552 진공게이지로 배관 진공 작업을 마치고, 분전반 공사 완료 후 시운전까지 마쳤습니다.</p>
@@ -7474,7 +7483,7 @@
   <div class="fc-cta">
     <div class="fc-cta-in">
       <div class="fc-cta-txt">
-        <div class="fc-cta-kicker">ALL PROJECTS</div>
+        <div class="fc-cta-kicker">전체 현장</div>
         <strong>사진 공개 현장 165곳 · 시공 사진 839장 전체 보기</strong>
         <span>대표 사례 17곳(사진 247장) + 전국 시공 현장 148곳(사진 592장) · 원셀의원 · 화성 신동 백산치과 · 화성 신동 리힐피부과 · 용인 연세바로치과 · 인천 주안동 365서울으뜸치과 · 마곡 닥터스피부과의원 · 파주 야당동 유앤아이의원 · 성남 태평동 유앤아이의원 · 가산동 통증의학과 · 인천 부평 아늠한의원 · 세종 오케이한방병원 · 수원 성모달려라365정형외과 · 서산 다담은한방병원 · 서울 보다안과의원 · 신사동 리숨성형외과 · 용인 동백 바른이라인치과 · 부평 연세리더스정형외과</span>
       </div>
@@ -7506,7 +7515,7 @@
 <section class="sec" id="cases">
   <div class="sec-head">
     <div>
-      <div class="sec-kicker">CLINIC HVAC SOLUTIONS</div>
+      <div class="sec-kicker">진료과별 공조</div>
       <h2 class="sec-title">진료과목별 <strong>맞춤 공조 솔루션</strong></h2>
     </div>
     <p class="sec-desc">실별 특성과 의료진·환자의 동선을 고려해 쾌적한 진료 환경을 완성합니다.</p>
@@ -7515,7 +7524,7 @@
     <div class="case-card">
       <div class="case-top">
         <strong>피부과 · 성형외과</strong>
-        <span class="case-tag">CLINIC</span>
+        <span class="case-tag">의원</span>
       </div>
       <div class="case-body">
         <h3>직바람 없는 쾌적한 냉난방</h3>
@@ -7526,7 +7535,7 @@
     <div class="case-card">
       <div class="case-top">
         <strong>내과 · 정형외과 · 치과</strong>
-        <span class="case-tag">HOSPITAL</span>
+        <span class="case-tag">병·의원</span>
       </div>
       <div class="case-body">
         <h3>저소음 & 환기 통합 공조</h3>
@@ -7537,7 +7546,7 @@
     <div class="case-card">
       <div class="case-top">
         <strong>대형 상가 · 메디컬 타워</strong>
-        <span class="case-tag">COMMERCIAL</span>
+        <span class="case-tag">상가·빌딩</span>
       </div>
       <div class="case-body">
         <h3>중앙제어 · 고효율 인버터</h3>
@@ -7594,7 +7603,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">PROCESS</div>
+        <div class="sec-kicker">진행 순서</div>
         <h2 class="sec-title">체계적인 <strong>시공 진행 절차</strong></h2>
       </div>
       <p class="sec-desc">도면만 보내주시면 실측부터 준공까지 빠르고 깔끔하게 진행됩니다.</p>
@@ -7658,7 +7667,7 @@
   <div class="sec">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">CONTACT</div>
+        <div class="sec-kicker">견적 문의</div>
         <h2 class="sec-title">무료 견적 · <strong>상담 문의</strong></h2>
       </div>
       <p class="sec-desc">도면(PDF·DWG)을 첨부해 주시면 실별 부하 계산과 장비 구성을 검토해 회신드립니다. 도면이 없으면 현장 실측부터 해 드립니다.<br><b>시공 지역:</b> 전국 어디든 시공합니다. (제주도·섬 지역 제외)</p>
