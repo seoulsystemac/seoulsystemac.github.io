@@ -15,12 +15,12 @@
 <script>
   // 병원 전용 열쇠는 주소창에서 바로 지움 (통계나 방문 기록에 남지 않게)
   (function () {
-    var m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?/.exec(location.hash);
+    var m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?(?:\.s([0-9a-f]{32}))?/.exec(location.hash);
     try {
       if (m) sessionStorage.setItem('rv_k', m[0]);
-      else m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?/.exec(sessionStorage.getItem('rv_k') || '');
+      else m = /^#k=(h\d+)\.([0-9a-f]{64})(?:\.([0-9a-f]{16}))?(?:\.s([0-9a-f]{32}))?/.exec(sessionStorage.getItem('rv_k') || '');
     } catch (e) {}
-    window.RVKEY = m ? { h: m[1], k: m[2], f: m[3] || '' } : null;
+    window.RVKEY = m ? { h: m[1], k: m[2], f: m[3] || '', s: m[4] || '' } : null;
     if (location.hash) history.replaceState(null, '', location.pathname);
     addEventListener('hashchange', function () { location.reload(); }); // 열어 둔 창에서 다른 링크를 누른 경우
   })();
@@ -88,6 +88,26 @@
   .dw img { display: block; width: 100%; cursor: zoom-in; }
   .dw.big img { width: 280%; cursor: zoom-out; }
   .dw figcaption { padding: 8px 12px; font-size: 14px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  h2.sub { font-size: 20px; margin: 26px 0 10px; }
+  #his { padding: 6px 18px; }
+  #his > p { margin: 12px 0; font-size: 15.5px; color: #475569; }
+  #his details { border-bottom: 1px solid #f1f5f9; }
+  #his details:last-child { border-bottom: 0; }
+  #his summary { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 13px 0; cursor: pointer; list-style: none; }
+  #his summary::-webkit-details-marker { display: none; }
+  #his summary b { flex: 1; min-width: 0; font-size: 16px; }
+  #his summary small { flex-basis: 100%; color: #64748b; font-size: 14px; }
+  #his .rows { padding-bottom: 14px; }
+  #his .rows dd { white-space: pre-wrap; margin-bottom: 10px; }
+  .st1 { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #fef3c7; color: #92400e; align-self: flex-start; }
+  .st1.g { background: #dcfce7; color: #166534; }
+  .phs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 14px; }
+  .phs button { width: auto; font-size: 14px; padding: 8px 13px; background: #f0f9ff; color: #0369a1; border-radius: 9px; }
+  .phs img { width: 100%; border-radius: 10px; }
+  .t4 { display: flex; gap: 8px; margin: 0 0 12px; }
+  .t4 input { flex: 1; min-width: 0; }
+  .t4 button { width: auto; flex: none; font-size: 15px; padding: 0 15px; border-radius: 10px; }
+  .asbtn { display: block; margin-top: 12px; text-align: center; font-size: 17px; font-weight: 700; color: #0369a1; background: #fff; border: 2px solid #0284c7; border-radius: 12px; padding: 13px; text-decoration: none; }
   .srch { position: relative; }
   .ac { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 4px; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 12px 30px rgba(15,23,42,.14); max-height: 260px; overflow: auto; }
   .ac button { display: flex; justify-content: space-between; gap: 10px; text-align: left; background: #fff; color: #1e293b; font-size: 15.5px; font-weight: 600; padding: 12px 13px; border-radius: 0; border-bottom: 1px solid #f1f5f9; }
@@ -110,9 +130,12 @@
 
 <main><div class="in">
   <section id="rec" hidden>
-    <h1><em id="recName"></em><br>시공 기록입니다</h1>
-    <p class="lead">저희가 시공한 내용을 정리해 두었습니다.</p>
+    <h1><em id="recName"></em><br>냉난방 관리 기록</h1>
+    <p class="lead">설치 장비와 AS 이력을 한곳에 모아 두었습니다.</p>
     <div class="card"><dl class="rows" id="recRows"></dl><div id="recDraw"></div></div>
+    <h2 class="sub">AS 이력</h2>
+    <div class="card" id="his"></div>
+    <a class="asbtn" id="asGo" href="/as.html#rv">🔧 AS 접수하기</a>
   </section>
   <div id="formBox">
     <h1 id="askT">이용해 보시니 어떠셨나요?</h1>
@@ -243,12 +266,52 @@
       $('recDraw').querySelector('img').addEventListener('click', function () { $('recDraw').firstChild.classList.toggle('big'); });
     } catch (e) { $('recDraw').innerHTML = ''; }
   }
+  // ---------- AS 이력: 전용 링크면 바로, 아니면 접수한 연락처 뒤 4자리로 ----------
+  var AS_API = 'https://script.google.com/macros/s/AKfycbyzMcr2FtTNmqU_9pRy2Q2H1WgRwWZuqTHWpeo2U9KU3vHOmTMwh__6hwUeVeMYnzdrmQ/exec', HA = null;
+  async function api(b) { var r = await fetch(AS_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(b) }); return r.json(); }
+  function phs(x, ids, t) { return (ids || []).map(function (f, k) { return '<button type="button" data-ph="' + esc(f) + '" data-id="' + esc(x.id) + '">' + t + ' ' + (k + 1) + '</button>'; }).join(''); }
+  function hisDraw(l) {
+    $('his').innerHTML = l.length ? l.map(function (x, i) {
+      var r = [['접수', x.at], ['위치', x.room], ['내용', x.detail], ['방문 예정', x.status === '처리완료' ? '' : x.visit], ['처리 내용', x.result], ['완료', x.done]].filter(function (y) { return y[1]; });
+      var ph = phs(x, x.rphotos, '처리 사진') + phs(x, x.photos, '접수 사진');
+      return '<details' + (i ? '' : ' open') + '><summary><b>' + esc(x.sym && x.sym !== '기타' ? x.sym : x.room || 'AS 접수') + '</b><span class="st1' + (x.status === '처리완료' ? ' g' : '') + '">' + esc(x.status) + '</span><small>' + esc(String(x.at).slice(0, 10)) + '</small></summary><dl class="rows">' +
+        r.map(function (y) { return '<dt>' + y[0] + '</dt><dd>' + esc(y[1]) + '</dd>'; }).join('') + '</dl>' + (ph ? '<div class="phs">' + ph + '</div>' : '') + '</details>';
+    }).join('') : '<p>아직 접수하신 AS가 없습니다.</p>';
+  }
+  async function hisLoad(hid, sig) {
+    if (sig) {
+      $('his').innerHTML = '<p>불러오는 중…</p>';
+      try { var r = await api({ op: 'hist', hid: hid, sig: sig }); if (r.ok) { HA = { hid: hid, sig: sig }; hisDraw(r.list); return; } } catch (e) { $('his').innerHTML = '<p>지금은 AS 이력을 불러올 수 없습니다. 잠시 뒤 다시 열어 주세요.</p>'; return; }
+    }
+    $('his').innerHTML = '<p>AS 접수 때 적으신 연락처의 뒤 4자리를 넣으시면 이력을 볼 수 있습니다.</p><div class="t4"><input type="text" id="t4" inputmode="numeric" maxlength="4" placeholder="뒤 4자리" aria-label="연락처 뒤 4자리"><button type="button" id="t4b">이력 보기</button></div><p class="err" id="t4e" role="alert"></p>';
+    $('t4').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('t4b').click(); });
+    $('t4b').addEventListener('click', async function () {
+      var t = $('t4').value.replace(/\D/g, ''), b = this; if (t.length !== 4) { $('t4e').textContent = '숫자 4자리를 넣어 주세요.'; return; }
+      b.disabled = true; $('t4e').textContent = '';
+      try {
+        var r = await api({ op: 'hist', hid: hid, tel: t });
+        if (r.ok) { HA = { tel: t }; hisDraw(r.list); return; }
+        $('t4e').textContent = r.err === 'locked' ? '여러 번 틀려서 잠시 잠겼습니다. 10분 뒤 다시 해 주세요.' : '이 번호로 접수하신 AS가 없습니다.';
+      } catch (e) { $('t4e').textContent = '지금은 불러올 수 없습니다. 잠시 뒤 다시 해 주세요.'; }
+      b.disabled = false;
+    });
+  }
+  $('his').addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-ph]'); if (!b) return; var t0 = b.textContent;
+    b.disabled = true; b.textContent = '여는 중…';
+    try {
+      var q = { op: 'photo', fid: b.dataset.ph, id: b.dataset.id }; for (var k in HA) q[k] = HA[k];
+      var p = await api(q); if (!p.ok) throw 0;
+      var im = new Image(); im.alt = t0; im.src = 'data:' + p.type + ';base64,' + p.data; b.replaceWith(im);
+    } catch (x) { b.disabled = false; b.textContent = t0 + ' 다시 열기'; }
+  });
   // 1) 전용 링크로 들어온 경우: 바로 보여 줌
   if (window.RVKEY) (async function () {
     try {
       var d = await openRec(RVKEY.h, unhex(RVKEY.k));
       var all = (d.cands || []).concat(d.img ? [d.img] : []);
       showRec(d, RVKEY.f && all.filter(function (x) { return x.f === RVKEY.f; })[0]);
+      hisLoad(d.hid, RVKEY.s);
       if (!$('h').value) $('h').value = d.name;
       VER = { n: d.name, t: '전용 링크 확인 (' + d.hid + ')' };
     } catch (e) {} // 열리지 않으면 보통 후기 화면으로 씀
@@ -282,7 +345,8 @@
       var d = await openRec(CUR[0], await pbkdf2(n, LIST.ks + CUR[0], LIST.ki, 32));
       VER = { n: d.name, t: '사업자번호 확인 (' + d.hid + ')' };
       $('h').value = d.name; $('biz').hidden = true;
-      showRec(d, draws(d)[0]); window.scrollTo(0, 0);
+      showRec(d, draws(d)[0]); hisLoad(d.hid, ''); window.scrollTo(0, 0);
+      try { sessionStorage.setItem('rv_k', '#k=' + d.hid + '.' + [].map.call(await pbkdf2(n, LIST.ks + d.hid, LIST.ki, 32), function (x) { return ('0' + x.toString(16)).slice(-2); }).join('')); } catch (e2) {} // "AS 접수하기"에서 다시 찾지 않게 (이 창에서만)
     } catch (e) { $('bst').textContent = '번호가 맞지 않습니다. 번호 없이 후기만 쓰셔도 됩니다.'; }
     this.disabled = false;
   });
